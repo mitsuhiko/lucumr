@@ -10,8 +10,6 @@
 .trends-intro { margin: 0; }
 .trends-plot { overflow: hidden; }
 
-.trends-svg .trends-bg-history { fill: var(--code-background-color); opacity: 0.55; }
-.trends-svg .trends-bg-recent { fill: var(--widget-panel); opacity: 0.7; }
 .trends-svg .trends-line { fill: none; stroke: var(--chart-blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .trends-svg .trends-connector { stroke-dasharray: 4 5; opacity: 0.55; }
 .trends-svg .trends-dot { fill: var(--chart-blue); stroke: var(--background-color); stroke-width: 2; }

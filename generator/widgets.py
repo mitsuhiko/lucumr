@@ -32,18 +32,12 @@ BLOG_FOLDER = GENERATOR_FOLDER.parent / "blog"
 STATIC_FOLDER = BLOG_FOLDER / CONFIG["static_folder"]
 WIDGETS_FOLDER = STATIC_FOLDER / "widgets"
 
-# What a widget looks like unless its block says otherwise.  ``card`` is a
-# panel the width of a code block, for widgets with controls; ``plain`` is a
-# figure in the text column, for charts that are mostly looked at.
-WIDGETS = {
-    "sankey": {"frame": "plain"},
-    "word-trends": {"frame": "card"},
-    "qwen-tts": {"frame": "card"},
-}
-FRAMES = ("card", "plain")
+# The widgets there are (each has widgets/NAME.js, maybe widgets/NAME.css).
+# They all sit in the text column like an image: no box, no background.
+WIDGETS = {"sankey", "word-trends", "qwen-tts"}
 
 # Keys of the block the build consumes; everything else goes to the widget.
-BUILD_KEYS = {"caption", "frame", "height", "fallback"}
+BUILD_KEYS = {"caption", "height", "fallback"}
 
 _DATA_SUFFIXES = {".json", ".yaml", ".yml"}
 
@@ -146,16 +140,15 @@ def render_widget(name, body):
     """HTML of a ``widget NAME`` block with the YAML ``body``."""
     name = name.strip()
     if name not in WIDGETS:
-        raise WidgetError(f"unknown widget {name!r} (known: {', '.join(WIDGETS)})")
+        raise WidgetError(
+            f"unknown widget {name!r} (known: {', '.join(sorted(WIDGETS))})"
+        )
     if not (WIDGETS_FOLDER / f"{name}.js").is_file():
         raise WidgetError(f"widget {name!r} has no widgets/{name}.js")
     config = yaml.safe_load(body) or {}
     if not isinstance(config, dict):
         raise WidgetError(f"widget {name!r}: the block must be a YAML mapping")
 
-    frame = config.get("frame", WIDGETS[name]["frame"])
-    if frame not in FRAMES:
-        raise WidgetError(f"widget {name!r}: frame must be one of {FRAMES}")
     caption = config.get("caption")
     fallback = config.get(
         "fallback", "This figure is interactive and needs JavaScript."
@@ -173,7 +166,7 @@ def render_widget(name, body):
     style = f' style="--widget-height: {int(height)}px"' if height else ""
     src = static_url(f"widgets/{name}.js")
     parts = [
-        f'<figure class="widget widget-{name} widget-{frame}" data-widget="{name}"'
+        f'<figure class="widget widget-{name}" data-widget="{name}"'
         + f' data-widget-src="{src}"{style}>',
     ]
     if config.get("title"):

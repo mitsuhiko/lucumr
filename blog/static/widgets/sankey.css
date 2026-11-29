@@ -4,7 +4,7 @@
   font-size: var(--sankey-font, 13px);
   /* a halo in the colour behind, so labels read over the ribbons */
   paint-order: stroke;
-  stroke: var(--widget-halo, var(--background-color));
+  stroke: var(--background-color);
   stroke-width: 4px;
   stroke-linejoin: round;
 }

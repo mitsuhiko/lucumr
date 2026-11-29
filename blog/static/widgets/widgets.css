@@ -1,6 +1,6 @@
 /* Interactive figures in posts (see WIDGETS.md): what every widget shares.
    A widget's own stylesheet (widgets/NAME.css) only lays out its insides;
-   frames, captions, type, controls and colours come from here. */
+   the figure, captions, type, controls and colours come from here. */
 
 :root {
   /* the chart palette: widgets name colours by these (config "color: red",
@@ -19,44 +19,23 @@
   --chart-paper: var(--background-color);
 
   --widget-font-mono: 'Ubuntu Mono', 'Consolas', monospace;
-  --widget-panel: var(--table-background-color);
 }
 
-/* ---- frames ------------------------------------------------------------ */
+/* ---- the figure ----------------------------------------------------------- */
 
+/* in the text column like an image, title and caption centred: no box, no
+   background of its own */
 figure.widget {
   margin: 34px 0;
   padding: 0;
   font-size: 15px;
   line-height: 1.5;
+  text-align: center;
 }
 figure.widget * { box-sizing: border-box; }
 
 /* the body keeps its room while the module loads, so the page doesn't jump */
-.widget-body { min-height: var(--widget-height, 0); }
-
-/* card: a panel exactly as wide as a code block, its insides lined up with
-   the text around it.  For widgets with controls. */
-figure.widget-card {
-  margin: 34px -30px;
-  padding: 18px 30px 16px;
-  background: var(--widget-panel);
-  border-radius: 2px;
-  box-shadow: 0 0 3px var(--pre-shadow);
-}
-
-/* plain: a figure in the text column, like an image.  For charts. */
-figure.widget-plain { text-align: center; }
-figure.widget-plain .widget-body { text-align: initial; }
-
-@media only screen and (max-width: 800px) {
-  /* the card runs to the edges of the screen, its insides still in line */
-  figure.widget-card {
-    margin: 28px -12px;
-    padding: 14px 12px 12px;
-    border-radius: 0;
-  }
-}
+.widget-body { min-height: var(--widget-height, 0); text-align: initial; }
 
 /* ---- title, caption, fallback ------------------------------------------ */
 
@@ -112,7 +91,6 @@ figure.widget figcaption p + p { margin-top: 6px; }
 .widget-panel {
   border: 1px solid var(--border-color);
   border-radius: 3px;
-  background: var(--background-color);
 }
 
 /* a row of numbers: label above, big value below */
@@ -139,7 +117,7 @@ figure.widget figcaption p + p { margin-top: 6px; }
    the edges of the screen */
 .widget-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
 @media only screen and (max-width: 800px) {
-  figure.widget-plain .widget-scroll { margin: 0 -12px; padding: 0 12px; }
+  figure.widget .widget-scroll { margin: 0 -12px; padding: 0 12px; }
 }
 
 /* ---- controls ------------------------------------------------------------ */
@@ -228,6 +206,3 @@ figure.widget figcaption p + p { margin-top: 6px; }
 
 /* ---- feeds ------------------------------------------------------------- */
 .widget-feed { font-style: italic; }
-
-/* what text halos in charts are drawn in: the colour behind the widget */
-figure.widget-card { --widget-halo: var(--widget-panel); }

@@ -59,9 +59,7 @@ function chart(ctx, data, word, width) {
     role: "img", "aria-labelledby": `${titleId} ${descId}`,
   },
   svg("title", { id: titleId }, `${word.word}: Google Trends interest`),
-  svg("desc", { id: descId }, `Averaged Google Trends interest in “${word.word}”. 2004 to 2023 as annual means; since 2024 as a three month moving average.`),
-  svg("rect", { x: historyStart, y: top, width: historyEnd - historyStart, height: plotBottom - top, class: "trends-bg-history" }),
-  svg("rect", { x: recentStart, y: top, width: recentEnd - recentStart, height: plotBottom - top, class: "trends-bg-recent" }));
+  svg("desc", { id: descId }, `Averaged Google Trends interest in “${word.word}”. 2004 to 2023 as annual means; since 2024 as a three month moving average.`));
 
   for (const tick of [0, 25, 50, 75, 100]) {
     root.append(line(historyStart, y(tick), historyEnd, y(tick), "grid"),

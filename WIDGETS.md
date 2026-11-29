@@ -24,7 +24,6 @@ The build uses these keys itself:
 | `title` | Shown above the widget in small caps (and passed on: charts use it as their accessible name). |
 | `caption` | Markdown, shown below the widget.  Put explanations here, not in the widget's code. |
 | `data` | A data file (`.json`, `.yaml`, `.yml`) in the post's folder, inlined into the page as `config.data`.  A path starting with `/` is relative to `blog/`. |
-| `frame` | `card` or `plain` (see below); each widget has a default. |
 | `height` | Pixels to keep free while the widget loads, so the page doesn't jump. |
 | `fallback` | Text for readers without JavaScript. |
 
@@ -38,22 +37,18 @@ rebuilds the post, as does a change to the files of a widget it uses.
 Feeds and the markdown copy don't run widgets: in the feeds a figure keeps its
 title and caption and gets a link to the post instead of the widget.
 
-## Frames
+## Look
 
-- **card**: a panel exactly as wide as a code block (30px past the text on each
-  side, with the shadow and radius of `pre`), its contents in line with the text.
-  On phones it runs to the edges of the screen.  For widgets you operate:
-  pickers, sliders, play buttons.
-- **plain**: a figure in the text column, centred like an image.  For charts you
-  look at.
+Every widget sits in the text column like an image: no box around it, no
+background of its own.  Title and caption are centred above and below it.
 
 ## Files
 
 | File | What |
 |---|---|
-| `generator/widgets.py` | Build side: the registry (`WIDGETS`: name → default frame), the ```` ```widget ```` block, data files, head assets, feeds. |
+| `generator/widgets.py` | Build side: the registry (`WIDGETS`), the ```` ```widget ```` block, data files, head assets, feeds. |
 | `blog/static/widgets/core.js` | On every page: finds `figure[data-widget]`, imports the widget's module, mounts it, unmounts it on htmx navigation. |
-| `blog/static/widgets/widgets.css` | On every page: the chart palette, frames, title and caption, controls (buttons, selects, sliders, play buttons), bars, legends, stats. |
+| `blog/static/widgets/widgets.css` | On every page: the chart palette, the figure, title and caption, controls (buttons, selects, sliders, play buttons), bars, legends, stats. |
 | `blog/static/widgets/NAME.js` | A widget: an ES module. |
 | `blog/static/widgets/NAME.css` | Optional: the layout of that widget's insides.  It goes into the head of the posts that use it. |
 
@@ -72,7 +67,7 @@ export function mount(body, config, ctx) {
 }
 ```
 
-Then add `"NAME": {"frame": "card"}` to `WIDGETS` in `generator/widgets.py`.
+Then add `"NAME"` to `WIDGETS` in `generator/widgets.py`.
 
 `ctx` has:
 
