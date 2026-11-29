@@ -160,6 +160,7 @@ function draw(ctx, chart, title, width) {
     const first = node.col === 0 && ncol > 1;
     const tx = first ? node.x - 8 : node.x + NODE_WIDTH + 8;
     const text = svg("text", {
+      class: "halo",
       x: tx,
       y: node.labelTop + lineHeight / 2,
       "text-anchor": first ? "end" : "start",

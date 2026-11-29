@@ -55,7 +55,7 @@ function chart(ctx, data, word, width) {
   const descId = ctx.id("trend-desc");
 
   const root = svg("svg", {
-    class: "widget-svg trends-svg", width, height, viewBox: `0 0 ${width} ${height}`,
+    class: "widget-svg", width, height, viewBox: `0 0 ${width} ${height}`,
     role: "img", "aria-labelledby": `${titleId} ${descId}`,
   },
   svg("title", { id: titleId }, `${word.word}: Google Trends interest`),
@@ -69,32 +69,35 @@ function chart(ctx, data, word, width) {
   root.append(line(historyStart, plotBottom, historyEnd, plotBottom, "axis"),
     line(recentStart, plotBottom, recentEnd, plotBottom, "axis"));
 
+  // colours: the word's line blue, the historic mean red
+  const LINE = ctx.ui.tone("blue"), MEAN = ctx.ui.tone("red");
   const meanY = y(word.baseline);
   const recentMeanY = y(word.recent);
-  root.append(line(historyStart, meanY, historyEnd, meanY, "trends-mean"),
-    line(recentStart, meanY, recentEnd, meanY, "trends-mean"),
-    line(recentStart, recentMeanY, recentEnd, recentMeanY, "trends-recent-mean"));
+  root.append(svg("line", { x1: historyStart, y1: meanY, x2: historyEnd, y2: meanY, class: "ref", style: MEAN }),
+    svg("line", { x1: recentStart, y1: meanY, x2: recentEnd, y2: meanY, class: "ref", style: MEAN }),
+    svg("line", { x1: recentStart, y1: recentMeanY, x2: recentEnd, y2: recentMeanY, class: "ref is-dotted is-faint", style: LINE }));
 
-  root.append(svg("path", { d: path(history, xHistory), class: "trends-line" }),
-    svg("path", { d: path(recent, xRecent), class: "trends-line" }));
+  root.append(svg("path", { d: path(history, xHistory), class: "series", style: LINE }),
+    svg("path", { d: path(recent, xRecent), class: "series", style: LINE }));
   if (history.length && recent.length) {
     const a = history[history.length - 1], b = recent[0];
     root.append(svg("path", {
       d: `M${xHistory(a.t).toFixed(1)} ${y(a.v).toFixed(1)}L${xRecent(b.t).toFixed(1)} ${y(b.v).toFixed(1)}`,
-      class: "trends-line trends-connector",
+      class: "series is-dashed is-faint",
+      style: LINE,
     }));
   }
   for (const [year, v] of word.annual.filter(([year]) => year % 5 === 0)) {
-    root.append(svg("circle", { cx: xHistory(year + 0.5), cy: y(v), r: 3, class: "trends-dot", opacity: 0.7 }));
+    root.append(svg("circle", { cx: xHistory(year + 0.5), cy: y(v), r: 3, class: "point is-faint", style: LINE }));
   }
   if (recent.length) {
     const last = recent[recent.length - 1];
-    root.append(svg("circle", { cx: xRecent(last.t), cy: y(last.v), r: 4.5, class: "trends-dot" }));
+    root.append(svg("circle", { cx: xRecent(last.t), cy: y(last.v), r: 4.5, class: "point", style: LINE }));
   }
 
   // the break between the two scales
   const bx = historyEnd + gap / 2;
-  root.append(svg("path", { d: `M${bx - 7} ${plotBottom - 6}l6 12M${bx + 1} ${plotBottom - 6}l6 12`, class: "trends-break" }));
+  root.append(svg("path", { d: `M${bx - 7} ${plotBottom - 6}l6 12M${bx + 1} ${plotBottom - 6}l6 12`, class: "break" }));
 
   const axisY = plotBottom + 19;
   const lastYear = firstYear + years - 1, midYear = Math.round((firstYear + lastYear) / 2);
@@ -108,47 +111,32 @@ function chart(ctx, data, word, width) {
     text(recentStart, top - 9, narrow ? "2024–now" : "2024–now, 3-month average", { class: "is-strong" }));
   // the means, labelled over the lines (above the one, below the other, so they part)
   const above = meanY > recentMeanY;
-  root.append(text(recentEnd - 4, meanY + (above ? 15 : -7), `historic mean ${formatMean(word.baseline)}`, { "text-anchor": "end", class: "trends-label trends-label-mean" }),
-    text(recentEnd - 4, recentMeanY + (above ? -7 : 15), `recent mean ${formatMean(word.recent)}`, { "text-anchor": "end", class: "trends-label trends-label-recent" }));
+  root.append(text(recentEnd - 4, meanY + (above ? 15 : -7), `historic mean ${formatMean(word.baseline)}`, { "text-anchor": "end", class: "halo is-toned", style: MEAN }),
+    text(recentEnd - 4, recentMeanY + (above ? -7 : 15), `recent mean ${formatMean(word.recent)}`, { "text-anchor": "end", class: "halo is-toned", style: LINE }));
   return root;
 }
 
 export function mount(body, config, ctx) {
-  const { h } = ctx;
+  const { h, ui } = ctx;
   const data = config.data;
-  const selectId = ctx.id("trends-word");
 
-  const select = h("select", { class: "widget-select", id: selectId },
-    data.words.map((w) => h("option", { value: w.word },
-      `${w.word} (${formatPct(w.increasePct)}, ${formatRatio(w.coding.ratio)} coding)`)));
-  const stat = (label, accent) => {
-    const value = h("span", accent ? "widget-stat-value is-accent" : "widget-stat-value", "—");
-    return { node: h("div", "widget-stat widget-panel", h("span", "widget-label", label), value), value };
-  };
-  const stats = [
-    stat("2004–2023 mean"),
-    stat("2024–now mean"),
-    stat("trends increase", true),
-    stat("coding / wordfreq", true),
-  ];
-  const plot = h("div", "widget-panel trends-plot");
-
-  body.append(
-    h("div", "trends-head",
-      h("div", null, h("label", { class: "widget-label", for: selectId }, "Word"), select),
-      config.intro ? h("p", "trends-intro widget-muted", config.intro) : null),
-    h("div", { class: "widget-stats", "aria-live": "polite" }, stats.map((s) => s.node)),
-    plot);
+  const picker = ui.select("Word", data.words.map((w) =>
+    [w.word, `${w.word} (${formatPct(w.increasePct)}, ${formatRatio(w.coding.ratio)} coding)`]), render);
+  const stats = ui.stats([
+    ["2004–2023 mean"],
+    ["2024–now mean"],
+    ["trends increase", true],
+    ["coding / wordfreq", true],
+  ]);
+  const plot = h("div", "widget-panel");
+  body.append(ui.controls(picker.el, config.intro ? ui.note(config.intro) : null), stats.el, plot);
 
   let width = 0;
   function render() {
-    const word = data.words.find((w) => w.word === select.value) || data.words[0];
-    stats[0].value.textContent = formatMean(word.baseline);
-    stats[1].value.textContent = formatMean(word.recent);
-    stats[2].value.textContent = formatRatio(word.multiplier);
-    stats[3].value.textContent = formatRatio(word.coding.ratio);
+    const word = data.words.find((w) => w.word === picker.select.value) || data.words[0];
+    stats.set([formatMean(word.baseline), formatMean(word.recent),
+      formatRatio(word.multiplier), formatRatio(word.coding.ratio)]);
     if (width) plot.replaceChildren(chart(ctx, data, word, width));
   }
-  ctx.listen(select, "change", render);
   ctx.onResize((w) => { width = w - 2; render(); }, plot);
 }

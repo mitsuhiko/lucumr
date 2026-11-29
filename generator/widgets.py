@@ -198,8 +198,12 @@ def dependencies(source_path, content):
     deps = []
     folder = BLOG_FOLDER / asset_folder(source_path)
     if folder.is_dir():
-        deps.extend(p for p in folder.rglob("*") if p.is_file())
-    for name in set(used_widgets(content)):
+        # (the folders too: removing a file changes only their mtime)
+        deps.extend(p for p in [folder, *folder.rglob("*")])
+    names = set(used_widgets(content))
+    if names:
+        deps.append(WIDGETS_FOLDER)
+    for name in names:
         deps.extend(WIDGETS_FOLDER.glob(f"{name}.*"))
     return deps
 

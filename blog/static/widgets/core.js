@@ -61,6 +61,160 @@
   const h = (tag, props, ...children) => build(document.createElement(tag), props, children);
   const svg = (tag, props, ...children) => build(document.createElementNS(SVG_NS, tag), props, children);
 
+  // ---- components --------------------------------------------------------------
+  // The pieces widgets are built from.  Their look is in widgets.css; a widget
+  // composes these and lays them out, it doesn't style them.  Colours are
+  // palette names ("red", "blue", …), passed on as --tone.
+  const ICONS = {
+    play: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>',
+    pause: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5h2.5v9h-2.5zM7 1.5h2.5v9h-2.5z" fill="currentColor"/></svg>',
+  };
+  // style="--tone: var(--chart-red)" for a palette name
+  const tone = (name) => (name ? `--tone: var(--chart-${name})` : null);
+
+  function makeUI(ctx) {
+    const ui = {
+      tone,
+
+      // a label (small caps) over a control
+      field(label, control) {
+        const id = control.id || (control.id = ctx.id("field"));
+        return h("div", "widget-field", h("label", { class: "widget-label", for: id }, label), control);
+      },
+      // a row of controls with a note beside them
+      controls(...children) {
+        return h("div", "widget-controls", ...children);
+      },
+      note: (text) => h("p", "widget-note", text),
+      // a line of text that says what is shown now
+      status: (text = "") => h("div", "widget-status", text),
+      button(label, onclick, props = {}) {
+        return h("button", { class: "widget-button", type: "button", onclick, ...props }, label);
+      },
+      // a play/pause button: an icon only (text arrows turn into emoji on phones)
+      play(onclick) {
+        const el = h("button", { class: "widget-button widget-play", type: "button", onclick });
+        const set = (playing) => {
+          const icon = playing ? "pause" : "play";
+          if (el.dataset.icon === icon) return;
+          el.dataset.icon = icon;
+          el.innerHTML = ICONS[icon];
+          el.setAttribute("aria-label", icon);
+          el.title = icon;
+        };
+        set(false);
+        return { el, set };
+      },
+      // select: options as [[value, text]]
+      select(label, options, onchange) {
+        const select = h("select", { class: "widget-select" },
+          options.map(([value, text]) => h("option", { value }, text)));
+        ctx.listen(select, "change", () => onchange(select.value));
+        return { el: ui.field(label, select), select };
+      },
+      // buttons of which one is on: options as [[value, text]]
+      toggles(label, options, onpick) {
+        const buttons = options.map(([value, text]) => {
+          const b = ui.button(text, () => onpick(value));
+          b.dataset.value = value;
+          return b;
+        });
+        const el = h("div", "widget-row widget-toggles", h("span", "widget-label", label), buttons);
+        // value: the one that is on; disabled(value): whether one can't be picked
+        const update = (value, disabled = () => false) => {
+          for (const b of buttons) {
+            b.disabled = disabled(b.dataset.value);
+            b.classList.toggle("is-on", b.dataset.value === String(value) && !b.disabled);
+          }
+        };
+        return { el, buttons, update };
+      },
+      // a slider between two named ends
+      range({ start, end, label, min = 0, max = 1, step = 1, value = 0 }, oninput) {
+        const input = h("input", { class: "widget-slider", type: "range", min, max, step, "aria-label": label });
+        input.value = value;
+        if (oninput) ctx.listen(input, "input", () => oninput(+input.value));
+        const el = h("div", "widget-row widget-range",
+          h("span", "widget-range-end", start), input, h("span", "widget-range-end", end));
+        return { el, input };
+      },
+      // horizontal bars: items as [[label, colour]]; update([[fraction, text, hidden]])
+      bars(items) {
+        const rows = items.map(([label, color]) => {
+          const fill = h("span", { class: "widget-bar-fill" });
+          const value = h("span", "widget-bar-value");
+          const row = h("div", { class: "widget-bar", style: tone(color) },
+            h("span", "widget-bar-label", label), h("span", "widget-bar-track", fill), value);
+          return { row, fill, value };
+        });
+        const update = (values) => rows.forEach((r, i) => {
+          const [v, text, hidden] = values[i];
+          r.row.hidden = !!hidden;
+          r.fill.style.width = Math.max(0, Math.min(1, v)) * 100 + "%";
+          r.value.textContent = text;
+        });
+        return { el: h("div", "widget-bars", rows.map((r) => r.row)), update };
+      },
+      // swatches and labels: items as [[label, colour]], then a note
+      legend(items, note) {
+        return h("div", "widget-row widget-legend",
+          items.map(([label, color]) => h("span", { class: "widget-legend-item", style: tone(color) },
+            h("span", "widget-swatch"), label)),
+          note ? h("span", "widget-muted", note) : null);
+      },
+      // numbers with a label each: items as [[label, accent]]; set([values])
+      stats(items) {
+        const values = items.map(([, accent]) => h("span", accent ? "widget-stat-value is-accent" : "widget-stat-value", "—"));
+        const el = h("div", { class: "widget-stats", "aria-live": "polite" },
+          items.map(([label], i) => h("div", "widget-stat", h("span", "widget-label", label), values[i])));
+        return { el, set: (texts) => texts.forEach((t, i) => { values[i].textContent = t; }) };
+      },
+      // a row of tokens: set([[text, colour | "off" | null, strong]])
+      tokens() {
+        const el = h("div", "widget-tokens");
+        const set = (tokens) => el.replaceChildren(...tokens.map(([text, color, strong]) =>
+          h("span", {
+            class: `widget-token${color === "off" ? " is-off" : color ? " is-toned" : ""}${strong ? " is-strong" : ""}`,
+            style: color && color !== "off" ? tone(color) : null,
+          }, text)));
+        return { el, set };
+      },
+      // an item with a head line (action, name, note) and its content below
+      entry({ action, name, note }, ...content) {
+        return h("div", "widget-entry",
+          h("div", "widget-row widget-entry-head", action, name ? h("b", "widget-entry-name", name) : null,
+            note ? h("span", "widget-muted", note) : null),
+          ...content);
+      },
+      // main content with a narrow column beside it
+      split(main, side) {
+        return h("div", "widget-split", h("div", "widget-grow", main), h("div", "widget-side", side));
+      },
+      // a canvas as wide as its box, drawn by draw(g, width, height) when it
+      // resizes, when the theme changes and when redraw() is called
+      canvas(height, draw) {
+        const el = h("canvas", { class: "widget-canvas", style: { height: height + "px" } });
+        const g = el.getContext("2d");
+        let busy = false, again = false;
+        async function redraw() {
+          if (!el.isConnected) return;
+          if (busy) { again = true; return; }
+          busy = true;
+          const dpr = window.devicePixelRatio || 1, w = el.clientWidth || 600;
+          if (el.width !== Math.round(w * dpr)) { el.width = Math.round(w * dpr); el.height = Math.round(height * dpr); }
+          g.setTransform(dpr, 0, 0, dpr, 0, 0);
+          try { await draw(g, w, height); } finally { busy = false; }
+          if (again) { again = false; redraw(); }
+        }
+        ctx.onTheme(redraw);
+        // (first drawn once the widget is built: drawing may need what comes after)
+        queueMicrotask(() => ctx.onResize(redraw, el));
+        return { el, redraw };
+      },
+    };
+    return ui;
+  }
+
   // ---- mounting --------------------------------------------------------------
   function makeContext(figure, body, config) {
     const cleanups = [];
@@ -116,6 +270,7 @@
       // the font of labels in charts, for canvas
       font: (px = 12, weight = 400) => `${weight} ${px}px ${MONO}`,
     };
+    ctx.ui = makeUI(ctx);
     // the last registered goes first
     const dispose = () => {
       while (cleanups.length) {
