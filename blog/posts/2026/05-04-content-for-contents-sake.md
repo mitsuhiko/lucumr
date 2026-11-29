@@ -44,11 +44,21 @@ You can click through it; this is what the change over time looks like.  Note
 that these are all words from agent output in my coding sessions that are
 inflated compared to historical norms:
 
-<div data-llm-word-trends>Loading word trend chart…</div>
-
-<script src="/static/llm-word-trends.js"></script>
-
-<noscript>The interactive word trend chart requires JavaScript.</noscript>
+```widget word-trends
+# word-trends.json: Google Trends CSV exports (US); the coding numbers are
+# observed counts in 90 days of coding-agent output divided by the counts
+# wordfreq expects.  Baseline: monthly mean 2004-01..2023-12; recent: monthly
+# mean 2024-01..2026-04.
+data: word-trends.json
+intro: >
+  Google Trends values are normalized per word.  The picker shows both the
+  increase in search interest and how far the word diverged from wordfreq in
+  coding-agent sessions.
+caption: >
+  Trend increase is the mean from 2024-01 to 2026-04 divided by the pre-2024
+  mean.  Coding divergence is the observed count divided by the count expected
+  from wordfreq.
+```
 
 Something is going on for sure.  Google Trends, in theory, reflects words that
 people search for.  In theory, maybe agents are doing some of the Googling, but

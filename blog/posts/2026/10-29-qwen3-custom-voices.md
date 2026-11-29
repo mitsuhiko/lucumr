@@ -98,11 +98,13 @@ wavs, sr = design.generate_voice_design(
 
 You can see how the two different voices behave, particularly when blended together:
 
-<div data-interactive data-qwen-tts="voices">Loading the voice samples…</div>
-
-<script src="/static/qwen3-tts-voices.js"></script>
-
-<noscript>The interactive voice samples require JavaScript.</noscript>
+```widget qwen-tts
+view: voices
+caption: >
+  Left: the first seconds of each reference, as a spectrogram (time to the
+  right, pitch up, brighter is louder; click to play).  Right: its speaker
+  embedding, the 2048 numbers Base extracts from the whole recording.
+```
 
 ## Voice Embeddings
 
@@ -140,7 +142,13 @@ armin, designed = fingerprint("voices/armin.flac"), fingerprint("voices/designed
 
 Here is the same sentence in eleven blends:
 
-<div data-interactive data-qwen-tts="blend">Loading the voice samples…</div>
+```widget qwen-tts
+view: blend
+caption: >
+  The bars are a speaker verification model (WavLM, unrelated to Qwen)
+  comparing the clip with each reference recording.  The embedding on the
+  right is the blended one CustomVoice was given.
+```
 
 Note that it stops sounding like me quite quickly, but it retains some of my
 features.  And it for sure ends up with creating a unique voice regardless.
@@ -185,7 +193,13 @@ finds me from the conference clip in 97% of the windows.
 Here are 20 minutes of that podcast, classified by speaker with the different
 approaches:
 
-<div data-interactive data-qwen-tts="detect">Loading the voice samples…</div>
+```widget qwen-tts
+view: detect
+caption: >
+  Each block is a 2-second window, one per second.  Right means matching
+  where ECAPA and WavLM, clustering the episode on their own, agree (98% of the
+  speech).
+```
 
 ## Instructed Cloned Voices
 
@@ -234,7 +248,13 @@ wav, rate = say(
 
 Pick a speaker for the slot, a model and an instruction:
 
-<div data-interactive data-qwen-tts="slot">Loading the voice samples…</div>
+```widget qwen-tts
+view: slot
+caption: >
+  Emotion bars: a classifier trained on acted speech (four classes)
+  listening to the clip.  Similarity bars: WavLM speaker verification against
+  the reference recordings.
+```
 
 Instructions work on cloned voices, but less reliably than on the built-in
 speakers, and it depends on the emotion, but honestly, it came out better than I
@@ -268,7 +288,15 @@ def move(xvec, t):
 
 Here is the result for my clone:
 
-<div data-interactive data-qwen-tts="gender">Loading the voice samples…</div>
+```widget qwen-tts
+view: gender
+caption: >
+  Top: every voice’s position along the gender direction (filled: the 28
+  VoiceDesign voices the direction was computed from; hollow: CustomVoice’s
+  nine built-in speakers, which were not used).  Dashed: where the voice
+  started; purple: where it is now.  Bars: a gender classifier (wav2vec2) and
+  WavLM speaker verification against the voice’s own reference recording.
+```
 
 Anyways, that's that.  If you want to play around with Qwen3 TTS I hope this was
 of some help, and maybe you got some ideas of what to do with the voice

@@ -1,0 +1,29 @@
+/* Qwen3-TTS voice samples (widgets/qwen-tts.js) */
+.qtts-voice { margin: 0 0 12px; }
+.qtts-voice:last-child { margin-bottom: 0; }
+.qtts-voice-head { margin: 0 0 5px; gap: 4px 10px; }
+.qtts-name { flex: none; }
+.qtts-pair { display: flex; gap: 10px; align-items: stretch; }
+.qtts-print { width: 128px; flex: none; align-self: flex-end; }
+.qtts-status { margin: 8px 0; font-size: 14px; }
+.qtts-end { font-weight: 600; min-width: 52px; }
+.qtts-end:last-child { text-align: right; }
+.qtts-key { min-width: 92px; margin: 0; }
+
+/* the prompt the model sees, as tokens */
+.qtts-prompt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0 4px;
+  font: 12px/1.4 var(--widget-font-mono);
+}
+.qtts-token { padding: 2px 7px; border-radius: 3px; background: var(--code-background-color); }
+.qtts-token.is-instruct { background: color-mix(in srgb, var(--chart-red) 20%, transparent); }
+.qtts-token.is-slot { background: color-mix(in srgb, var(--chart-orange) 25%, transparent); font-weight: 700; }
+.qtts-token.is-off { opacity: 0.6; text-decoration: line-through; }
+
+@media only screen and (max-width: 600px) {
+  .qtts-print { width: 84px; }
+  .qtts-key { min-width: 0; flex-basis: 100%; }
+}

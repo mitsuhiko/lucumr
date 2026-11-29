@@ -24,6 +24,10 @@
     <link rel="stylesheet" href="/static/fonts.css" type="text/css">
     <link rel="stylesheet" href="/static/style-2025.css" type="text/css">
     <link rel="stylesheet" href="/static/_pygments.css" type="text/css">
+    {#- interactive figures in posts (see WIDGETS.md): the shared styles here,
+        each widget's own stylesheet and module in the head of its posts #}
+    <link rel="stylesheet" href="{{ static_url('widgets/widgets.css') }}" type="text/css">
+    {%- block widget_assets %}{% endblock %}
     <meta name="title" content="{{ self.title() }}">
     <meta property="og:title" content="{{ self.title() }}">
     <meta property="og:site_name" content="Armin Ronacher's Thoughts and Writings">
@@ -84,6 +88,7 @@
     </script>
     <script src="/static/htmx-bundle.min.js"></script>
     <script src="/static/app.js"></script>
+    <script src="{{ static_url('widgets/core.js') }}"></script>
     {#- header/footer artwork (see ART.md): core, build data, the variants,
         then the boot.  ridgeline (the default) is strata's header over
         sketchbook's footer; classic is the old metaballs, kept as a fallback.

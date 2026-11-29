@@ -12,7 +12,7 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, is_undefined
 
-from generator import art
+from generator import art, widgets
 from generator.pagination import Pagination
 from generator.config import CONFIG
 from generator.markup import (
@@ -29,20 +29,13 @@ PDF_HOST = "https://raw.githubusercontent.com/mitsuhiko/talks/main/pdfs/"
 _FEED_SCRIPT_RE = re.compile(
     r"<(script|noscript)\b[^>]*>.*?</\1>\s*", re.DOTALL | re.IGNORECASE
 )
-_FEED_INTERACTIVE_RE = re.compile(
-    r"<div\b[^>]*\bdata-interactive\b[^>]*>.*?</div>", re.DOTALL | re.IGNORECASE
-)
 
 
 def feed_html(fragment, post_url):
-    """Post HTML for feeds: scripts dropped, interactive placeholders (``<div
-    data-interactive>``) replaced with a link to the post."""
-    html = _FEED_SCRIPT_RE.sub("", str(fragment)).replace("<p></p>", "")
-    return _FEED_INTERACTIVE_RE.sub(
-        f'<p><em><a href="{post_url}">Interactive demo: see the post on the '
-        f"website.</a></em></p>",
-        html,
-    )
+    """Post HTML for feeds: widgets replaced with a link to the post, scripts
+    dropped."""
+    html = widgets.feed_html(str(fragment), post_url)
+    return _FEED_SCRIPT_RE.sub("", html).replace("<p></p>", "")
 
 
 class BlogPost:
@@ -138,7 +131,9 @@ class BlogPost:
 
     def render_content(self):
         """Render content based on file type."""
-        return render_markdown(self.content)
+        return render_markdown(
+            self.content, self.builder.project_folder / self.source_path
+        )
 
     def render_summary(self):
         """Render summary as HTML."""
@@ -261,6 +256,7 @@ class Builder:
             get_tags=self._get_tags,
             today=self._get_today,
             art_marker=self._art_marker,
+            static_url=widgets.static_url,
         )
         self.jinja_env.filters["dateonlyformat"] = self._date_only_format
 
@@ -457,6 +453,7 @@ class Builder:
             "ctx": post,
             "slug": post.slug,
             "social_image_url": social_image_url,
+            "widget_assets": widgets.widget_assets(content_data["widgets"]),
         }
 
         html = self.jinja_env.get_template("content_display.html").render(context)
@@ -850,10 +847,14 @@ class Builder:
 
         # Every page goes through the layout, so a change to any template
         # makes all of them stale (and with them the indexes and feeds)
+        # (and so does a change to the widget files every page loads)
         templates_mtime = max(
             (
                 p.stat().st_mtime
-                for p in (Path(__file__).parent / "templates").rglob("*")
+                for p in [
+                    *(Path(__file__).parent / "templates").rglob("*"),
+                    *widgets.SHARED_FILES,
+                ]
                 if p.is_file()
             ),
             default=0,
@@ -863,8 +864,12 @@ class Builder:
         for post in self.posts + self.pages:
             output_path = Path(post.output_path)
             source_path = Path(post.source_path)
+            # a post's data files and the widgets it uses count as its source
+            dependencies = widgets.dependencies(source_path.resolve(), post.content)
             if not output_path.exists() or output_path.stat().st_mtime < max(
-                source_path.stat().st_mtime, templates_mtime
+                source_path.stat().st_mtime,
+                templates_mtime,
+                *(p.stat().st_mtime for p in dependencies),
             ):
                 self.build_post(post)
                 print(f"Rebuilt {post.source_path}")
@@ -889,6 +894,7 @@ class Builder:
             self.project_folder / "talks.yaml",
             Path(__file__).parent / "templates" / "talks.html",
             Path(__file__).parent / "templates" / "layout.html",
+            *widgets.SHARED_FILES,
         ]
 
         if self._needs_rebuild(talks_output, *talks_dependencies):

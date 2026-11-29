@@ -1,0 +1,233 @@
+/* Interactive figures in posts (see WIDGETS.md): what every widget shares.
+   A widget's own stylesheet (widgets/NAME.css) only lays out its insides;
+   frames, captions, type, controls and colours come from here. */
+
+:root {
+  /* the chart palette: widgets name colours by these (config "color: red",
+     ctx.color("red") for canvas), never by hex */
+  --chart-blue: var(--primary-color);
+  --chart-red: var(--secondary-color);
+  --chart-navy: var(--header-color);
+  --chart-orange: light-dark(#c4700c, #ee9a3a);
+  --chart-purple: light-dark(#7d4cc4, #c07bff);
+  --chart-yellow: light-dark(#b08a00, #f5c542);
+  --chart-green: light-dark(#2f8a4c, #6fcf8f);
+  --chart-grey: light-dark(#93a1ad, #6f87a0);
+  --chart-grid: var(--border-color);
+  --chart-text: var(--text-color);
+  --chart-faded: var(--faded-color);
+  --chart-paper: var(--background-color);
+
+  --widget-font-mono: 'Ubuntu Mono', 'Consolas', monospace;
+  --widget-panel: var(--table-background-color);
+}
+
+/* ---- frames ------------------------------------------------------------ */
+
+figure.widget {
+  margin: 34px 0;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+figure.widget * { box-sizing: border-box; }
+
+/* the body keeps its room while the module loads, so the page doesn't jump */
+.widget-body { min-height: var(--widget-height, 0); }
+
+/* card: a panel exactly as wide as a code block, its insides lined up with
+   the text around it.  For widgets with controls. */
+figure.widget-card {
+  margin: 34px -30px;
+  padding: 18px 30px 16px;
+  background: var(--widget-panel);
+  border-radius: 2px;
+  box-shadow: 0 0 3px var(--pre-shadow);
+}
+
+/* plain: a figure in the text column, like an image.  For charts. */
+figure.widget-plain { text-align: center; }
+figure.widget-plain .widget-body { text-align: initial; }
+
+@media only screen and (max-width: 800px) {
+  /* the card runs to the edges of the screen, its insides still in line */
+  figure.widget-card {
+    margin: 28px -12px;
+    padding: 14px 12px 12px;
+    border-radius: 0;
+  }
+}
+
+/* ---- title, caption, fallback ------------------------------------------ */
+
+/* the title above, small caps: also the label of fields inside widgets */
+.widget-title,
+.widget-label {
+  display: block;
+  margin: 0 0 12px;
+  color: var(--faded-color);
+  font: 700 12px/1.35 var(--widget-font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.widget-label { margin: 0 0 5px; font-size: 11px; }
+
+figure.widget figcaption {
+  margin: 12px 0 0;
+  color: var(--faded-color);
+  font-size: 14px;
+  line-height: 21px;
+}
+figure.widget figcaption p { margin: 0; }
+figure.widget figcaption p + p { margin-top: 6px; }
+
+.widget-fallback {
+  margin: 0;
+  padding: 18px;
+  color: var(--faded-color);
+  font-style: italic;
+  text-align: center;
+}
+
+/* ---- text ---------------------------------------------------------------- */
+
+.widget-muted { color: var(--faded-color); font-size: 14px; }
+.widget-mono { font-family: var(--widget-font-mono); }
+.widget-num { font-variant-numeric: tabular-nums; }
+
+/* ---- layout ------------------------------------------------------------ */
+
+.widget-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 8px 0;
+}
+.widget-row > .widget-grow,
+.widget-row > .widget-muted { flex: 1 1 12em; min-width: 0; }
+.widget-grow { flex: 1; min-width: 0; }
+
+/* a box inside a widget: a chart's plot, a number */
+.widget-panel {
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  background: var(--background-color);
+}
+
+/* a row of numbers: label above, big value below */
+.widget-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.widget-stat { min-width: 0; padding: 9px 11px; }
+.widget-stat .widget-label { margin-bottom: 3px; }
+.widget-stat-value {
+  display: block;
+  color: var(--header-color);
+  font: 500 clamp(22px, 3.4vw, 30px)/1.1 'Lora', serif;
+}
+.widget-stat-value.is-accent { color: var(--secondary-color); }
+
+@media only screen and (max-width: 600px) {
+  .widget-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* a scrolling box for charts that have a minimum width; on phones it runs to
+   the edges of the screen */
+.widget-scroll { overflow-x: auto; overscroll-behavior-x: contain; }
+@media only screen and (max-width: 800px) {
+  figure.widget-plain .widget-scroll { margin: 0 -12px; padding: 0 12px; }
+}
+
+/* ---- controls ------------------------------------------------------------ */
+
+.widget-button,
+.widget-select {
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  padding: 3px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+.widget-button { cursor: pointer; }
+.widget-button:hover:not(:disabled) { border-color: var(--primary-color); }
+.widget-button:disabled { opacity: 0.35; cursor: default; }
+.widget-button.is-on {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: var(--background-color);
+}
+.widget-select { max-width: 100%; padding-right: 26px; }
+
+/* a play/pause button: an icon only (text arrows turn into emoji on phones) */
+.widget-play {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  padding: 0;
+}
+.widget-play svg { display: block; width: 12px; height: 12px; }
+
+.widget-slider { flex: 1; min-width: 120px; accent-color: var(--primary-color); }
+
+/* ---- small charts in HTML ---------------------------------------------- */
+
+/* bars: label, track, value */
+.widget-bars { margin: 8px 0; }
+.widget-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 3px 0;
+  font-size: 14px;
+}
+.widget-bar-label { width: 170px; flex: none; color: var(--faded-color); }
+.widget-bar-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--code-background-color);
+  overflow: hidden;
+}
+.widget-bar-fill { display: block; height: 100%; transition: width 0.25s; }
+.widget-bar-value { width: 44px; text-align: right; font-variant-numeric: tabular-nums; }
+@media only screen and (max-width: 600px) {
+  .widget-bar-label { width: 120px; }
+}
+
+/* a legend: swatch and label */
+.widget-legend { gap: 6px 16px; margin: 0 0 10px; font-size: 14px; }
+.widget-legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.widget-swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+/* ---- charts in SVG and canvas ------------------------------------------ */
+
+.widget-svg { display: block; overflow: visible; }
+.widget-svg text {
+  fill: var(--chart-faded);
+  font: 12px var(--widget-font-mono);
+}
+.widget-svg .is-strong { fill: var(--chart-text); }
+.widget-svg .grid { stroke: var(--chart-grid); stroke-width: 1; opacity: 0.45; }
+.widget-svg .axis { stroke: var(--chart-grid); stroke-width: 1.2; }
+.widget-canvas { display: block; width: 100%; border-radius: 3px; }
+
+/* ---- feeds ------------------------------------------------------------- */
+.widget-feed { font-style: italic; }
+
+/* what text halos in charts are drawn in: the colour behind the widget */
+figure.widget-card { --widget-halo: var(--widget-panel); }

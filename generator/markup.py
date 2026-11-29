@@ -10,6 +10,7 @@ from marko.ext import footnote
 from marko.html_renderer import HTMLRenderer
 
 from generator.config import CONFIG
+from generator import widgets
 
 
 def highlight_code(code, language):
@@ -33,6 +34,9 @@ class PygmentsRenderer(HTMLRenderer):
         code = element.children[0].children if element.children else ""
         if isinstance(code, str):
             language = getattr(element, "lang", None) or ""
+            # ```widget NAME: an interactive figure (see generator/widgets.py)
+            if language == "widget":
+                return widgets.render_widget(getattr(element, "extra", "") or "", code)
             return highlight_code(code, language)
         return super().render_fenced_code(element)
 
@@ -43,8 +47,12 @@ class PygmentsRenderer(HTMLRenderer):
         return HTMLRenderer.escape_html(raw).replace("&quot;", '"')
 
 
-def render_markdown(content):
-    """Render Markdown content to HTML."""
+def render_markdown(content, source_path=None):
+    """Render Markdown content to HTML.
+
+    ``source_path`` (relative to the blog folder) is where the widgets of the
+    post find their data files; ``widgets`` in the result names the widgets
+    the post uses."""
     # Remove the first heading from content since we render it separately
     content_lines = content.split("\n")
     filtered_lines = []
@@ -59,12 +67,14 @@ def render_markdown(content):
         filtered_lines.append(line)
 
     filtered_content = "\n".join(filtered_lines)
-    html_content = markdown_to_html(filtered_content)
+    with widgets.render_context(source_path) as used_widgets:
+        html_content = markdown_to_html(filtered_content)
     html_title = markdown_to_html(title) if title else None
     return {
         "title": html_title.striptags() if html_title else None,
         "html_title": html_title,
         "fragment": html_content,
+        "widgets": used_widgets,
     }
 
 

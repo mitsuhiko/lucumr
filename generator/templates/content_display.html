@@ -17,6 +17,12 @@
   {% endif %}
 {% endblock %}
 
+{% block widget_assets %}
+  {%- for kind, url in widget_assets %}
+    <link rel="{{ kind }}" href="{{ url }}">
+  {%- endfor %}
+{% endblock %}
+
 {% block htmlhead %}
   {{ super() }}
   <meta name="description" content="{{ ctx.render_summary()|striptags }}">

@@ -61,6 +61,12 @@ Content in Markdown format...
 - Progressive enhancement with JavaScript for theme persistence
 - Web fonts with preloading for performance
 
+### Interactive Figures
+Charts and small tools in posts are widgets: a ```` ```widget NAME ```` block with
+YAML in the post, data files in a folder named like the post, code in
+`blog/static/widgets/`.  Never add `<script>` tags or one-off JS files to posts.
+See `WIDGETS.md`.
+
 ### Special Pages
 - `blog/about.md` - Author biography and contact
 - `blog/projects.md` - Portfolio and projects

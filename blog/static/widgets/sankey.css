@@ -1,0 +1,15 @@
+/* sankey diagrams (widgets/sankey.js) */
+.sankey-svg text {
+  fill: var(--chart-text);
+  font-size: var(--sankey-font, 13px);
+  /* a halo in the colour behind, so labels read over the ribbons */
+  paint-order: stroke;
+  stroke: var(--widget-halo, var(--background-color));
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.sankey-svg .sankey-value { font-weight: 700; }
+.sankey-svg .sankey-sub { fill: var(--chart-faded); font-size: calc(var(--sankey-font, 13px) * 0.92); }
+.sankey-links path { fill-opacity: 0.3; transition: fill-opacity 0.15s; }
+.sankey-links path:hover { fill-opacity: 0.6; }
+.sankey-svg { margin: 0 auto; }
