@@ -30,9 +30,6 @@ are my own.
 I also routinely use LLMs to give me ideas for how to simplify ideas and
 as a sparring partner in brain storming of blog posts.
 
-You can find the prompts I usually use [in the
-repository](https://github.com/mitsuhiko/lucumr/tree/main/.pi).
-
 <small>
 
 And yes, I'm a [long time user](/2007/5/21/getting-started-with-wsgi/) of em-dashes ;)
