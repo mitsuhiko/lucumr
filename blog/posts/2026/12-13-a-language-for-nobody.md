@@ -1,6 +1,6 @@
 ---
 tags: ['ai', 'thoughts', 'engineering', 'rust', 'go', 'python']
-summary: "Agents went to Rust, then rewrote the Rust compiler, and now they are growing their own languages."
+summary: "Agents now grow their own languages."
 facets:
   mood: {reflective: 0.84}
   scale: {craft: 0.62, community: 0.34}
