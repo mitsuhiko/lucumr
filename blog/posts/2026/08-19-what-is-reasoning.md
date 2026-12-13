@@ -22,7 +22,7 @@ facets:
 
 # What Is Reasoning
 
-A few weeks ago [a paper was shared](https://arxiv.org/html/2608.09867v1) that
+A few weeks ago [a paper was shared][paper-was-shared] that
 showed how to extract reasoning traces from closed-weight models.  Together
 with online discussions about tricking models into leaking them, it made me
 investigate it more out of curiosity.  Twitter seems full of half-truths and
@@ -32,7 +32,7 @@ happening.
 ## Hiding Traces
 
 Reasoning traces are usually hidden from us.  [We have lamented
-this](https://earendil.com/posts/session-portability/), but mostly have to
+this][we-have-lamented-this], but mostly have to
 accept it.  Open-weight models thankfully reveal them, and from their behavior
 you can see that their traces can be long and confusing.  This is probably a
 good reason to separate them from what is normally shown to users.
@@ -75,7 +75,7 @@ changing the effort invalidates the KV cache.  I think closed GPT models call
 reasoning effort "juice," since you can ask most models how much juice they
 have.
 
-In [DwarfStar](https://github.com/antirez/ds4) for DeepSeek with max reasoning
+In [DwarfStar][dwarfstar] for DeepSeek with max reasoning
 this is added to the system prompt:
 
 ```
@@ -95,7 +95,7 @@ thoughts to `/dev/null`.
 
 So in some sense the only "special" behavior for some models is not to think.
 That at times is done by "mechanically" removing the model's usual ways to think.
-In [DwarfStar](https://github.com/antirez/ds4), disabled thinking uses the
+In [DwarfStar][dwarfstar], disabled thinking uses the
 prefill `</think>`, while enabled thinking uses `<think>`, which are the tokens
 that close and start thinking.  GPT-OSS doesn't prefill but lets the model
 decide either way on its own.
@@ -104,7 +104,7 @@ But presumably, some inference APIs prefill the opening token when reasoning is
 enabled, so the model never samples it itself and might prevent the sampling of
 the reasoning token when disabled since it can be trivially detected.  This may
 explain why a [custom `think`
-tool](https://gist.github.com/mitsuhiko/0904a3d89741e8e3bcca1ca93ea076de) can
+tool][custom-think-tool] can
 trick models into putting some reasoning where it should not go — but only when
 native reasoning is disabled.
 
@@ -116,3 +116,8 @@ on this blog post because of safety filters.  Had to switch to Kimi.
 <img src="/static/gpt-5.6-terra-spell-check.png" alt="GPT-5.6-terra refusing to spell-check this blog post" style="width: 100%">
 
 </details>
+
+[paper-was-shared]: https://arxiv.org/html/2608.09867v1
+[we-have-lamented-this]: https://earendil.com/posts/session-portability/
+[dwarfstar]: https://github.com/antirez/ds4
+[custom-think-tool]: https://gist.github.com/mitsuhiko/0904a3d89741e8e3bcca1ca93ea076de

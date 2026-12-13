@@ -22,7 +22,7 @@ facets:
 
 # The Lazy User is OpenID's Security Issue
 
-For [Lincoln Loop](http://lincolnloop.com/) I am doing more with the
+For [Lincoln Loop][lincoln-loop] I am doing more with the
 Facebook API currently than is good for me. Now Facebook is not using
 OpenID but OAuth, but the core issue is the same and it becomes a little
 bit more obvious when you're doing OAuth based sign in. The problem is
@@ -82,7 +82,7 @@ different procedure than signing in with Facebook. You usually can't
 hook a different twitter account to the same user account that was
 already linked to Facebook or the other way round.
 
-The [OpenID Security Best Practices](http://wiki.openid.net/OpenID-Security-Best-Practices) only mention
+The [OpenID Security Best Practices][openid-security-best-practices] only mention
 that you have to check the added OpenID identity URLs if they are
 controlled by the user by passing it trough the authentication
 handshake, but it does not mention anywhere that you should check at
@@ -108,3 +108,6 @@ approval screen on users or it's just not obviously documented so that
 nobody is using it. If there is a way, please let me know. Either way I
 will be very careful to not leave my notebook unattended for a second
 when a browser is still open.
+
+[lincoln-loop]: http://lincolnloop.com/
+[openid-security-best-practices]: http://wiki.openid.net/OpenID-Security-Best-Practices

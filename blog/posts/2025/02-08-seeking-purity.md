@@ -39,7 +39,7 @@ no problem with it upholding memory safety as a defining feature.
 Rust aims to achieve the goal of memory safety via safe abstractions, a
 compile time borrow checker and a type system that is in service of those
 safe abstractions.  It comes as no surprise that the Rust community is
-also pretty active in codifying a new way to [reason about pointers](https://www.ralfj.de/blog/2020/12/14/provenance.html).  In many ways,
+also pretty active in codifying a new way to [reason about pointers][reason-about-pointers].  In many ways,
 Rust pioneered completely new technical approaches and it it widely
 heralded as an amazing innovation.
 
@@ -80,7 +80,7 @@ purity rules.
 Tensions rose when a kernel developer advocating for Rust's inclusion took
 to social media to push for changes in the Linux kernel development
 process.  The public shaming tactic failed, [leading the developer to
-conclude](https://lkml.org/lkml/2025/2/6/1292):
+conclude][leading-the-developer-to]:
 
 > "If shaming on social media does not work, then tell me what does,
 because I'm out of ideas."
@@ -90,7 +90,7 @@ It's not just the kernel where Rust's memory safety runs up against the
 complexities of the real world.  Very similar feelings creep up in the
 gaming industry where people love to do wild stuff with pointers.  You do
 not need large disagreements to see the purist approach create some
-friction.  A [recent post of mine](/2025/2/4/fat-rand/) for instance
+friction.  A [recent post of mine][recent-post-of-mine] for instance
 triggered some discussions about the trade-offs between more dependencies,
 and moving unsafe to centralized crates.
 
@@ -110,7 +110,7 @@ through a purity driven shift in a community before.  The move from Python
 2 to Python 3 started out very much the same way.  There was an almost
 religious movement in the community to move to Python 3 in a ratcheting
 motion.  The idea that you [could maintain code bases that support both 2
-and 3](/2013/5/21/porting-to-python-3-redux/) were initially very
+and 3][could-maintain-code-bases] were initially very
 loudly rejected.  I took a lot of flak at the time (and for years after)
 for advocating for a more pragmatic migration which burned me out a lot.
 That feedback came both in person and online and it largely pushed me away
@@ -130,7 +130,7 @@ been very easy to pick one of the two sides of that debate.  Be stuck on
 Python 2 (at the risk of forking), or go all in on Python 3 no questions
 asked.  It was the path in between that was quite painful to advocate for,
 but it was ultimately the right path.  I wrote about [my lessons of that
-migration a in 2016](/2016/11/5/be-careful-about-what-you-dislike/) and
+migration a in 2016][lessons-of-that-migration] and
 I think most of this still rings true.  That was motivated by even years
 later people still reaching out to me who did not move to Python 3, hoping
 for me to embrace their path.  Yet Python 3 has changed!  Python 3 is a
@@ -172,3 +172,9 @@ real progress happens.  In the long run, these hard-won refinements tend
 to produce solutions that benefit all sides—if we're patient enough to let
 them take root.  The painful and messy transition is here to stay, and
 that's exactly why, in the end, it works.
+
+[reason-about-pointers]: https://www.ralfj.de/blog/2020/12/14/provenance.html
+[leading-the-developer-to]: https://lkml.org/lkml/2025/2/6/1292
+[recent-post-of-mine]: /2025/2/4/fat-rand/
+[could-maintain-code-bases]: /2013/5/21/porting-to-python-3-redux/
+[lessons-of-that-migration]: /2016/11/5/be-careful-about-what-you-dislike/

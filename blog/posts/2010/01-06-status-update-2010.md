@@ -116,7 +116,7 @@ want to limit myself to that area. There is more I am interested in and
 because I picked the wrong studies all over again I won't learn enough I
 will have to start learning that next to my regular studies.
 
-Alex Gaynor wrote an essay about [education](http://lazypython.blogspot.com/2009/12/few-thoughts-on-education.html)
+Alex Gaynor wrote an essay about [education][education]
 a while ago to which I wanted to respond, but I never had the time to.
 Lately however that comes back more and more to me because the situation
 in Austria regarding education and university is currently just weird
@@ -126,7 +126,7 @@ Basically it boils down to me at the same time being incredible unhappy
 with the way university works in Austria but finding myself over and
 over again in the situation where I have to defend the system against
 other stupid students that think it's a good idea to [occupy a large
-auditorium](http://www.austriantimes.at/news/General_News/2009-12-21/19038/Student_protesters_%27shocked%27_after_auditorium_evictions)
+auditorium][occupy-a-large-auditorium]
 to get more money from the state (and by doing so disrupting other
 students whose exams get relocated, access to library denied and so
 forth).
@@ -157,3 +157,6 @@ these next to what I will do otherwise :)
 
 So for all of you, a Happy new 2010 and may it have more, and more
 stable releases, than 2009!
+
+[education]: http://lazypython.blogspot.com/2009/12/few-thoughts-on-education.html
+[occupy-a-large-auditorium]: http://www.austriantimes.at/news/General_News/2009-12-21/19038/Student_protesters_%27shocked%27_after_auditorium_evictions

@@ -181,7 +181,7 @@ Now we know where the culprits are.  What should we do?  If we ignore
 theoretical problems that won't show up anyways unless we deal with
 history times there are a few best practices that make your life easier.
 If you ever have the problem with historic dates, there is an alternative
-module called [mxDateTime](http://www.egenix.com/products/python/mxBase/mxDateTime/) which
+module called [mxDateTime][mxdatetime] which
 generally follows a better design and supports multiple calendars as well
 (Gregorian and Julian).
 
@@ -233,3 +233,5 @@ user's timezone, rebase to local time and format.  Do not do the
 conversion of the timezone with the tzinfo method which is known to be
 broken, but use the pytz one.  Then throw away that filthy offset aware
 datetime object you've created for formatting and go on with your life.
+
+[mxdatetime]: http://www.egenix.com/products/python/mxBase/mxDateTime/

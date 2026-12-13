@@ -22,9 +22,9 @@ facets:
 
 # GenAI Criticism and Moral Quandaries
 
-I've received quite a bit of feedback on the last thing I wrote [about AI](/2025/6/4/changes/), particularly around the idea that I'm too quick to
+I've received quite a bit of feedback on the last thing I wrote [about AI][about-ai], particularly around the idea that I'm too quick to
 brush aside criticism.  Given that Glyph — who I respect a lot — [wrote a
-lengthy piece](https://blog.glyph.im/2025/06/i-think-im-done-thinking-about-genai-for-now.html)
+lengthy piece][wrote-a-lengthy-piece]
 on why he's largely opting out of AI with some thoughtfully articulated
 criticism, I thought is would be a good opportunity to respond.
 
@@ -62,7 +62,7 @@ The difference, I think, is that I've learned over time how to use these
 tools more effectively, and that's led to better results.  For me, it's not
 just "neutral-to-positive" — it's been astonishingly positive.  As I write
 this, my agent is fixing code in another window for me.  I recorded [a
-video of it fixing issues in a library](https://www.youtube.com/watch?v=sQYXZCUvpIc) if you want to see what
+video of it fixing issues in a library][video-of-it-fixing] if you want to see what
 this looks like.
 
 Glyph also argues that adoption is being forced by management and that
@@ -161,9 +161,9 @@ great at learning from books, and I have found LLMs to make the process
 much more enjoyable and helpful to me.
 
 To give you some ideas of how useful this can be, here is an excellent
-prompt that [Darin Gordon shared](https://x.com/darin_gordon/status/1931281773490557021) for getting a
+prompt that [Darin Gordon shared][darin-gordon-shared] for getting a
 GPT to act as a teacher of algorithms that uses the Socratic method:
-[socratic_fp_learning.md](https://gist.github.com/Dowwie/5a66cd8df639e4c98043fc7f507dab9e).  It
+[socratic_fp_learning.md][socraticfplearning-md].  It
 works even super well if you dumb it down.  I had this explain to my son
 how hash tables work and I did a modification to the prompt to help him
 understand entropy.  It's surprisingly effective.
@@ -205,4 +205,11 @@ I really don't want to dismiss anyone's concerns.  I just feel that, for
 me, the utility of these tools has become obvious enough that I don't feel
 the need to argue or justify my choices anymore.
 
-[^1]: [https://en.wikipedia.org/wiki/Cost_of_electricity_by_source](https://en.wikipedia.org/wiki/Cost_of_electricity_by_source)
+[^1]: [https://en.wikipedia.org/wiki/Cost_of_electricity_by_source][wikipedia-costofelectricitybysource]
+
+[about-ai]: /2025/6/4/changes/
+[wrote-a-lengthy-piece]: https://blog.glyph.im/2025/06/i-think-im-done-thinking-about-genai-for-now.html
+[video-of-it-fixing]: https://www.youtube.com/watch?v=sQYXZCUvpIc
+[darin-gordon-shared]: https://x.com/darin_gordon/status/1931281773490557021
+[socraticfplearning-md]: https://gist.github.com/Dowwie/5a66cd8df639e4c98043fc7f507dab9e
+[wikipedia-costofelectricitybysource]: https://en.wikipedia.org/wiki/Cost_of_electricity_by_source

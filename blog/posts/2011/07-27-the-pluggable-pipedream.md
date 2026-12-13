@@ -24,7 +24,7 @@ facets:
 # WSGI and the Pluggable Pipe Dream
 
 As a Python web developer you are at one point confronted with the term
-"[WSGI](http://www.python.org/dev/peps/pep-0333/)" (which after 6 years of existence still does not have an
+"[WSGI][wsgi]" (which after 6 years of existence still does not have an
 official truncation.  Some rhyme it with "Whisky", others just pronounce
 the abbreviation, other's just call it by the pep number 333).  WSGI when
 it was created was a pretty awesome thing.  It made it possible to use any
@@ -32,8 +32,8 @@ Python web application with any webserver by specifying a gateway layer.
 
 In fact, it became so popular and well supported in the Python world that
 similar protocols were created for other languages as well.  One of the
-first was [Rack](http://rack.rubyforge.org/) for Ruby, then came [Jack](http://jackjs.org/jsgi-spec.html)/JSGI for JavaScript,
-[PSGI](http://plackperl.org/)/Plack for Perl and many others.  And yet ever since WSGI became
+first was [Rack][rack] for Ruby, then came [Jack][jack]/JSGI for JavaScript,
+[PSGI][psgi]/Plack for Perl and many others.  And yet ever since WSGI became
 from a niche protocol nobody knew to *the* protocol for web applications
 people tried to change and replace it.  Why is that and why does nobody
 succeed in replacing it?
@@ -406,3 +406,8 @@ build applications out of components and start experimenting with it we
 could build some really cool stuff.
 
 But that's just my 50 cents on this topic.
+
+[wsgi]: http://www.python.org/dev/peps/pep-0333/
+[rack]: http://rack.rubyforge.org/
+[jack]: http://jackjs.org/jsgi-spec.html
+[psgi]: http://plackperl.org/

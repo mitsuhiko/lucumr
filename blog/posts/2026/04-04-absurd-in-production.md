@@ -22,12 +22,12 @@ facets:
 
 # Absurd In Production
 
-About five months ago I wrote about [Absurd](/2025/11/3/absurd-workflows/), a
+About five months ago I wrote about [Absurd][absurd], a
 durable execution system we built for our own use at Earendil, sitting entirely
 on top of Postgres and Postgres alone.  The pitch was simple: you don't need a
-[separate](https://hatchet.run/) [service](https://www.inngest.com/), [a
-compiler plugin](https://useworkflow.dev/), or [an entire
-runtime](https://temporal.io/) to get durable workflows.  You need a SQL file
+[separate][separate] [service][service], [a
+compiler plugin][compiler-plugin], or [an entire
+runtime][entire-runtime] to get durable workflows.  You need a SQL file
 and a thin SDK.
 
 Since then we've been running it in production, and I figured it's worth
@@ -39,12 +39,12 @@ to agree.
 
 Absurd is a durable execution system that lives entirely inside Postgres.
 The core is a single SQL file
-([absurd.sql](https://github.com/earendil-works/absurd/blob/main/sql/absurd.sql))
+([absurd.sql][absurd-sql])
 that defines stored procedures for task management, checkpoint storage, event
 handling, and claim-based scheduling.  On top of that sit thin SDKs (currently
-[TypeScript](https://www.npmjs.com/package/absurd-sdk),
-[Python](https://pypi.org/project/absurd-sdk/) and an experimental
-[Go](https://github.com/earendil-works/absurd/tree/main/sdks/go/absurd) one)
+[TypeScript][typescript],
+[Python][python] and an experimental
+[Go][go] one)
 that make the system ergonomic in your language of choice.
 
 The model is straightforward: you register tasks, decompose them into steps,
@@ -53,7 +53,7 @@ the last completed step.  Tasks can sleep, wait for external events, and
 suspend for days or weeks.  All state lives in Postgres.
 
 If you want the full introduction, the [original blog
-post](/2025/11/3/absurd-workflows/) covers the fundamentals.  What follows here
+post][absurd] covers the fundamentals.  What follows here
 is what we've learned since.
 
 ## What Changed
@@ -82,14 +82,14 @@ made it possible to use Absurd for things like spawning child tasks from within
 a parent workflow and waiting for them to finish.  This is particularly useful
 for debugging with agents too.
 
-**[absurdctl](https://earendil-works.github.io/absurd/tools/absurdctl/).**  We built this out as a proper CLI tool.  You can initialize
+**[absurdctl][absurdctl].**  We built this out as a proper CLI tool.  You can initialize
 schemas, run migrations, create queues, spawn tasks, emit events, retry failures
 from the command line.  It's installable via `uvx` or as a standalone binary.
 This has been invaluable for debugging production issues.  When something is
 stuck, being able to just `absurdctl dump-task --task-id=<id>` and see exactly
 where it stopped is a very different experience from digging through logs.
 
-**[Habitat](https://earendil-works.github.io/absurd/tools/habitat/).**  A small Go application that serves up a web dashboard for
+**[Habitat][habitat].**  A small Go application that serves up a web dashboard for
 monitoring tasks, runs, checkpoints, and events.  It connects directly to
 Postgres and gives you a live view of what's happening.  It's simple, but it's
 the kind of thing that makes the system more enjoyable for humans.
@@ -97,7 +97,7 @@ the kind of thing that makes the system more enjoyable for humans.
 **Agent integration.**  Since Absurd was originally built for agent workloads,
 we added a bundled skill that coding agents can discover and use to debug
 workflow state via `absurdctl`.  There's also a documented pattern for making
-[pi](https://pi.dev/) agent turns durable by logging each message as a
+[pi][pi] agent turns durable by logging each message as a
 checkpoint.
 
 ## What Held Up
@@ -132,7 +132,7 @@ to think about load management at the infrastructure level.
 
 I had some discussions with folks about whether the right abstraction should have been
 a [durable
-promise](https://www.distributed-async-await.io/specification/programming-model/durable-promise-specification).
+promise][durable-promise].
 It's a very appealing idea, but it turns out to be much more complex to
 implement in practice.  It's however in theory also more powerful.  I did make
 some attempts to see what absurd would look like if it was based on durable
@@ -161,7 +161,7 @@ Absurd is deliberately minimal, but there are things I'd like to see.
 There's no built-in scheduler.  If you want cron-like behavior, you run your own
 scheduler loop and use idempotency keys to deduplicate.  That works, and we have
 a [documented pattern for
-it](https://earendil-works.github.io/absurd/patterns/cron/), but it would be
+it][documented-pattern-for-it], but it would be
 nice to have something more integrated.
 
 There's no push model.  Everything is pull.  If you need an HTTP endpoint to
@@ -192,7 +192,7 @@ transaction, but `pg_cron` runs everything in one.
 
 I don't think it's an unsolvable problem, but it's one I have not found a good
 solution for and I would love [to get input
-on](https://github.com/earendil-works/absurd/issues/4).
+on][to-get-input-on].
 
 ## Does Open Source Still Matter?
 
@@ -215,3 +215,19 @@ If you're using Absurd, thinking about it, or building adjacent ideas, I'd love
 your feedback. Bug reports, rough edges, design critiques, and contributions are
 all very welcome—this project has gotten better every time someone poked at it
 from a different angle.
+
+[absurd]: /2025/11/3/absurd-workflows/
+[separate]: https://hatchet.run/
+[service]: https://www.inngest.com/
+[compiler-plugin]: https://useworkflow.dev/
+[entire-runtime]: https://temporal.io/
+[absurd-sql]: https://github.com/earendil-works/absurd/blob/main/sql/absurd.sql
+[typescript]: https://www.npmjs.com/package/absurd-sdk
+[python]: https://pypi.org/project/absurd-sdk/
+[go]: https://github.com/earendil-works/absurd/tree/main/sdks/go/absurd
+[absurdctl]: https://earendil-works.github.io/absurd/tools/absurdctl/
+[habitat]: https://earendil-works.github.io/absurd/tools/habitat/
+[pi]: https://pi.dev/
+[durable-promise]: https://www.distributed-async-await.io/specification/programming-model/durable-promise-specification
+[documented-pattern-for-it]: https://earendil-works.github.io/absurd/patterns/cron/
+[to-get-input-on]: https://github.com/earendil-works/absurd/issues/4

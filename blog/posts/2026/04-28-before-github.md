@@ -23,7 +23,7 @@ facets:
 # Before GitHub
 
 GitHub was not the first home of my Open Source software.  [SourceForge
-was](https://sourceforge.net/projects/pocoo/).
+was][sourceforge-was].
 
 Before GitHub, I had my own Trac installation.  I had Subversion repositories,
 tickets, tarballs, and documentation on infrastructure I controlled.  Later I
@@ -48,7 +48,7 @@ code lived; it was where a large part of the community lived.
 So when I think about GitHub's decline, I also think about what came before it,
 and what might come after it.  I have written a few times over the years about
 dependencies, and in particular about the problem of [micro
-dependencies](/2016/3/24/open-source-trust-scaling/).  In my mind, GitHub gave
+dependencies][micro-dependencies].  In my mind, GitHub gave
 life to that phenomenon.  It was something I definitely did not completely
 support, but it also made Open Source more inclusive.  GitHub changed how Open
 Source feels,
@@ -68,7 +68,7 @@ could realistically depend on.
 
 There were well-known projects, maintained over long periods of time by a
 comparatively small number of people.  You [knew the
-names](/2024/3/31/skin-in-the-game/).  You knew the mailing lists.  You knew who
+names][knew-the-names].  You knew the mailing lists.  You knew who
 had been around for years and who had earned trust.  That trust was not perfect,
 and the old world had plenty of gatekeeping, but reputation mattered in a very
 direct way.  We took pride (and got frustrated) when the Debian folks came and
@@ -92,8 +92,8 @@ My first Open Source projects lived on infrastructure I ran myself.  There was a
 Trac installation, Subversion repositories, tarballs, documentation, and release
 files served from my own machines or from servers under my control.  That was
 normal.  If you wanted to publish software, you often also became a small-time
-system administrator.  [Georg](https://github.com/birkenfeld) and I ran our own
-collective for our Open Source projects: [Pocoo](http://www.pocoo.org/).  We
+system administrator.  [Georg][georg] and I ran our own
+collective for our Open Source projects: [Pocoo][pocoo].  We
 shared server costs and the burden of maintaining Subversion and Trac, mailing
 lists and more.
 
@@ -132,13 +132,13 @@ because even abandoned projects remained findable.  You could find forks, and
 old issues and discussions all stayed online.  For all the complaints one can
 make about centralization, that centralization also created discoverable memory.
 The [leaders there once
-cared](https://github.blog/news-insights/policy-news-and-insights/advancing-developer-freedom-github-is-fully-available-in-iran/)
+cared][leaders-there-once-cared]
 a lot about keeping GitHub available even in countries that were sanctioned by
 the US.
 
 I know what the alternative looks like, because I was living it.  Some of my
 earliest Open Source projects are [technically still on
-PyPI](https://pypi.org/project/Colubrid/0.9/), but the actual packages are gone.
+PyPI][technically-still-on-pypi], but the actual packages are gone.
 The metadata points to my old server, and that server has long stopped serving
 those files.
 
@@ -167,7 +167,7 @@ be found along the way.  GitHub helped compensate for the accountability problem
 and it helped with licensing.  At one point, the newfound influx of developers
 and merged pull requests left a lot of open questions about what the state of
 licenses actually was.  GitHub even attempted to [rectify
-this](https://github.blog/news-insights/new-github-terms-of-service/) with their
+this][rectify-this] with their
 terms of service.
 
 The thinking for many years was that if I am going to depend on some tiny
@@ -198,10 +198,10 @@ projects or by people with strong views about software freedom.  I definitely
 cringed when Zig moved to Codeberg!  But I now see people with real weight and
 signal talking about leaving GitHub.  The most obvious one is Mitchell
 Hashimoto, who [announced that Ghostty will
-move](https://mitchellh.com/writing/ghostty-leaving-github).  Where it will
+move][announced-that-ghostty-will].  Where it will
 move is not clear, but it's a strong signal.  But there are others, too.
-[Strudel moved to Codeberg](https://codeberg.org/uzu/strudel) and so did
-[Tenacity](https://codeberg.org/tenacityteam/tenacity).  Will they cause enough
+[Strudel moved to Codeberg][strudel-moved-to-codeberg] and so did
+[Tenacity][tenacity].  Will they cause enough
 of a shift?  Probably not, but I find myself on non-GitHub properties more
 frequently again compared to just a year ago.
 
@@ -216,12 +216,12 @@ communities will increase decentralization, and in many ways it will force
 systems to adapt.  This can restore autonomy and make projects less
 dependent on the whims of Microsoft leadership.  It can also allow different
 communities to choose different workflows.  What's happening in
-[Pi](https://pi.dev/)'s issue tracker currently is largely a result of GitHub's
+[Pi][pi]'s issue tracker currently is largely a result of GitHub's
 product choices not working in the present-day world of Open Source.  It was
 built for engagement, not for maintainer sanity.
 
 It can also make the web forget again.  [I quite like software that
-forgets](/2024/10/30/make-it-ephemeral/) because it has a cleansing element.
+forgets][i-quite-like-software] because it has a cleansing element.
 Maybe the real risk of loss will make us reflect more on actually taking
 advantage of a distributed version control system.
 
@@ -277,3 +277,17 @@ from what came before.
 
 [^1]: This is also a good reminder that we rely so very much on the Internet
       Archive for many projects of the time.
+
+[sourceforge-was]: https://sourceforge.net/projects/pocoo/
+[micro-dependencies]: /2016/3/24/open-source-trust-scaling/
+[knew-the-names]: /2024/3/31/skin-in-the-game/
+[georg]: https://github.com/birkenfeld
+[pocoo]: http://www.pocoo.org/
+[leaders-there-once-cared]: https://github.blog/news-insights/policy-news-and-insights/advancing-developer-freedom-github-is-fully-available-in-iran/
+[technically-still-on-pypi]: https://pypi.org/project/Colubrid/0.9/
+[rectify-this]: https://github.blog/news-insights/new-github-terms-of-service/
+[announced-that-ghostty-will]: https://mitchellh.com/writing/ghostty-leaving-github
+[strudel-moved-to-codeberg]: https://codeberg.org/uzu/strudel
+[tenacity]: https://codeberg.org/tenacityteam/tenacity
+[pi]: https://pi.dev/
+[i-quite-like-software]: /2024/10/30/make-it-ephemeral/

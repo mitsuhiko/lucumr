@@ -55,4 +55,6 @@ social apps, share their lifestyle in their podcast armed with that fancy
 latte and craft beer and who are making a brand out of themselves.
 
 I just have one ask: when you do that, be humble and reflect on your
-situation.  Most people are not [that lucky](https://www.youtube.com/watch?v=3LopI4YeC4I&t=70s).
+situation.  Most people are not [that lucky][that-lucky].
+
+[that-lucky]: https://www.youtube.com/watch?v=3LopI4YeC4I&t=70s

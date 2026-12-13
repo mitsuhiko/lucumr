@@ -26,7 +26,7 @@ facets:
 I kept my mouth shut about Bitcoin on my blog so far, but I do feel like I
 need to bring it up now because of how many comments and mail I got about
 a bug report I wrote two weeks ago for removing projects of mine [from a
-bounty website called tip4commit](https://github.com/tip4commit/tip4commit/issues/127).
+bounty website called tip4commit][from-a-bounty-website].
 
 It feels like you are not allowed to say anything other than "bitcoin is
 amazing" on the internet without getting loads of negative comments.  I
@@ -200,3 +200,5 @@ But whatever you do, do not make Bitcoin your feature, solve an actual
 problem.  And solve it in a way that I can declare my taxes and sleep well
 over it.  Open Source is already stressful enough.  Fantasy coins on my
 tax declaration are not making my life easier.
+
+[from-a-bounty-website]: https://github.com/tip4commit/tip4commit/issues/127

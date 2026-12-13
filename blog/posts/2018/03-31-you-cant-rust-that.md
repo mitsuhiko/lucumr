@@ -24,7 +24,7 @@ facets:
 # You can't Rust that
 
 The last year has been fun because I could build a lot for really nice
-stuff for [Sentry](https://sentry.io/) in Rust and for the first time
+stuff for [Sentry][sentry] in Rust and for the first time
 the development experience was without bigger roadblocks.  While we have
 been using Rust before it now feels different because the ecosystem is so
 much more stable and we ran less against language or tooling issues.
@@ -101,7 +101,7 @@ fundamental ones that has huge consequences for Rust programmers.  In
 particular it is one of the reasons you cannot have self referential
 structs.  While there is talk about expressing types that cannot be moved
 in Rust there is no reasonable workaround for this at the moment (The
-future direction [is the pinning system from RFC 2349](https://github.com/rust-lang/rfcs/pull/2349)).
+future direction [is the pinning system from RFC 2349][is-the-pinning-system]).
 
 So what do we do currently instead?  This depends a bit on the situation
 but generally the answer is to replace pointers with some form of Handle.
@@ -402,3 +402,6 @@ what I want to print out and hang somewhere:
 - Reference count your way out of lifetime / borrow checker hell
 
 - Consider promoting new state instead of interior mutability
+
+[sentry]: https://sentry.io/
+[is-the-pinning-system]: https://github.com/rust-lang/rfcs/pull/2349

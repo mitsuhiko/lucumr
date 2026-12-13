@@ -23,31 +23,31 @@ facets:
 # The Inevitability of Mixing Open Source and Money
 
 This year, one of the projects I was involved in at Sentry was the launch
-of [The Open Source Pledge](https://opensourcepledge.com/).  The idea
+of [The Open Source Pledge][open-source-pledge].  The idea
 behind it is simple: companies pledge an amount proportional to the number
 of developers they employ to fund the Open Source projects they depend on.
-I [have written about this before](/2024/9/19/open-source-tax/).
+I [have written about this before][have-written-about-this].
 
 Since then, I've had the chance to engage in many insightful discussions
 about Open Source funding and licensing.  In the meantime we have
 officially launched the pledge, and almost simultaneously [WordPress
-entered a crisis](https://techcrunch.com/2024/10/10/wordpress-vs-wp-engine-drama-explained/).
+entered a crisis][wordpress-entered-a-crisis].
 At the heart of that crisis is a clash between Open Source ideals and
 financial interests by people other than the original creators.
 
 You might have a lot of opinions on David Heinemeier Hansson, but I
 encourage you to read two of his recent posts on that very topic.
-In [Automattic is doing open source dirty](https://world.hey.com/dhh/automattic-is-doing-open-source-dirty-b95cf128)
+In [Automattic is doing open source dirty][automattic-is-doing-open]
 David is laying out the case that Automattic has no right to impose moral
 obligations on beyond the scope of the license.  This has been followed by
-[Open source royalty and mad kings](https://world.hey.com/dhh/open-source-royalty-and-mad-kings-a8f79d16)
+[Open source royalty and mad kings][open-source-royalty-and]
 in which he goes deeper into the fallout that Matt Mullenweg (the creator
 of WordPress) is causing with his fight.
 
 I'm largely in agreement with the posts.  However I want to talk a bit
 about some pretty significant difference between David's opinions on Open
 Source funding (on which these posts appear to be based): the money
-element.  In 2013 David [wrote the following about money and Open Source](https://dhh.dk/2013/the-perils-of-mixing-open-source-and-money.html):
+element.  In 2013 David [wrote the following about money and Open Source][wrote-the-following-about]:
 
 > […] it's tempting to cash in on goodwill earned. […] It's a cliché,
 but once you've sold out, the goodwill might well be spent for good.
@@ -59,7 +59,7 @@ compensated directly for your work, you're less likely to needlessly
 embellish it. […]
 >
 David Heinemeier Hansson, [The perils of mixing open source and
-money](https://dhh.dk/2013/the-perils-of-mixing-open-source-and-money.html)
+money][wrote-the-following-about]
 
 At face value, this suggests that Open Source and money shouldn't mix,
 and that the absence of monetary rewards fosters a unique creative
@@ -88,11 +88,11 @@ that way.  All are consequences of my Open Source contributions.  There
 were clear and indisputable benefits to it and by all accounts I'm a happy
 and grateful person.
 
-But every now and then [doubts creep in](/2023/2/9/everybody-is-complex/) and I wonder if I should have done
+But every now and then [doubts creep in][doubts-creep-in] and I wonder if I should have done
 something more commercial with Flask, or if I should have pushed Rye
 further.  As much as I love listening to Charlie talking about uv, there
 is also an unavoidable doubt lingering there what could have been if I
-dared to [build out Rye](/2024/8/21/harvest-season/) with funding on my
+dared to [build out Rye][build-out-rye] with funding on my
 own.
 
 Over the years, I have seen too many of my colleagues and acquaintances
@@ -124,7 +124,7 @@ all the answers probably doesn't.  I certainly don't.
 
 Is it a wise to mix Open Source and money?  Maybe not.  Yet I also believe
 it's something that is just a reality we need to navigate.  Today there
-are some projects too small to get any funding ([xz](https://en.wikipedia.org/wiki/XZ_Utils_backdoor)) and there are
+are some projects too small to get any funding ([xz][xz]) and there are
 projects large enough to find some way to sustain by funneling money to it
 (Rails, WordPress).
 
@@ -140,3 +140,13 @@ inadequate, and we should strive for a better one.  Will the Pledge help?
 I hope for some projects, but WordPress has shown that we need to drive
 forward that conversation of money and Open Source regardless of thes size
 of the project.
+
+[open-source-pledge]: https://opensourcepledge.com/
+[have-written-about-this]: /2024/9/19/open-source-tax/
+[wordpress-entered-a-crisis]: https://techcrunch.com/2024/10/10/wordpress-vs-wp-engine-drama-explained/
+[automattic-is-doing-open]: https://world.hey.com/dhh/automattic-is-doing-open-source-dirty-b95cf128
+[open-source-royalty-and]: https://world.hey.com/dhh/open-source-royalty-and-mad-kings-a8f79d16
+[wrote-the-following-about]: https://dhh.dk/2013/the-perils-of-mixing-open-source-and-money.html
+[doubts-creep-in]: /2023/2/9/everybody-is-complex/
+[build-out-rye]: /2024/8/21/harvest-season/
+[xz]: https://en.wikipedia.org/wiki/XZ_Utils_backdoor

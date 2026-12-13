@@ -25,7 +25,7 @@ facets:
 I was using my Macbook Pro for all of my development work lately.
 However for various reasons I decided to buy a desktop computer again
 and use that as main development system. Because you can only have Macs
-in either in [crippled](http://www.apple.com/macmini/), [in a monitor](http://www.apple.com/imac/) or [incredible expensive](http://www.apple.com/macpro/) a Mac was out of the question and I
+in either in [crippled][crippled], [in a monitor][in-a-monitor] or [incredible expensive][incredible-expensive] a Mac was out of the question and I
 assembled a nice computer for about 600€.
 
 Because I'm kinda annoyed by the bad state of the Linux desktop lately I
@@ -38,7 +38,7 @@ work more like I was used to work the last few years.
 
 A lot of the stuff I learned to love depends on some sort of UNIX
 environment. There is a UNIX subsystem in Windows, but that's not what
-you want to use. A better choice is [cygwin](http://www.cygwin.com/)
+you want to use. A better choice is [cygwin][cygwin]
 which installs a GNU user land with all the stuff you want on your
 system. I also added `C:\cygwin\bin` to my *PATH*.
 
@@ -112,8 +112,8 @@ using it. The only thing that was different on Linux was that the accent
 keys were not dead and produce a backtick without having to wait for a
 second key press. Also I had typographical quotes on my keyboard.
 Fortunately you can have the same on Windows by creating your own layout
-using the [Microsoft Keyboard Layout Creator](http://www.microsoft.com/downloads/details.aspx?displaylang=en&FamilyID=8be579aa-780d-4253-9e0a-e17e51db2223).
-Here the one I created: [Deutsch - Verbessert](http://paste.pocoo.org/show/108910/).
+using the [Microsoft Keyboard Layout Creator][microsoft-keyboard-layout-creator].
+Here the one I created: [Deutsch - Verbessert][deutsch-verbessert].
 
 ## The Good
 
@@ -127,7 +127,7 @@ will probably buy a secondary screen to move X-Chat / Thunderbird /
 foobar onto it.
 
 It's interesting how many things you're not missing until you rediscover
-them. [foobar 2000](http://www.foobar2000.org/) was one of those,
+them. [foobar 2000][foobar-2000] was one of those,
 NetBeans the other. I was using NetBeans on ubuntu too, but the user
 experience was that the GUI was incredible slow. Eclipse was even worse.
 And the same thing happened on OS X as well. I don't know what the
@@ -140,10 +140,19 @@ how I managed to stick to MonoDevelop for that long.
 
 Unfortunately there are some bad aspects too. The worst is probably that
 a lot of the Python libraries I was using so far have a bad Windows
-support, including mine. [Fabric](http://pypi.python.org/pypi/Fabric)
+support, including mine. [Fabric][fabric]
 for example didn't even import on Windows when I was trying it. The
 other negative experience was that countless open-source zealots treat
 you like an outcast if you're working on Windows.
 
 Anyhow. Works for me now and on the upside you can expect improved
 versions of the pocoo libraries regarding Windows-compatibility now :-)
+
+[crippled]: http://www.apple.com/macmini/
+[in-a-monitor]: http://www.apple.com/imac/
+[incredible-expensive]: http://www.apple.com/macpro/
+[cygwin]: http://www.cygwin.com/
+[microsoft-keyboard-layout-creator]: http://www.microsoft.com/downloads/details.aspx?displaylang=en&FamilyID=8be579aa-780d-4253-9e0a-e17e51db2223
+[deutsch-verbessert]: http://paste.pocoo.org/show/108910/
+[foobar-2000]: http://www.foobar2000.org/
+[fabric]: http://pypi.python.org/pypi/Fabric

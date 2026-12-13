@@ -55,12 +55,12 @@ application that I think you should check out.
 
 A few months back I was claiming that WSGI is not the place for pluggable
 applications and that it would make sense [to assemble applications on the
-client-side](/2011/7/27/the-pluggable-pipedream/).  Turns out, Battlelog
+client-side][to-assemble-applications-on].  Turns out, Battlelog
 is doing just that.  While I do not know what all of their infrastructure
 looks like, their network graph and license information on the page is
 revealing.
 
-Battlelog is written by a company called [ESN](http://esn.me/) and their
+Battlelog is written by a company called [ESN][esn] and their
 infrastructure from the released code is basically Python 2.x with
 gevent as well as JavaScript with jQuery and their own stuff on the client
 and Java for their websocket backend.
@@ -348,3 +348,6 @@ in place, it kinda forces people to update.  For a certain audience
 websites like Battlelog can be the killer application of modern HTML5
 features.  Keep this in mind.  In case you have a similar audience that's
 something to take advantage of.
+
+[to-assemble-applications-on]: /2011/7/27/the-pluggable-pipedream/
+[esn]: http://esn.me/

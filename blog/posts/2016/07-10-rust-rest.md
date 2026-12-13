@@ -22,7 +22,7 @@ facets:
 
 # Rust and Rest
 
-A few months back I decided to write a command line client for [Sentry](http://www.getsentry.com/) because manually invoking the Sentry API for
+A few months back I decided to write a command line client for [Sentry][sentry] because manually invoking the Sentry API for
 some common tasks (such as dsym or sourcemap management is just no fun).
 Given the choice of languages available I went with Rust.  The reason for
 this is that I want people to be able to download a single executable that
@@ -35,8 +35,8 @@ from this.
 ## Libraries for HTTP
 
 To make an HTTP request you have a choice of libraries.  In particular
-there are two in Rust you can try: [hyper](http://hyper.rs/) and
-[rust-curl](https://crates.io/crates/curl).  I tried both and there are
+there are two in Rust you can try: [hyper][hyper] and
+[rust-curl][rust-curl].  I tried both and there are
 some releases with the former but I settled in rust-curl in the end.  The
 reason for this is twofold.  The first is that curl (despite some of the
 oddities in how it does things) is very powerful and integrates really
@@ -48,7 +48,7 @@ currently undergoing a major shift in how it's structured and a bit in
 flux.  I did not want to bet on that too much.  When I started it also did
 not have proxy support which is not great.
 
-For JSON parsing and serializing I went with [serde](https://crates.io/crates/serde).  I suppose that serde will eventually
+For JSON parsing and serializing I went with [serde][serde].  I suppose that serde will eventually
 be the library of choice for all things serialization but right now it's
 not.  It depends on compiler plugins and there are two ways to make it
 work right now.  One is to go with nightly Rust (which is what I did) the
@@ -330,4 +330,10 @@ straightforward.  It even takes care of compiling curl itself on
 Windows.
 
 If you want to see the code, the entire git repository of the client can
-be found online: [getsentry/sentry-cli](http://github.com/getsentry/sentry-cli).
+be found online: [getsentry/sentry-cli][getsentry-sentry-cli].
+
+[sentry]: http://www.getsentry.com/
+[hyper]: http://hyper.rs/
+[rust-curl]: https://crates.io/crates/curl
+[serde]: https://crates.io/crates/serde
+[getsentry-sentry-cli]: http://github.com/getsentry/sentry-cli

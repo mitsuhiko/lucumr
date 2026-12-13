@@ -26,7 +26,7 @@ facets:
 being to come to harm."
 >
 
-Turns out [the Bing AI is bizarre](https://simonwillison.net/2023/Feb/15/bing/)
+Turns out [the Bing AI is bizarre][bing-ai-is-bizarre]
 and that is making quite the waves at the moment.  In essence, the Bing
 version of ChatGPT has the capability of performing internet searches and
 as a result will feed some extra data into itself.  Then it uses this to
@@ -61,7 +61,7 @@ amusing.  It tried to make it talk like a drunk Hitler, give me short
 explanations in the style of the bible, that sort of thing.  There was
 something slightly unnerving about it, but I did find it quite clever in
 many ways when someone expanded those capabilities by making it emit [JSON
-and plug it into a home automation](https://www.theverge.com/2023/1/19/23562063/gpt3-siri-apple-shortcuts-homekit-demo-voice-assistant-artificial-intelligence).
+and plug it into a home automation][json-and-plug-it].
 
 Bing also got a new capability, and that's performing web searches.  That
 however all the sudden turns out to be quite a bit darker.  For a start
@@ -118,7 +118,7 @@ for years to come what sentient actually means if you can create such
 compelling conversations, I think there is a more pressing issue right
 now.  Those AIs have been taught with a lot of human behavior in text
 form which means that this thing behaves as if it has emotions.  The [New
-York Times conversation with Bing](https://www.nytimes.com/2023/02/16/technology/bing-chatbot-transcript.html)
+York Times conversation with Bing][new-york-times-conversation]
 is particularly interesting.  After a while Bing goes into some state of
 manic love:
 
@@ -205,3 +205,7 @@ internal prompts.  So for now, maybe we should be a bit more careful with
 what hammers with give that thing.  I love my wife dearly, and if the New
 York Times conversation is anything to go by, I would worry about her
 safety if she were to sit on a chair, exposed to a gun wielding Bing.
+
+[bing-ai-is-bizarre]: https://simonwillison.net/2023/Feb/15/bing/
+[json-and-plug-it]: https://www.theverge.com/2023/1/19/23562063/gpt3-siri-apple-shortcuts-homekit-demo-voice-assistant-artificial-intelligence
+[new-york-times-conversation]: https://www.nytimes.com/2023/02/16/technology/bing-chatbot-transcript.html

@@ -57,13 +57,17 @@ harassment.
 
 I can only encourage you to breathe, slow down, de-escalate when given the
 chance, and resist the temptation to always assume the most catastrophic
-reading.  Default to being [open to new things](/2026/4/11/the-center-has-a-bias/).
+reading.  Default to being [open to new things][open-to-new-things].
 Being negative towards something, and making that ones identity, is an easy trap
 to fall into.
 
 [^1]: These examples are not meant as equivalents.  The recent
-  [mob](https://github.com/RsyncProject/rsync/issues/929) [against
-  rsync](https://mastodon.gamedev.place/@JeremiahFieldhaven/116654345332213390)
+  [mob][mob] [against
+  rsync][against-rsync]
   is the LLM version that prompted this post.  I picked the others because I'm
   familiar with those communities and they all show similar cases of personal
   choices being interpreted as betrayal.
+
+[open-to-new-things]: /2026/4/11/the-center-has-a-bias/
+[mob]: https://github.com/RsyncProject/rsync/issues/929
+[against-rsync]: https://mastodon.gamedev.place/@JeremiahFieldhaven/116654345332213390

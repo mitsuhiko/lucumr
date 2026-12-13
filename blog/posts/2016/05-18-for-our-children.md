@@ -153,7 +153,7 @@ has helped the rise of the populists.  It does not help to pretend that
 immigration without integration does not contribute to problems in
 society.  We need a more honest approach with more talking to each other.
 
-Just a few days ago we got [a new chancellor](https://en.wikipedia.org/wiki/Christian_Kern) and he has indicated that
+Just a few days ago we got [a new chancellor][new-chancellor] and he has indicated that
 he wants to end the course of confrontation his predecessors had.  This
 has been supported by all other parties other than the right wing FPOe.  I
 hope they reconsider and also want to constructively work together with
@@ -170,3 +170,5 @@ agree on all of them.
 And to my friends in Austria: please vote. But more than that: please
 accept that if the outcome is not what you wanted, that it does not mean
 the end of the country as you know it.
+
+[new-chancellor]: https://en.wikipedia.org/wiki/Christian_Kern

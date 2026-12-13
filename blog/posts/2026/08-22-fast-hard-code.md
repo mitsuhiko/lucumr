@@ -44,7 +44,7 @@ quite a few others always carried a certain level of obsession with fast and
 performant software and they also all happen to be receptive to agents writing
 code.  Maybe as a result, or unrelated others are now joining in.  That's
 because with things like
-[autoresearch](https://github.com/davebcn87/pi-autoresearch) you don't even
+[autoresearch][autoresearch] you don't even
 necessarily need to know all the tricks: you just need to put an agent on it —
 though knowledge greatly helps!
 
@@ -53,9 +53,9 @@ and they increasingly pick "hard languages".  And it's not just Rust that is
 benefiting.  Even Zig — despite the fact that the creators and parts of the core
 community are pretty negative on the whole AI thing — is too.  For instance
 Cloudflare's new
-[Artifacts](https://blog.cloudflare.com/artifacts-git-for-agents-beta/) service
+[Artifacts][artifacts] service
 uses a pure-Zig Git-protocol engine, compiled to a roughly 100 KB WebAssembly
-module and Vercel released [fx](https://github.com/vercel-labs/fx), a Zig coding
+module and Vercel released [fx][fx], a Zig coding
 agent advertised to be small and fast.  From what I can tell, all these projects
 are largely LLM-assisted.
 
@@ -69,3 +69,7 @@ gatekept by the people in the know.
 
 So maybe the world will have more slop, but it might also have more developers
 in it, that want things to be fast and small.
+
+[autoresearch]: https://github.com/davebcn87/pi-autoresearch
+[artifacts]: https://blog.cloudflare.com/artifacts-git-for-agents-beta/
+[fx]: https://github.com/vercel-labs/fx

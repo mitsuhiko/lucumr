@@ -36,17 +36,17 @@ that's quite consistent with my general approach to most things — that
 it's standardized, mass produced and if something breaks you can get it
 repaired easily.
 
-The most important items are the [IDÅSEN](https://www.ikea.com/at/de/p/idasen-schreibtisch-sitz-steh-braun-dunkelgrau-s79280955/)
-standing desk and the [MARKUS](https://www.ikea.com/at/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/)
+The most important items are the [IDÅSEN][id-sen]
+standing desk and the [MARKUS][markus]
 swivel chair.  Since it's a standing desk that is moving up and down close
-to the wall I attached a [SKÅDIS](https://www.ikea.com/at/de/p/skadis-lochplatte-weiss-10321618/)
+to the wall I attached a [SKÅDIS][sk-dis]
 pegboard behind it.  It use it partially for cable management, partially
 to make sure stuff does not roll down and can lean against.  There is also
-a [GALANT](https://www.ikea.com/at/de/p/galant-schubladenelement-auf-rollen-schwarz-gebeiztes-eschenfurnier-60365153/)
+a [GALANT][galant]
 drawer unit for storing some things.
 
-The monitor is on top of a [SIGFINN](https://www.ikea.com/at/de/p/sigfinn-monitorerhoehung-weiss-60467689/)
-monitor stand which I painted black.  Below I store my [Filco Tenkeyless](https://www.diatec.co.jp/en/det.php?prod_c=763) mechanical keyboard.
+The monitor is on top of a [SIGFINN][sigfinn]
+monitor stand which I painted black.  Below I store my [Filco Tenkeyless][filco-tenkeyless] mechanical keyboard.
 I have both it and a normal Apple Magic Keyboard connected to it.  Like
 all other things I use a US keyboard layout there.
 
@@ -109,7 +109,7 @@ and I don't miss much.
 ## Internet and Wifi
 
 When we moved into this flat we wanted to have most of our stuff connected
-to Wifi. Having had issues with Wifi before, we settled for an [Orbi](https://www.netgear.com/orbi/rbr20.aspx) mesh setup.  This turns out
+to Wifi. Having had issues with Wifi before, we settled for an [Orbi][orbi] mesh setup.  This turns out
 to be good enough for all of our rooms in the flat and the balcony and I
 don't have to fiddle too much around with it to make it work.
 
@@ -143,10 +143,20 @@ press a button again.  Considering how long it takes to move up and down
 this got old, so I wrote a script to automate this.  If I write `sit-down`
 in the terminal it moves my desk to my preferred seating position and
 `stand-up` brings it to standing position.  This is accomplished by a
-[small node script](https://github.com/mitsuhiko/idasen-control) which
+[small node script][small-node-script] which
 sends the necessary commands to the desk via bluetooth.  I also show the
 status of the desk in my shell prompt which will alert me gently if I have
 been sitting actively for more than 30 minutes.  This timer resets either
 when I take a break for 2 minutes or when I move the desk to standing.
-[This is what it looks like](https://twitter.com/mitsuhiko/status/1264548621606965248)
+[This is what it looks like][is-what-it-looks]
 when the desk is moving up and down controlled by the shell.
+
+[id-sen]: https://www.ikea.com/at/de/p/idasen-schreibtisch-sitz-steh-braun-dunkelgrau-s79280955/
+[markus]: https://www.ikea.com/at/de/p/markus-drehstuhl-vissle-dunkelgrau-70261150/
+[sk-dis]: https://www.ikea.com/at/de/p/skadis-lochplatte-weiss-10321618/
+[galant]: https://www.ikea.com/at/de/p/galant-schubladenelement-auf-rollen-schwarz-gebeiztes-eschenfurnier-60365153/
+[sigfinn]: https://www.ikea.com/at/de/p/sigfinn-monitorerhoehung-weiss-60467689/
+[filco-tenkeyless]: https://www.diatec.co.jp/en/det.php?prod_c=763
+[orbi]: https://www.netgear.com/orbi/rbr20.aspx
+[small-node-script]: https://github.com/mitsuhiko/idasen-control
+[is-what-it-looks]: https://twitter.com/mitsuhiko/status/1264548621606965248

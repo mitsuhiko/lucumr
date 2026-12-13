@@ -22,14 +22,14 @@ facets:
 
 # Rye Grows With UV
 
-Two weeks ago I asked the question again about [What Rye should be](/2024/2/4/rye-a-vision/).  There has been one thing that I have not
+Two weeks ago I asked the question again about [What Rye should be][what-rye-should-be].  There has been one thing that I have not
 publicly shared before and that is that ever since Rye exists I have also
-been talking to [Charlie Marsh](https://twitter.com/charliermarsh/)
+been talking to [Charlie Marsh][charlie-marsh]
 about Python packaging and Python tooling.  It turns out that we had some
 shared ideas of what an ideal Python tooling landscape would look like.
 That has lead to some very interesting back and forths.  To make a
 potentially very long story short: Together with Astral's release of
-[uv](https://github.com/astral-sh/uv) they will [take stewardship of Rye](https://astral.sh/blog/uv).  For the details read on.
+[uv][uv] they will [take stewardship of Rye][take-stewardship-of-rye].  For the details read on.
 
 For me Rye is an exciting test bed of what Python tooling can be.  I have
 been using this test bed to run a of experiments over the last year.  I
@@ -38,7 +38,7 @@ where the challenges are.  What I enjoyed the most of working on it so far
 has been the feedback from various people on it.  I wanted to explore what
 a "cargo for Python" is like and it's becoming ever more evident what that
 might look like.  At the same time from the very start I was very clear in
-[questioning its existence](https://github.com/mitsuhiko/rye/discussions/6).
+[questioning its existence][questioning-its-existence].
 
 Since we were talking I was able to run an experiment which has been to
 put in Astral's uv as replacement for `pip-tools`.  If you are not
@@ -69,7 +69,7 @@ to further explore what a good UX can be and we will be quite liberal in
 trying different things.  For instance now that the package installation
 process is blazing fast, I really want to see if we can remove the need of
 calling `sync` manually.  There are also a lot of questions remaining
-like how to make the most of the [indygreg builds](https://github.com/indygreg/python-build-standalone/issues) or what
+like how to make the most of the [indygreg builds][indygreg-builds] or what
 lock files should look like in a Python world.  I also want to go deep on
 exploring a multi-version Python import system.
 
@@ -78,7 +78,7 @@ user experience becomes more obvious uv itself will turn from what
 it is today — low level plumbing — into that higher level tool with a
 clear migration path of folks using `rye` to that new `uv`.
 
-To try Rye on top of uv today [install](https://rye-up.com/guide/installation/) or update to the latest
+To try Rye on top of uv today [install][install] or update to the latest
 version and enable the experimental uv support:
 
 ```console
@@ -87,9 +87,9 @@ $ rye config --set-bool behavior.use-uv=true
 
 To learn more about uv and rye head over to GitHub:
 
-- [astral-sh/uv](https://github.com/astral-sh/uv)
+- [astral-sh/uv][uv]
 
-- [mitsuhiko/rye](https://github.com/mitsuhiko/rye)
+- [mitsuhiko/rye][mitsuhiko-rye]
 
 You might have some more questions about this so I compiled a basic FAQ:
 
@@ -120,3 +120,12 @@ that push myself.
 
 <audio controls
 src="http://mitsuhiko.pocoo.org/pep8-vs-packaging.mp3"></audio>
+
+[what-rye-should-be]: /2024/2/4/rye-a-vision/
+[charlie-marsh]: https://twitter.com/charliermarsh/
+[uv]: https://github.com/astral-sh/uv
+[take-stewardship-of-rye]: https://astral.sh/blog/uv
+[questioning-its-existence]: https://github.com/mitsuhiko/rye/discussions/6
+[indygreg-builds]: https://github.com/indygreg/python-build-standalone/issues
+[install]: https://rye-up.com/guide/installation/
+[mitsuhiko-rye]: https://github.com/mitsuhiko/rye

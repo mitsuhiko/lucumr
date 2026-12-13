@@ -24,7 +24,7 @@ facets:
 
 # Such a Little Thing: The Semicolon in Rust
 
-I was very happy to see [Rust](http://www.rust-lang.org/) 0.4 being
+I was very happy to see [Rust][rust] 0.4 being
 released yesterday.  It's the first language in a really long time that
 genuinely interests me.  It might be the next language besides C, C# and
 Python that I would really enjoy.  The language design strikes such an
@@ -419,7 +419,7 @@ Before we go further with that I want to point out how amazing semicolons
 are.  I love extreme solutions because they are generally more stable than
 some wonky ideas in between.  Python for instance has a very strong stance
 on statement termination: newlines terminate statements.  C has one as
-well:  semicolons terminate statements.  JavaScript [is flailing](/2011/2/6/automatic-semicolon-insertion/).  Are semicolons annoying to
+well:  semicolons terminate statements.  JavaScript [is flailing][is-flailing].  Are semicolons annoying to
 type?  Probably, I got used to them.  But the alternative to semicolons is
 making line endings significant.  Ruby gets away quit well with (what I
 think is magic or with) some sort of controlled chaos in the grammar.
@@ -544,3 +544,6 @@ And this is why the special behavior of the semicolon in Rust is pretty
 clever design.  Brings the nice effects of everything being an expression
 like in Ruby into a statically typed environment without becoming a pain
 to use and unintended side-effects.
+
+[rust]: http://www.rust-lang.org/
+[is-flailing]: /2011/2/6/automatic-semicolon-insertion/

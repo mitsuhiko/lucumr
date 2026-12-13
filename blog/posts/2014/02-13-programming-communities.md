@@ -24,7 +24,7 @@ facets:
 # On Programming Communities
 
 This post was a long time coming but Ian Bicking's recent post about
-[Saying Goodbye to Python](http://www.ianbicking.org/blog/2014/02/saying-goodbye-to-python.html)
+[Saying Goodbye to Python][saying-goodbye-to-python]
 made me finally sit down and write it.  This is personal and probably not
 all that interesting, but it's important for me to have it written down
 somewhere.
@@ -269,3 +269,5 @@ More important than that: I hope I can give back.  I probably won't have
 much of a chance to give back to the people that had an impact on me, but
 I can always try to be an influence for the next generation of
 programmers.
+
+[saying-goodbye-to-python]: http://www.ianbicking.org/blog/2014/02/saying-goodbye-to-python.html

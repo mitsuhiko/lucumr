@@ -23,7 +23,7 @@ facets:
 
 # Not So Stupid Template Languages
 
-Daniel Greenfeld [recently criticized](http://pydanny.blogspot.com/2010/12/stupid-template-languages.html)
+Daniel Greenfeld [recently criticized][recently-criticized]
 templating languages such as Mako, Genshi, Jinja2 or others for being more
 than a stupid template language.  That of course might be valid criticism,
 but there seems to be some major misunderstanding out there about what
@@ -149,3 +149,5 @@ Those are different systems with different ideas and different
 consequences.  The "unrestricted template languages are bad and result in
 PHP spaghetti code" straw man argument is just that: a straw man.  I have
 seen equally bad Django, PHP, Jinja2 and Mako templates.
+
+[recently-criticized]: http://pydanny.blogspot.com/2010/12/stupid-template-languages.html

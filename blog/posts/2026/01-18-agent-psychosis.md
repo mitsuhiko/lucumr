@@ -30,7 +30,7 @@ facets:
 > specification work, and you have huge piles of Beads to churn through with
 > long convoys.
 >
-> — [Gas Town Emergency User Manual](https://steve-yegge.medium.com/gas-town-emergency-user-manual-cf0e4556d74b), Steve Yegge
+> — [Gas Town Emergency User Manual][gas-town-emergency-user], Steve Yegge
 
 Many of us got hit by the agent coding addiction.  It feels good, we barely
 sleep, we build amazing things.  Every once in a while that interaction involves
@@ -49,7 +49,7 @@ us?
 I will preface this post by saying that I don't want to call anyone out in
 particular, and I think I sometimes feel tendencies that I see as negative, in
 myself as well.  I too, have [thrown some vibeslop
-up](https://github.com/badlogic/pi-mono/pulls?q=slop+is%3Apr+author%3Amitsuhiko+)
+up][thrown-some-vibeslop-up]
 to other people's repositories.
 
 ## Our Little Dæmons
@@ -98,7 +98,7 @@ reinforce it to run towards ill defined (or even self defined) goals without any
 supervision.
 
 It's one thing when newcomers fall into this dopamine loop and produce
-something.  When [Peter](https://steipete.me/) first got me hooked on Claude, I
+something.  When [Peter][peter] first got me hooked on Claude, I
 did not sleep.  I spent two months excessively prompting the thing and wasting
 tokens.  I ended up building and building and creating a ton of tools I did not
 end up using much.  "You can just do things" was what was on my mind all the
@@ -117,7 +117,7 @@ But it's decoupled from any external validation.  For as long as nobody looks
 under the hood, you're good.  But when an outsider first pokes at it, it looks
 pretty crazy.  And damn some things look amazing.  I too was blown away (and
 fully expected at the same time) when Cursor's AI written [Web
-Browser](https://github.com/wilsonzlin/fastrender) landed.  It's super
+Browser][web-browser] landed.  It's super
 impressive that agents were able to bootstrap a browser in a week!  But holy
 crap! I hope nobody ever uses that thing or would try to build an actual browser
 out of it, at least with this generation of agents, it's still pure slop with
@@ -128,10 +128,10 @@ There is also another side to this slop loop addiction: token consumption.
 
 Consider how many tokens these loops actually consume.  A well-prepared session
 with good tooling and context can be remarkably token-efficient.  For instance,
-the entire [port of MiniJinja to Go](/2026/1/14/minijinja-go-port/) took only
+the entire [port of MiniJinja to Go][port-of-minijinja-to] took only
 2.2 million tokens.  But the hands-off approaches—spinning up agents and
 letting them run wild—burn through tokens at staggering rates.  Patterns like
-[Ralph](https://ghuntley.com/ralph/) are particularly wasteful: you restart the
+[Ralph][ralph] are particularly wasteful: you restart the
 loop from scratch each time, which means you lose the ability to use cached
 tokens or reuse context.
 
@@ -141,8 +141,8 @@ discounted coding plans we're all on?  They might not last either.
 
 ## Slop Loop Cults
 
-And then there are things like [Beads](https://github.com/steveyegge/beads) and
-[Gas Town](https://github.com/steveyegge/gastown), Steve Yegge's agentic coding
+And then there are things like [Beads][beads] and
+[Gas Town][gas-town], Steve Yegge's agentic coding
 tools, which are the complete celebration of slop loops.  Beads, which is
 basically some sort of issue tracker for agents, is 240,000 lines of code that …
 manages markdown files in GitHub repositories.  And the code quality is abysmal.
@@ -151,9 +151,9 @@ There appears to be some competition in place to run as many of these agents in
 parallel with almost no quality control in some circles.  And to then use agents
 to try to create documentation artifacts to regain some confidence of what is
 actually going on.  Except those documents themselves
-[read](https://github.com/steveyegge/beads/blob/main/docs/daemon-summary.md)
-[like](https://github.com/steveyegge/beads/blob/main/docs/ARCHITECTURE.md)
-[slop](https://github.com/steveyegge/beads/blob/main/npm-package/INTEGRATION_GUIDE.md).
+[read][read]
+[like][like]
+[slop][slop].
 
 Looking at Gas Town (and Beads) from the outside, it looks like a Mad Max cult.
 What are polecats, refineries, mayors, beads, convoys doing in an agentic coding
@@ -162,14 +162,14 @@ mad ride, then everyone and their dæmons just throw more slop up.  As an
 external observer the whole project looks like an insane psychosis or a complete
 mad art project.  Except, it's real?  Or is it not?  Apparently a reason for
 slowdown in Gas Town is contention on figuring out the version of Beads, [which
-takes 7 subprocess spawns](https://github.com/steveyegge/gastown/issues/503). Or
+takes 7 subprocess spawns][which-takes-7-subprocess]. Or
 using the doctor command [times out
-completely](https://github.com/steveyegge/gastown/issues/380).  Beads keeps
+completely][times-out-completely].  Beads keeps
 growing and growing in complexity and people who are using it, are realizing
 that it's [almost impossible to
-uninstall](https://github.com/steveyegge/beads/blob/main/docs/UNINSTALLING.md).
+uninstall][almost-impossible-to-uninstall].
 And they might not even [work well
-together](https://github.com/steveyegge/gastown/issues/78) even though one
+together][work-well-together] even though one
 apparently depends on the other.
 
 I don't want to pick on Gas Town or these projects, but they are just the most
@@ -195,7 +195,7 @@ deal with all the AI-generated noise.
 
 Even for projects that are fully AI-generated but are setting some standard for
 contributions, some folks now prefer actually just [getting the
-prompts](https://x.com/GergelyOrosz/status/2010683228961509839) over getting the
+prompts][getting-the-prompts] over getting the
 actual code.  Because then it's clearer what the person actually intended. There
 is more trust in running the agent oneself than having other people do it.
 
@@ -234,3 +234,20 @@ someone is me.
 Two things are both true to me right now: AI agents are amazing and a huge
 productivity boost.  They are also massive slop machines if you turn off your
 brain and let go completely.
+
+[gas-town-emergency-user]: https://steve-yegge.medium.com/gas-town-emergency-user-manual-cf0e4556d74b
+[thrown-some-vibeslop-up]: https://github.com/badlogic/pi-mono/pulls?q=slop+is%3Apr+author%3Amitsuhiko+
+[peter]: https://steipete.me/
+[web-browser]: https://github.com/wilsonzlin/fastrender
+[port-of-minijinja-to]: /2026/1/14/minijinja-go-port/
+[ralph]: https://ghuntley.com/ralph/
+[beads]: https://github.com/steveyegge/beads
+[gas-town]: https://github.com/steveyegge/gastown
+[read]: https://github.com/steveyegge/beads/blob/main/docs/daemon-summary.md
+[like]: https://github.com/steveyegge/beads/blob/main/docs/ARCHITECTURE.md
+[slop]: https://github.com/steveyegge/beads/blob/main/npm-package/INTEGRATION_GUIDE.md
+[which-takes-7-subprocess]: https://github.com/steveyegge/gastown/issues/503
+[times-out-completely]: https://github.com/steveyegge/gastown/issues/380
+[almost-impossible-to-uninstall]: https://github.com/steveyegge/beads/blob/main/docs/UNINSTALLING.md
+[work-well-together]: https://github.com/steveyegge/gastown/issues/78
+[getting-the-prompts]: https://x.com/GergelyOrosz/status/2010683228961509839

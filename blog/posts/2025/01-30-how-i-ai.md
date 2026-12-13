@@ -23,7 +23,7 @@ facets:
 # How I Use AI: Meet My Promptly Hired Model Intern
 
 After Musk's acquisition of Twitter, many people I respect and follow
-moved to Bluesky.  I [created an account there](https://bsky.app/profile/mitsuhiko.at) and made an honest attempt of
+moved to Bluesky.  I [created an account there][created-an-account-there] and made an honest attempt of
 making it my primary platform.  Sadly, I found Bluesky to be surprisingly
 hostile towards AI content.  There is an almost religious resistance to AI
 on there, at least in whatever corner of the platform I ended up in.
@@ -52,7 +52,7 @@ go away.
 ## Why AI?
 
 In short: AI makes me significantly more productive.  I recently read
-[Aaron Francis](https://x.com/aarondfrancis/)'s Tweet about how he gets
+[Aaron Francis][aaron-francis]'s Tweet about how he gets
 a week's worth of productivity out of a day now thanks to AI.  I'm not
 anywhere close to that, but I use AI a lot now.  It has become
 indispensable for me for both content writing as well as programming.
@@ -71,28 +71,28 @@ I work with a variety of AI tools, mostly because of professional
 curiosity and to a smaller degree because each tool excels at something
 slightly different.  Here are the ones I use most often:
 
-- [Open WebUI](https://openwebui.com/).  In short this is a Python web
+- [Open WebUI][open-webui].  In short this is a Python web
 app that offers a chat interface similar to ChatGPT.
 Unlike ChatGPT, however, it lets you talk to different models.  First and
 foremost, I use this to talk to local models hosted by Ollama, but
 secondarily I also use it to interface with other remote services like
 OpenAI, Anthropic and DeepSeek.
 
-- [Simon's llm](https://github.com/simonw/llm).  This is a command line
+- [Simon's llm][simon-s-llm].  This is a command line
 tool with plenty of plugins that lets you prompt different models.  Think
 of it as a command-line version of Open WebUI.  It's particularly useful
 for quick scripting and basic automation.
 
-- [Ollama](https://ollama.com/).  This allows me to run models locally
+- [Ollama][ollama].  This allows me to run models locally
 on my MacBook Pro M1 Max.  With the 64GB of RAM it has, it's a pretty
 potent machine for basic inference despite it being three years old.
 I'll explain later why I use local models.
 
-- [Cursor](https://www.cursor.com/).  It is a fork of Visual Studio
+- [Cursor][cursor].  It is a fork of Visual Studio
 Code with AI-based auto completion and code generation built-in.  It's
 my go-to for programming with AI assistance at the moment.
 
-- [ChatGPT](https://chatgpt.com/).  Like probably most AI users, I use
+- [ChatGPT][chatgpt].  Like probably most AI users, I use
 ChatGPT, particularly on my phone.  I pay for the Plus subscription
 because I use it enough to get a lot of value out of it.  One
 significant use of this for me is in fact the voice mode (more on that
@@ -108,7 +108,7 @@ phenomenal job at it — and as of writing that's just a few days old.
 
 If you want to run models locally, Apple Silicon machines currently offer
 some of the best "bang for your buck" in terms of performance, power
-usage, and money.  With [tailscale](https://tailscale.com/), I can even
+usage, and money.  With [tailscale][tailscale], I can even
 access my MacBook's Open WebUI interface from my phone, as long as it is
 powered on.
 
@@ -138,9 +138,9 @@ function in the "Functions" section of Open WebUI's admin panel.
 
 Functions you can import to the WebUI:
 
-- [Anthropic](https://openwebui.com/f/justinrahb/anthropic)
+- [Anthropic][anthropic]
 
-- [DeepSeek](https://openwebui.com/f/xgawatt/DeepseekAPI)
+- [DeepSeek][deepseek]
 
 </details>## AI Affordances
 
@@ -155,8 +155,8 @@ I treat AI as I would a collaborator or a pretty good intern but I remain
 responsible for the final outcome.  In this case the intern also happens
 to get better month by month as models improve.  And a bit like a human,
 that digital intern has morals and wants to be argued with.  Except, of
-course, that some of those AI interns [don't want to talk about China](https://www.reddit.com/r/LocalLLaMA/comments/187oidh/deepseek_coder_7b_33b_thinks_its_trained_by_openai/),
-while others get a stroke [if you talk about certain people](https://www.reddit.com/r/ChatGPT/comments/1h3rz4l/david_mayer_is_not_the_only_one_jonathan_zittrain/).
+course, that some of those AI interns [don't want to talk about China][don-t-want-to],
+while others get a stroke [if you talk about certain people][if-you-talk-about].
 But regardless of how good they get, in the end, it's my fault and my
 fault alone if I do the wrong thing.  I won't blame the AI and I need to
 spot check.
@@ -361,3 +361,16 @@ but augmenting it: using LLMs to accelerate grunt work, untangle mental
 knots, and prototype ideas faster.  Skepticism is healthy, but dismissing
 AI outright risks missing its potential as a multiplier for those willing
 to engage critically.
+
+[created-an-account-there]: https://bsky.app/profile/mitsuhiko.at
+[aaron-francis]: https://x.com/aarondfrancis/
+[open-webui]: https://openwebui.com/
+[simon-s-llm]: https://github.com/simonw/llm
+[ollama]: https://ollama.com/
+[cursor]: https://www.cursor.com/
+[chatgpt]: https://chatgpt.com/
+[tailscale]: https://tailscale.com/
+[anthropic]: https://openwebui.com/f/justinrahb/anthropic
+[deepseek]: https://openwebui.com/f/xgawatt/DeepseekAPI
+[don-t-want-to]: https://www.reddit.com/r/LocalLLaMA/comments/187oidh/deepseek_coder_7b_33b_thinks_its_trained_by_openai/
+[if-you-talk-about]: https://www.reddit.com/r/ChatGPT/comments/1h3rz4l/david_mayer_is_not_the_only_one_jonathan_zittrain/

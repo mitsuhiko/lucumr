@@ -41,7 +41,7 @@ A lot of very smart people are making all of this better, and yet the experience
 for someone trying to make this work with a coding agent is worse than it has
 any right to be.
 
-Putting an API key into [Pi](https://pi.dev/) and using a hosted model is a very
+Putting an API key into [Pi][pi] and using a hosted model is a very
 boring operation.  You select the provider, paste the key and then you are done
 thinking about how to get tokens.  Doing the same thing locally, even when you
 have a high-end Mac with a lot of memory, is a completely different experience.
@@ -145,7 +145,7 @@ then take those learnings to the next config.
 
 ## The DS4 Bet
 
-This is why I am excited about [ds4.c](https://github.com/antirez/ds4).  It's
+This is why I am excited about [ds4.c][ds4-c].  It's
 Salvatore Sanfilippo's deliberately narrow inference engine for DeepSeek V4
 Flash on Macs with 128GB+ of RAM only.  It is not a generic GGUF runner and it
 is not trying to be a framework.  It is a model-specific native engine with a
@@ -164,7 +164,7 @@ package.
 
 ## Embedding It In Pi
 
-Which made me build [pi-ds4](https://github.com/mitsuhiko/pi-ds4) which is a Pi
+Which made me build [pi-ds4][pi-ds4] which is a Pi
 extension to directly embed the whole thing into Pi itself.  Taking what ds4 is
 and dogfooding the hell out of it with a coding agent and zero configuration.
 To answer the question how good can the local model experience become if Pi
@@ -216,4 +216,8 @@ pi install https://github.com/mitsuhiko/pi-ds4
 
 My hope is that this becomes a useful forcing function to really polish one
 coding agent experience.  But really, the focal point should be [ds4.c
-itself](https://github.com/antirez/ds4).
+itself][ds4-c].
+
+[pi]: https://pi.dev/
+[ds4-c]: https://github.com/antirez/ds4
+[pi-ds4]: https://github.com/mitsuhiko/pi-ds4

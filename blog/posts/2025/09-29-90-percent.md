@@ -26,9 +26,9 @@ facets:
 > the code. And then, in 12 months, we may be in a world where AI is writing
 > essentially all of the code"
 >
-> — [Dario Amodei](https://www.businessinsider.com/anthropic-ceo-ai-90-percent-code-3-to-6-months-2025-3)
+> — [Dario Amodei][dario-amodei]
 
-[Three months ago](/2025/6/4/changes/) I said that AI changes everything.  I
+[Three months ago][three-months-ago] I said that AI changes everything.  I
 came to that after plenty of skepticism.  There are still good reasons to doubt
 that AI will write all code, but my current reality is close.
 
@@ -181,7 +181,7 @@ Here are some of the things I enjoyed a lot on this project:
 * **Adopting new patterns:** While they suck at writing tests, they turned out
   great at setting up test infrastructure I didn't know I needed.  I got a
   recommendation on Twitter to use
-  [testcontainers](https://golang.testcontainers.org/) for testing against
+  [testcontainers][testcontainers] for testing against
   Postgres.  The approach runs migrations once and then creates database clones
   per test.  That turns out to be super useful.  It would have been quite an
   involved project to migrate to.  Claude did it in an hour for all tests.
@@ -209,3 +209,7 @@ That said, none of this removes the need to actually be a good engineer.  If you
 let the AI take over without judgment, you'll end up with brittle systems and
 painful surprises (data loss, security holes, unscalable software).  The tools
 are powerful, but they don't absolve you of responsibility.
+
+[dario-amodei]: https://www.businessinsider.com/anthropic-ceo-ai-90-percent-code-3-to-6-months-2025-3
+[three-months-ago]: /2025/6/4/changes/
+[testcontainers]: https://golang.testcontainers.org/

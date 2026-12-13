@@ -23,7 +23,7 @@ facets:
 
 # Websockets 101
 
-Out of curiosity I taught the [Fireteam](http://fireteam.net/) presence
+Out of curiosity I taught the [Fireteam][fireteam] presence
 server websockets as a protocol in addition to the proprietary protocol it
 speaks out of the box.  I don't really have a usecase for websocket per-se
 with the server, but I thought it might make it more useful for
@@ -42,7 +42,7 @@ browser.  Websockets suffer a lot under the restrictions and
 implementation details that were forced upon the protocol to make it work
 with existing HTTP infrastructure.
 
-Websockets in the current iteration as specified by [RFC 6455](https://tools.ietf.org/html/rfc6455.html) do a bunch
+Websockets in the current iteration as specified by [RFC 6455][rfc-6455] do a bunch
 of things differently to what a raw TCP connections does.  The name
 websocket gives the impression that it's a traditional socket.  In
 practice it combines the parts of UDP and TCP:  it's message based like
@@ -642,3 +642,6 @@ protocol now.  I do however believe that when browsers finally get CORS
 running for SSE this might be a better solution for many use-cases where
 people might want to use websockets.  And that is definitely easier to
 implement.
+
+[fireteam]: http://fireteam.net/
+[rfc-6455]: https://tools.ietf.org/html/rfc6455.html

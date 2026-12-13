@@ -22,7 +22,7 @@ facets:
 
 # Skin in the Game
 
-There was a bit of a [kerfuffle](https://www.openwall.com/lists/oss-security/2024/03/29/4) about
+There was a bit of a [kerfuffle][kerfuffle] about
 subverting open source projects recently.  That incident made me think
 about something that's generally on my mind.  That thought again was
 triggered by that incident but is otherwise not in response to it.  I want
@@ -90,7 +90,7 @@ same licenses as the file in the root of the project.  The Linux kernel
 once did not accept contributions from pseudonymous users.  It did so for
 good reasons.  They need to know who the person is that contributes so
 they know what to do in case of a licensing conflict and there was more
-than one lawsuit involving Linux.  This was true even after the [DCO](https://en.wikipedia.org/wiki/Developer_Certificate_of_Origin) was put
+than one lawsuit involving Linux.  This was true even after the [DCO][dco] was put
 in place.  Today, pseudonyms are accepted.  Not just in Linux, but also in
 many large projects.  An example of that is the CNCF which found a nice
 middle ground on the name and what you sign off with: "A real name does
@@ -198,4 +198,10 @@ faceless figures you will probably never ever meet, see, talk or write to.
 
 So what's left?  I don't know.  Neither do I know if this is a problem
 that only I feel, nor do I know a solution to it if it was one.  All I can
-say is that I find Open Source stressful [more](/2023/12/25/life-and-death-of-open-source/) [than](/2024/3/26/rust-cdo/) [one](/2023/10/14/eurorust-whats-a-conference/) way these days.
+say is that I find Open Source stressful [more][more] [than][than] [one][eurorust-whats-a-conference] way these days.
+
+[kerfuffle]: https://www.openwall.com/lists/oss-security/2024/03/29/4
+[dco]: https://en.wikipedia.org/wiki/Developer_Certificate_of_Origin
+[more]: /2023/12/25/life-and-death-of-open-source/
+[than]: /2024/3/26/rust-cdo/
+[eurorust-whats-a-conference]: /2023/10/14/eurorust-whats-a-conference/

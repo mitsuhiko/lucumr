@@ -22,17 +22,17 @@ facets:
 
 # The Life and Death of Open Source Companies
 
-You likely know that I've contributed [significantly to the Open Source community](/projects), that I work [for an Open Source Company](https://sentry.io/welcome/), that we got [shit for calling ourselves
-Open Source](https://news.ycombinator.com/item?id=36971490) and that we
-subsequently created [a new license](https://fsl.software/) to address
-at least some of these concerns.  I also shared [my personal thoughts](/2023/11/19/cathedral-and-bazaaar-licensing/) on that license recently
-which unfortunately promptly [attracted a bunch more negative comments](https://news.ycombinator.com/item?id=38331173) for that.  That
+You likely know that I've contributed [significantly to the Open Source community][significantly-to-the-open], that I work [for an Open Source Company][for-an-open-source], that we got [shit for calling ourselves
+Open Source][shit-for-calling-ourselves] and that we
+subsequently created [a new license][new-license] to address
+at least some of these concerns.  I also shared [my personal thoughts][personal-thoughts] on that license recently
+which unfortunately promptly [attracted a bunch more negative comments][attracted-a-bunch-more] for that.  That
 introduction might make me sound a tad bitter, so let's talk about
 something else.
 
-This Christmas I [received a 3D printer](https://twitter.com/mitsuhiko/status/1738930820998369593) and I love
+This Christmas I [received a 3D printer][received-a-3d-printer] and I love
 it for two reasons.  Firstly, it was an unexpected gift from my wonderful
-wife, who chose it.  She organized me a brand new [Bambu Lab A1](https://bambulab.com/en/a1) 3D printer.  It has been a few years since
+wife, who chose it.  She organized me a brand new [Bambu Lab A1][bambu-lab-a1] 3D printer.  It has been a few years since
 I toyed around with 3D printing and it was mostly in the context of other
 people assembling printers.  That's because even though I love toying
 around with software, I cannot say the same for hardware.  This printer,
@@ -74,10 +74,10 @@ don't care (or not as much) about Open Source.  Yet Bambu heavily relied
 on Open Source software to put them on the map.
 
 If you open their Bambu Studio, you can see that it's built on top of
-[PrusaSlicer](https://github.com/prusa3d/PrusaSlicer) and
-[SuperSlicer](https://github.com/supermerill/SuperSlicer), both of
+[PrusaSlicer][prusaslicer] and
+[SuperSlicer][superslicer], both of
 which are Open Source.  As both of those are licensed under AGPL (which is
-a very viral license), [so is Bambu Studio](https://github.com/bambulab/BambuStudio).  But none of the firmware or
+a very viral license), [so is Bambu Studio][so-is-bambu-studio].  But none of the firmware or
 hardware designs of the Bambu printer are.  In fact, Bambu apparently is
 also loading itself up with patents over in China, so they probably don't
 care about Open Source much at all.  If I were Prusa (which in many ways
@@ -92,11 +92,11 @@ Open Source or a European company (Prusa is from Czechia).
 
 I was able tell that Prusa is reconsidering their Open Source approach and
 that with a few days as a member of this community because people are
-[complaining](https://www.reddit.com/r/prusa3d/comments/10g6fgv/prusa_giving_up_on_its_open_source_roots/)
+[complaining][complaining]
 (the MK4 design is no longer Open Source and the firmware apparently no
 longer developed in the open [^2]).  Prusa is not hiding that they are
 reconsidering their ways thanks to a blog post by their founder about how
-they are [reconsidering their Open Source ways](https://blog.prusa3d.com/the-state-of-open-source-in-3d-printing-in-2023_76659/):
+they are [reconsidering their Open Source ways][reconsidering-their-open-source]:
 
 > […] things we've been doing at Prusa Research for over ten years were
 only possible thanks to the great **3D printing community** and
@@ -114,7 +114,7 @@ hardware, and software development.
 > The open-source movement relies on the fact that **everyone involved
 plays by the same rules**.
 >
-Josef Průša in [The state of open-source in 3D printing in 2023](https://blog.prusa3d.com/the-state-of-open-source-in-3d-printing-in-2023_76659/)
+Josef Průša in [The state of open-source in 3D printing in 2023][reconsidering-their-open-source]
 
 I strongly recommend reading that entire post, because it captures quite
 well the challenging situation that Open Source companies are in.  My take
@@ -137,7 +137,7 @@ Here is what I think would be a negative outcome: if this situation forces
 companies like Prusa to abandon their Open Source practices.
 
 However, I believe this situation reaffirms my belief that licenses like
-our [FSL](https://fsl.software/) (TL;DR: it includes a two-year
+our [FSL][new-license] (TL;DR: it includes a two-year
 commercial non-compete period, after which it transitions to either MIT or
 Apache 2, depending on the choice) are a viable alternative, even though
 they are not considered Open Source by today's definition.  Because one
@@ -181,3 +181,17 @@ China again, very little in my life would change.
 [^2]: An earlier version of this blog post stated that the Firmware is no
 longer Open Source.  That is actually incorrect and what is no longer
 open is the controller design.
+
+[significantly-to-the-open]: /projects
+[for-an-open-source]: https://sentry.io/welcome/
+[shit-for-calling-ourselves]: https://news.ycombinator.com/item?id=36971490
+[new-license]: https://fsl.software/
+[personal-thoughts]: /2023/11/19/cathedral-and-bazaaar-licensing/
+[attracted-a-bunch-more]: https://news.ycombinator.com/item?id=38331173
+[received-a-3d-printer]: https://twitter.com/mitsuhiko/status/1738930820998369593
+[bambu-lab-a1]: https://bambulab.com/en/a1
+[prusaslicer]: https://github.com/prusa3d/PrusaSlicer
+[superslicer]: https://github.com/supermerill/SuperSlicer
+[so-is-bambu-studio]: https://github.com/bambulab/BambuStudio
+[complaining]: https://www.reddit.com/r/prusa3d/comments/10g6fgv/prusa_giving_up_on_its_open_source_roots/
+[reconsidering-their-open-source]: https://blog.prusa3d.com/the-state-of-open-source-in-3d-printing-in-2023_76659/

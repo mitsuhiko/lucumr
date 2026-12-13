@@ -24,8 +24,8 @@ facets:
 
 I have a love/hate relationship with dependencies.  I wrote about this
 extensively on this blog.  Once about the challenges with [scaling trust
-in dependencies](/2019/7/29/dependency-scaling/) and earlier about [the
-problem with micro dependencies](/2016/3/24/open-source-trust-scaling/).
+in dependencies][scaling-trust-in-dependencies] and earlier about [the
+problem with micro dependencies][problem-with-micro-dependencies].
 Somehow very unsurprisingly nothing has actually improved in that regard
 in the last 5 years.  In fact, I think the problem has become
 significantly worse.  Where a few years back the main fear here was high
@@ -33,12 +33,12 @@ profile developers being targeted, the dependency discussion is now
 overlapped and conflated with discussions about funding and
 sustainability.
 
-I'm sure everybody remembers the [XKCD on dependencies](https://xkcd.com/2347/):
+I'm sure everybody remembers the [XKCD on dependencies][xkcd-on-dependencies]:
 
-![](https://imgs.xkcd.com/comics/dependency.png)Comic by XKCD, [#2347: Dependency](https://xkcd.com/2347/).
-[CC BY-NC 2.5](https://creativecommons.org/licenses/by-nc/2.5/)What I like about this comic is that you can insert a whole bunch of
+![](https://imgs.xkcd.com/comics/dependency.png)Comic by XKCD, [#2347: Dependency][xkcd-on-dependencies].
+[CC BY-NC 2.5][cc-by-nc-2]What I like about this comic is that you can insert a whole bunch of
 projects in your head into that comic.  I like to imagine that the
-mentioned project is [Curl](https://curl.se/).  It's maintained largely
+mentioned project is [Curl][curl].  It's maintained largely
 by a single person — Daniel Stenberg — for more than 20 years.  Curl is a
 good example of an actual crucial dependency.  It's *everywhere*.  I have
 seen it on game consoles, in cars, on MP3 players, smart speakers, bluray
@@ -58,11 +58,11 @@ also the original developer could probably go away and someone would pick
 up the work, it's that useful.
 
 Let's contrast this for a second with the situation on npm.  One of the
-most dependent on libraries is in fact [colors](https://www.npmjs.com/package/colors).  The library is effectively
+most dependent on libraries is in fact [colors][colors].  The library is effectively
 emitting ANSI codes for colorization.  A useful feature for sure, but not
 world shattering.  I would go out on a limb and say that this type of
 functionality very often is implemented directly instead of depended on.
-For instance when I wrote [click](https://click.palletsprojects.com/) I
+For instance when I wrote [click][click] I
 purposefully decided to implement ANSI coloring right in my own library
 without depending on something.  My hunch is that it wouldn't take long to
 rip out and replace
@@ -103,7 +103,7 @@ I appreciate what GitHub does with sponsors and I think it's an awesome
 idea.  I also appreciate that GitHub puts a finger at funding Open Source
 being an issue, but unfortunately there is a dark side to this: it points
 the finger to where it's easy.  GitHub like npm point the finger to what
-computers can easily explain.  [My code flew to mars](https://github.blog/2021-04-19-open-source-goes-to-mars/).  That's
+computers can easily explain.  [My code flew to mars][code-flew-to-mars].  That's
 awesome.  But that Badge of honor I now carry on my GitHub profile I got
 because they crawled the Python dependency list.  Together with my badge
 the folks that created lxml got a badge.  However Daniel Veillard who
@@ -121,3 +121,12 @@ GitHub sponsors is a thing.  But I think we need to find a better way to
 assess impact of libraries than just how many people depend on this on
 npm or other package managers.  Because that's by far not the whole
 picture.
+
+[scaling-trust-in-dependencies]: /2019/7/29/dependency-scaling/
+[problem-with-micro-dependencies]: /2016/3/24/open-source-trust-scaling/
+[xkcd-on-dependencies]: https://xkcd.com/2347/
+[cc-by-nc-2]: https://creativecommons.org/licenses/by-nc/2.5/
+[curl]: https://curl.se/
+[colors]: https://www.npmjs.com/package/colors
+[click]: https://click.palletsprojects.com/
+[code-flew-to-mars]: https://github.blog/2021-04-19-open-source-goes-to-mars/

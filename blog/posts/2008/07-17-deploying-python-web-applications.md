@@ -23,12 +23,12 @@ facets:
 # Deploying Python Web Applications
 
 Every once in a while I'm really impressed by a library I stumble upon.
-A while back that was [virtualenv](http://lucumr.pocoo.org/cogitations/2008/07/05/virtualenv-to-the-rescue/),
-now i stumbled upon [fabric](http://www.nongnu.org/fab/). I was using
-capistrano for a [project I was working on](http://www.plurk.com/)
+A while back that was [virtualenv][virtualenv],
+now i stumbled upon [fabric][fabric]. I was using
+capistrano for a [project I was working on][project-i-was-working]
 which was kinda okay but somehow I wasn't sold to it.
 
-Yesterday however [apollo13](http://djangopeople.net/apollo13/)
+Yesterday however [apollo13][apollo13]
 stumbled upon fabric which is capistrano just in Python, with a working
 put command and less annoying in general.
 
@@ -71,3 +71,8 @@ I'm using makefiles currently to execute common tasks for various Python
 projects (like releasing code, resting unittests and much more), I
 suppose fabric could also do that for me. And that would have the
 advantage that it works for windows users too.
+
+[virtualenv]: http://lucumr.pocoo.org/cogitations/2008/07/05/virtualenv-to-the-rescue/
+[fabric]: http://www.nongnu.org/fab/
+[project-i-was-working]: http://www.plurk.com/
+[apollo13]: http://djangopeople.net/apollo13/

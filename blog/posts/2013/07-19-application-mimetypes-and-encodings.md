@@ -41,7 +41,7 @@ or you can't and in both cases for different reasons.
 
 ## JSON Mimetype
 
-The JSON mimetype is defined by [RFC 4627](http://tools.ietf.org/html/rfc4627) and it specifies that the mimetype
+The JSON mimetype is defined by [RFC 4627][rfc-4627] and it specifies that the mimetype
 does not require any parameters and does not provide any optional
 parameters.  About the encoding it has the following to say:
 
@@ -119,3 +119,5 @@ there is already a lot of complexity in character set handling we will
 always need to do.  Adding a whole new set of confusion by adding charset
 parameters to things that previously did not have them should not be done
 without at least drafting up a spec about what that means.
+
+[rfc-4627]: http://tools.ietf.org/html/rfc4627

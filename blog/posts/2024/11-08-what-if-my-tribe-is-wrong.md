@@ -23,7 +23,7 @@ facets:
 # What if My Tribe Is Wrong?
 
 I wrote in the past about how I'm a [pessimist that strives for positive
-outcomes](/2023/3/20/lessons-from-a-pessimist/).  One of the things
+outcomes][pessimist-that-strives-for].  One of the things
 that I gradually learned is is wishing others to succeed.  That is
 something that took me a long time to learn.  I did not see the value in
 positive towards other people's success, but there is.  There is one thing
@@ -47,9 +47,9 @@ question my own choices.  This reaction often makes it hard to wish them
 well, even when deep down I want to.
 
 What if my tribe is just wrong on something?  I grew up with the idea of
-"[never again](https://en.wikipedia.org/wiki/Never_again)".  Anything
+"[never again][never-again]".  Anything
 that remotely looks like fascism really triggers me.  There is a well
-known propaganda film from the US Army called "[Don't Be a Sucker](https://www.youtube.com/watch?v=vGAqYNFQdZ4)" which warns Americans
+known propaganda film from the US Army called "[Don't Be a Sucker][don-t-be-a]" which warns Americans
 about the dangers of prejudice, discrimination, and fascist rhetoric.  I
 watched this a few times over the years and it still makes me wonder how
 people can fall for that kind of rhetoric.
@@ -95,5 +95,10 @@ take the most favorable view of him, I have that track record to hold
 against him.
 
 In the end where does that leave me?  Listening, understanding, and
-standing firm in my values.  But [not kissing the ring](https://daringfireball.net/2024/11/i_wonder).  And probably coping by
+standing firm in my values.  But [not kissing the ring][not-kissing-the-ring].  And probably coping by
 writing more.
+
+[pessimist-that-strives-for]: /2023/3/20/lessons-from-a-pessimist/
+[never-again]: https://en.wikipedia.org/wiki/Never_again
+[don-t-be-a]: https://www.youtube.com/watch?v=vGAqYNFQdZ4
+[not-kissing-the-ring]: https://daringfireball.net/2024/11/i_wonder

@@ -23,7 +23,7 @@ facets:
 
 # Licenses dammed Licenses
 
-Just wanted to share a few mistakes I made regarding licensing of [Flask](http://flask.pocoo.org/) and some general suggestions of how to
+Just wanted to share a few mistakes I made regarding licensing of [Flask][flask] and some general suggestions of how to
 handle it. Also I would like to explain a problem I have with open
 source licenses in general and if you have some suggestions. Disclaimer:
 IANAL and what I write down there might be completely wrong. If you know
@@ -38,7 +38,7 @@ generous BSD license which comes with barely any strings attached: do
 what you want, keep the copyright around, do not use my name to endorse
 derived products. And I am totally fine with that. But that is my take
 on code alone. When it comes to artwork and design I would love to use a
-less open license. Why? Let's take the [Flask documentation](http://flask.pocoo.org/docs/) as an example. This documentation has a
+less open license. Why? Let's take the [Flask documentation][flask-documentation] as an example. This documentation has a
 nice and simple stylesheet and is still unique enough that one could
 recognize Flask or Flask related projects from it. So I would love (but
 can't) limit that license to something like: use this only for Flask
@@ -81,13 +81,13 @@ of Berkley" replaced by "Copyright Holder" and a line that describes who
 the copyright holder is/are so that copy/pasting that license gets
 easier. With Flask I now made a change to that license so that it not
 only mentions source and binaries, but also the documentation explicitly
-([read the new license](http://flask.pocoo.org/docs/license/#flask-license)). From a legal
+([read the new license][read-the-new-license]). From a legal
 point of view it should still be the same as before, but now explicitly
 mentions the documentation. That documentation should get their own
 license is something I did not come up with, other people did that
 before me. Which is why there exists a list of documentation licenses:
-[GNU Free Documentation License](http://www.gnu.org/licenses/fdl.html), [FreeBSD Documentation License](http://www.freebsd.org/copyright/freebsd-doc-license.html), the
-[Creative Commons Licenses](http://en.wikipedia.org/wiki/Creative_Commons_licenses) and many
+[GNU Free Documentation License][gnu-free-documentation-license], [FreeBSD Documentation License][freebsd-documentation-license], the
+[Creative Commons Licenses][creative-commons-licenses] and many
 more.
 
 Now my first plan was to adapt the FreeBSD Documentation License because
@@ -150,7 +150,7 @@ packages with a license text for CC-ND-3.0 Debian would have to update
 all their tarballs to exclude the logo from it. It's fun to see how such
 small differences can cause such an amount of troubles for all parties
 involved. So I decided not to be a dick and adapt a very simple license
-for the logo ([read license text](http://flask.pocoo.org/docs/license/#flask-artwork-license)) that is
+for the logo ([read license text][read-license-text]) that is
 formed after the Debian free logo license. It also has a BSD-ish clause
 regarding endorsements by Flask authors and recommends linking to the
 Flask project website. From what I understand, old release are now okay
@@ -201,3 +201,11 @@ people who take the design and add their personal touch to it. In that
 case why not use my source files?
 
 **tl;dr:** licensing is hard, let's go shopping.
+
+[flask]: http://flask.pocoo.org/
+[flask-documentation]: http://flask.pocoo.org/docs/
+[read-the-new-license]: http://flask.pocoo.org/docs/license/#flask-license
+[gnu-free-documentation-license]: http://www.gnu.org/licenses/fdl.html
+[freebsd-documentation-license]: http://www.freebsd.org/copyright/freebsd-doc-license.html
+[creative-commons-licenses]: http://en.wikipedia.org/wiki/Creative_Commons_licenses
+[read-license-text]: http://flask.pocoo.org/docs/license/#flask-artwork-license

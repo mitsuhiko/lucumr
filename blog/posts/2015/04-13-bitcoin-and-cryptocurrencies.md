@@ -51,14 +51,14 @@ financial system and I have very little doubt that change is not coming.
 The way current transactions clear is pretty ridiculous given how far we
 have advanced with technology in other areas.  If Bitcoin was just that, I
 would embrace it in a heartbeat.  Unfortunately Bitcoin is 10% technology
-and [90% politics](http://papers.ssrn.com/sol3/papers.cfm?abstract_id=2589890).
+and [90% politics][90-politics].
 
 I absolutely do not agree with the idea that in the process of improving
 transaction infrastructure, we should do away with governments, banks and
 pretty much everything else.  So while this criticism here applies to
 Bitcoin, Dogecoin, Peercoin and god knows what other cryptocurrencies are
-out there, it does not apply to [Ripple](https://ripple.com/) or
-[Stellar](https://www.stellar.org/).  If you are interested in the
+out there, it does not apply to [Ripple][ripple] or
+[Stellar][stellar].  If you are interested in the
 technical bits of Bitcoin, you might want to monitor those projects
 instead.
 
@@ -77,7 +77,7 @@ compared with the invention of the internet.  At its core it's a very
 simple system but hidden behind a lot of finance-theory mumbojumbo that
 makes things appear more complex than they are.
 
-I liked [Graydon Hoare's description of Bitcoin](http://graydon2.dreamwidth.org/201698.html):
+I liked [Graydon Hoare's description of Bitcoin][graydon-hoare-s-description]:
 
 > […] the problem space that "bitcoin" launched itself into:
 >
@@ -157,7 +157,7 @@ It's also easy to verify if what you're dealing with is really gold.  It's
 also very physical: you will notice if someone tries to steal your gold
 and you can easily check if it's still there.  Aside from all of those
 nice properties, it's also useful for humans for other things than keeping
-locked up as an asset as one can also make [pretty things](http://en.wikipedia.org/wiki/Jewellery) and [useful things](http://en.wikipedia.org/wiki/Electrical_connector) out of it.
+locked up as an asset as one can also make [pretty things][pretty-things] and [useful things][useful-things] out of it.
 
 Bitcoin on the other hand is none of that.  You can't even tell if you own
 a Bitcoin or not.  You might hold the private key to a Bitcoin wallet
@@ -171,17 +171,17 @@ network can just take away your wealth or decide to no longer accept it.
 
 While that might not sound very likely to right now, things along this
 could very well happen.  There are already websites that [blacklist
-Bitcoin addresses](http://www.blacklistedbitcoins.com/).  Truth be told:
+Bitcoin addresses][blacklist-bitcoin-addresses].  Truth be told:
 I actually think that it would be good if Bitcoin would develop in a way
 that you can lock away currency.  Freezing of accounts is a very important
 feature in a well functioning state, and currency systems like Ripple are
-working on [freeze functionality](https://wiki.ripple.com/Freeze).  But
+working on [freeze functionality][freeze-functionality].  But
 even in the Bitcoin world, because movement of money can be tracked, there
 is really nothing that would stop this from happening and in fact, there
-are already exchanges which try to [prevent the sale of stolen Bitcoin](http://coinfire.io/2015/03/21/btc-e-suspends-withdraws-to-stop-stolen-coin-dump/).
+are already exchanges which try to [prevent the sale of stolen Bitcoin][prevent-the-sale-of].
 
 I'm pretty sure that for concerned citizens, gold is still the better
-idea.  Probably until [the government decides to outlaw it](http://en.wikipedia.org/wiki/Gold_Reserve_Act).
+idea.  Probably until [the government decides to outlaw it][government-decides-to-outlaw].
 
 ### Bitcoin for Criminals
 
@@ -198,7 +198,7 @@ victims, to take over stolen cloud infrastructure to mint coins, to
 washing money gained from stolen credit cards and much more.  Bitcoin can
 not just just be used to attack people willingly engaging in the Bitcoin
 ecosystem, but also by harming people that have nothing to do with
-Bitcoin.  A good example for that is the [CryptoLocker](http://en.wikipedia.org/wiki/CryptoLocker) ransomware which encrypts
+Bitcoin.  A good example for that is the [CryptoLocker][cryptolocker] ransomware which encrypts
 people's harddrives and asks them to pay in Bitcoin to unlock it.  Before
 Bitcoin this sort of "business model" was too risky to pull off, but now
 it's easy and safe.
@@ -263,13 +263,13 @@ gets a bit richer anyways.
 ### Bitcoin for Everyday People
 
 This is the place where I will do a pitch about how I do banking in
-Austria.  [My bank of choice](https://www.sparkasse.at/) provides me
+Austria.  [My bank of choice][bank-of-choice] provides me
 with an overall banking experience that is pretty close to perfect.
 Because it's in the SEPA region, any transactions I do in the Eurozone
 settle for free (and typically same or next day), my credit and debit
 cards support NFC, my phone receives a text why my credit card is charged,
 for online banking the 3D secure enabled stores ask me for 2FA when doing
-new transactions.  Lastly the [Online Banking Experience](https://mygeorge.at/) is beautifully designed and just fun to use.
+new transactions.  Lastly the [Online Banking Experience][online-banking-experience] is beautifully designed and just fun to use.
 
 Sure, not all banks are the same, but I have never been so happy to send
 people money.  It's fun, and it's magical and when compared to a few years
@@ -360,7 +360,7 @@ rarely results in individual loss.  Typically it's a shared loss we all
 have to pay with our taxes.
 
 Bitcoin thinks that by replacing trust with [a game of who has the bigger
-miner](http://gizmodo.com/5994626/bitcoin-mining-has-an-absurd-environmental-impact)
+miner][game-of-who-has]
 it has found some sort of solution to human misbehavior.  I really don't
 believe that.
 
@@ -371,8 +371,8 @@ Bitcoin is not that I inherently hate the idea, but because there are so
 many better solutions for the problem of international money transmission
 out there.
 
-On the one hand there are already established systems like [Transferwise](http://transferwise.com/) for making international payments cheaper
-already now, there is [Western Union](http://www.westernunion.com/)
+On the one hand there are already established systems like [Transferwise][transferwise] for making international payments cheaper
+already now, there is [Western Union][western-union]
 which despite all the bad reputation it has, is a life saver for many
 people out there.  One should not discredit old financial institutions
 that innovate.  There are many banks who are doing great work in revamping
@@ -382,7 +382,24 @@ Duplicate explicit target name: "ripple".
 
 Duplicate explicit target name: "stellar".
 
-On the other hand there are really interesting newcomers such as [Ripple](https://ripple.com/) and [Stellar](https://www.stellar.org/) which
+On the other hand there are really interesting newcomers such as [Ripple][ripple] and [Stellar][stellar] which
 try to build decentralized payment systems that do not come with their own
 world-view but try to integrate into our modern banking world.  I think
 they deserve much more attention than they currently get.
+
+[90-politics]: http://papers.ssrn.com/sol3/papers.cfm?abstract_id=2589890
+[ripple]: https://ripple.com/
+[stellar]: https://www.stellar.org/
+[graydon-hoare-s-description]: http://graydon2.dreamwidth.org/201698.html
+[pretty-things]: http://en.wikipedia.org/wiki/Jewellery
+[useful-things]: http://en.wikipedia.org/wiki/Electrical_connector
+[blacklist-bitcoin-addresses]: http://www.blacklistedbitcoins.com/
+[freeze-functionality]: https://wiki.ripple.com/Freeze
+[prevent-the-sale-of]: http://coinfire.io/2015/03/21/btc-e-suspends-withdraws-to-stop-stolen-coin-dump/
+[government-decides-to-outlaw]: http://en.wikipedia.org/wiki/Gold_Reserve_Act
+[cryptolocker]: http://en.wikipedia.org/wiki/CryptoLocker
+[bank-of-choice]: https://www.sparkasse.at/
+[online-banking-experience]: https://mygeorge.at/
+[game-of-who-has]: http://gizmodo.com/5994626/bitcoin-mining-has-an-absurd-environmental-impact
+[transferwise]: http://transferwise.com/
+[western-union]: http://www.westernunion.com/

@@ -22,7 +22,7 @@ facets:
 
 # I don't understand Python's Asyncio
 
-Recently I started looking into Python's new [asyncio](https://docs.python.org/3/library/asyncio.html) module a bit more.
+Recently I started looking into Python's new [asyncio][asyncio] module a bit more.
 The reason for this is that I needed to do something that works better
 with evented IO and I figured I might give the new hot thing in the Python
 world a try.  Primarily what I learned from this exercise is that I it's a
@@ -434,17 +434,17 @@ security issues.
 
 The fact that Python does not even have any store at all for this is more
 than disappointing.  I was looking into this in particular because I'm
-investigating how to best support [Sentry's breadcrumbs](https://docs.sentry.io/learn/breadcrumbs/) for asyncio and I do not
+investigating how to best support [Sentry's breadcrumbs][sentry-s-breadcrumbs] for asyncio and I do not
 see a sane way to do it.  There is no concept of context in asyncio, there
 is no way to figure out which event loop you are working with from generic
 code and without monkeypatching the world this information will not be
 available.
 
 Node is currently going through the process of [finding a long term
-solution for this problem](https://github.com/nodejs/node-eps/pull/18).
+solution for this problem][finding-a-long-term].
 That this is not something to be left ignored can be seen by this being a
 recurring issue in all ecosystems.  It comes up with JavaScript, Python
-and the .NET environment.  The problem [is named async context propagation](https://docs.google.com/document/d/1tlQ0R6wQFGqCS5KeIw0ddoLbaSYx6aU7vyXOkv-wvlM/edit)
+and the .NET environment.  The problem [is named async context propagation][is-named-async-context]
 and solutions go by many names.  In Go the context package needs to be
 used and explicitly passed to all goroutines (not a perfect solution but
 at least one).  .NET has the best solution in the form of local call
@@ -483,3 +483,8 @@ reason about and then it fails on it's main promise.  I'm not sure what to
 think about it but I know at least that I don't understand asyncio enough
 to feel confident about giving people advice about how to structure code
 for it.
+
+[asyncio]: https://docs.python.org/3/library/asyncio.html
+[sentry-s-breadcrumbs]: https://docs.sentry.io/learn/breadcrumbs/
+[finding-a-long-term]: https://github.com/nodejs/node-eps/pull/18
+[is-named-async-context]: https://docs.google.com/document/d/1tlQ0R6wQFGqCS5KeIw0ddoLbaSYx6aU7vyXOkv-wvlM/edit

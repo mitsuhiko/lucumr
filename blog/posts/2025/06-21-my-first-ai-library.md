@@ -34,12 +34,12 @@ parsing in different ways (it tried html5lib, the html lxml parser etc.)
 which all resulted in various kinds of amusing failures, I asked Claude
 to `ultrathink` and write me a proper XML library from scratch.  I gave it
 some basic instructions of what this should look like [and it one-shotted
-something](https://github.com/mitsuhiko/sloppy-xml-py/commit/76d4a5a3da2c8ac33b96151fdab9557b3363edc8).
+something][and-it-one-shotted].
 Afterwards I prompted it ~20 more times to do various smaller fixes as a
 response to me reviewing it (briefly) and using it and to create an
 extensive test suite.
 
-While that was taking place I had [4o create a logo](https://github.com/mitsuhiko/sloppy-xml-py/blob/main/logo.svg).  After
+While that was taking place I had [4o create a logo][4o-create-a-logo].  After
 that I quickly converted it into an SVG with Illustrator and had Claude
 make it theme-aware for dark and light modes, which it did perfectly.
 
@@ -88,9 +88,9 @@ progress as I ran into issues using it.
 
 If you want to look at what it looks like:
 
-- [mitsuhiko/sloppy-xml-py on GitHub](https://github.com/mitsuhiko/sloppy-xml-py).
+- [mitsuhiko/sloppy-xml-py on GitHub][mitsuhiko-sloppy-xml-py].
 
-- [sloppy-xml on PyPI](https://pypi.org/project/sloppy-xml/).
+- [sloppy-xml on PyPI][sloppy-xml-on-pypi].
 
 To be clear: this isn't an endorsement of using models for serious Open
 Source libraries.  This was an experiment to see how far I could get with
@@ -107,3 +107,8 @@ today than what's necessarily advisable.
 valid when there's barely a human in the loop?  A fascinating question but
 not one I'm not eager to figure out myself.  It is however certainly
 something we'll all have to confront sooner or later.
+
+[and-it-one-shotted]: https://github.com/mitsuhiko/sloppy-xml-py/commit/76d4a5a3da2c8ac33b96151fdab9557b3363edc8
+[4o-create-a-logo]: https://github.com/mitsuhiko/sloppy-xml-py/blob/main/logo.svg
+[mitsuhiko-sloppy-xml-py]: https://github.com/mitsuhiko/sloppy-xml-py
+[sloppy-xml-on-pypi]: https://pypi.org/project/sloppy-xml/

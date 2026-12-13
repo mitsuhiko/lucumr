@@ -92,7 +92,7 @@ forms of criticism is "I'm not paid for this and I no longer want to
 maintain the old version of X".  And in fact this is a pretty good
 argument because it's both true, and very few projects actually are large
 enough that a fork by some third party would actually survive.  Python for
-instance currently has a fork of 2.7 called [Tauthon](https://github.com/naftaliharris/tauthon) which got very little
+instance currently has a fork of 2.7 called [Tauthon][tauthon] which got very little
 traction.
 
 There are projects which are clearly managing such forceful transitions,
@@ -139,10 +139,14 @@ I'm writing this because we're a few days away from the end of life of
 Python 2 at which point the community is also going to stop maintaining a
 lot of valuable tools like pytest, pip [^1] and others for Python 2.
 Yet the user base of the language has only migrated to ~50%.  My own
-libraries which are now maintained by the [pallets](https://palletsprojects.com/) community are joining in on this
+libraries which are now maintained by the [pallets][pallets] community are joining in on this
 something I can understand but don't agree with.  I really wish the Python
 community all the best but I hope that someone does a post-mortem on all
 of this, because there are lots of things to be learned from all of this.
 
 [^1]: it has correctly been pointed out that pip is not deprecating
-Python 2 support [any time soon](https://pip.pypa.io/en/stable/development/release-process/#python-2-support).
+Python 2 support [any time soon][any-time-soon].
+
+[tauthon]: https://github.com/naftaliharris/tauthon
+[pallets]: https://palletsprojects.com/
+[any-time-soon]: https://pip.pypa.io/en/stable/development/release-process/#python-2-support

@@ -22,7 +22,7 @@ facets:
 
 # Fat Rand: How Many Lines Do You Need To Generate A Random Number?
 
-I recently wrote [about dependencies in Rust](/2025/1/24/build-it-yourself/).  The feedback, both within and outside
+I recently wrote [about dependencies in Rust][about-dependencies-in-rust].  The feedback, both within and outside
 the Rust community, was very different.  A lot of people, particularly
 some of those I greatly admire expressed support.  The Rust community, on
 the other hand, was very dismissive on on Reddit and Lobsters.
@@ -165,7 +165,7 @@ extern "system" fn ProcessPrng(pbdata: *mut u8, cbdata: usize) -> i32
 
 For that single function (and the information which DLL it needs link
 into), we are compiling and downloading megabytes of `windows-targets`.
-Longer term [this might not be necessary](https://rust-lang.github.io/rfcs/2627-raw-dylib-kind.html), but today
+Longer term [this might not be necessary][might-not-be-necessary], but today
 it is.
 
 On Unix, it's harder to avoid `libc` because it tries multiple APIs.
@@ -211,7 +211,7 @@ progress.  In total a release build produces 36MB of compiler artifacts.
 
 ## Final Thoughts
 
-The Rust developer community [on Reddit](https://www.reddit.com/r/rust/comments/1igjiip/rand_now_depends_on_zerocopy/)
+The Rust developer community [on Reddit][on-reddit]
 doesn't seem very concerned.  The main sentiment is that `rand` now uses less
 `unsafe` so that's benefit enough.  While the total amount of unsafe
 probably did not go down, that moved unsafe is is now in a common crate
@@ -238,11 +238,11 @@ Or maybe this is just how Rust works now.  That would make me quite sad.
 *Update:* it looks like there is some appetite in `rand` to improve on
 this.
 
-- `zerocopy` might be removed in the core library: [issue #1574](https://github.com/rust-random/rand/issues/1574) and [PR #1575](https://github.com/rust-random/rand/pull/1575).
+- `zerocopy` might be removed in the core library: [issue #1574][issue-1574] and [PR #1575][pr-1575].
 
 - a stripped down version of `chacha20` (which does not require `zerocopy`
 or most of the rust-crypto ecosystem) might replace `ppv-lite86`:
-[PR #934](https://github.com/rust-random/rand/issues/934).
+[PR #934][pr-934].
 
 - if you use Rust 1.71 or later, `windows-target` becomes mostly a
 no-op if you compile with `--cfg=windows_raw_dylib`.
@@ -251,3 +251,10 @@ no-op if you compile with `--cfg=windows_raw_dylib`.
 
 *Edit: This post originally incorrectly said that getrandom depends on
 windows-sys.  That is incorrect, it only depends on windows-targets.*
+
+[about-dependencies-in-rust]: /2025/1/24/build-it-yourself/
+[might-not-be-necessary]: https://rust-lang.github.io/rfcs/2627-raw-dylib-kind.html
+[on-reddit]: https://www.reddit.com/r/rust/comments/1igjiip/rand_now_depends_on_zerocopy/
+[issue-1574]: https://github.com/rust-random/rand/issues/1574
+[pr-1575]: https://github.com/rust-random/rand/pull/1575
+[pr-934]: https://github.com/rust-random/rand/issues/934

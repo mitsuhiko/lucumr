@@ -23,15 +23,15 @@ facets:
 # Custom Voices With Qwen3-TTS
 
 With my kids I'm currently building a little [dungeron
-crawler](https://github.com/mitsuhiko/dungeon-crawler) and we're trying to
+crawler][dungeron-crawler] and we're trying to
 [learn a bit about game
-development](https://mitsuhiko.github.io/dungeon-crawler/learn/) along the way.
+development][learn-a-bit-about] along the way.
 However given that we live in the modern times of increasing capabilities we
 wanted to get a narrator and voice over.
 
 But we also wanted it to not sound like everyone's standard AI voices so I
 looked into what options there are on the table.  After some investigation I
-narrowed down to using [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) which
+narrowed down to using [Qwen3-TTS][qwen3-tts] which
 uses voice embeddings for custom voices.
 
 With a bit of creativity you can also do more with those custom voices than
@@ -42,7 +42,7 @@ it and it can do something with it.
 ## What Qwen Offers
 
 Qwen3 is not the only TTS model in town, and it wans't even my first choice.  We
-initially used [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M).  However
+initially used [Kokoro][kokoro].  However
 Qwen3 supports voice cloning and we wanted to have it feel a bit more unique.
 
 In practice it's a bit tricker though. Qwen3 ships three kinds of models:
@@ -63,7 +63,7 @@ is not all that bad, but it means instructions are gone.
 ## Playing With It
 
 For this blog post I took 28 seconds of me from my talk at [PyAI
-Conf](https://www.youtube.com/watch?v=8RHYyRUxVrA), cut between two pauses so
+Conf][pyai-conf], cut between two pauses so
 that it starts and ends on a full sentence, and transcribed it with Whisper.
 The transcript is really only needed for baking but to compare against an
 already existing voice it's useful to have it say the same thing as the original
@@ -78,7 +78,7 @@ very hard to trick your grandmother.
 The first thing you can do is to blend that recording with another voice.  For
 instance you can use VoiceDesign to make up a voice from a description.  For this blog
 post the designed voice was created like this, with Qwen's own Python package
-[`qwen-tts`](https://pypi.org/project/qwen-tts/) (`pip install qwen-tts`, I used
+[`qwen-tts`][qwen-tts] (`pip install qwen-tts`, I used
 0.1.1), which the rest of the code in this post uses too:
 
 ```python
@@ -176,7 +176,7 @@ easier if you want to.  It's just one voice reference file.
 
 So on the question of using those embeddings for speaker recognition: how good
 does that work?  I took an episode of [State of Agentic
-Coding](https://www.youtube.com/watch?v=qCpY4K9jtOg), the podcast Ben and I
+Coding][state-of-agentic-coding], the podcast Ben and I
 record, cut it into 2-second windows one second apart and compared each with an
 embedding of me form the conference.
 
@@ -187,7 +187,7 @@ reference, it gets 98% of the rest right.
 
 On the other hand using a model that was trained for speaker verification
 instead does manage to pick me up from the conference recording clip.  For
-instance [ECAPA](https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb),
+instance [ECAPA][ecapa],
 finds me from the conference clip in 97% of the windows.
 
 Here are 20 minutes of that podcast, classified by speaker with the different
@@ -301,3 +301,12 @@ caption: >
 Anyways, that's that.  If you want to play around with Qwen3 TTS I hope this was
 of some help, and maybe you got some ideas of what to do with the voice
 embeddings.  Use it for good, not evil.
+
+[dungeron-crawler]: https://github.com/mitsuhiko/dungeon-crawler
+[learn-a-bit-about]: https://mitsuhiko.github.io/dungeon-crawler/learn/
+[qwen3-tts]: https://github.com/QwenLM/Qwen3-TTS
+[kokoro]: https://huggingface.co/hexgrad/Kokoro-82M
+[pyai-conf]: https://www.youtube.com/watch?v=8RHYyRUxVrA
+[qwen-tts]: https://pypi.org/project/qwen-tts/
+[state-of-agentic-coding]: https://www.youtube.com/watch?v=qCpY4K9jtOg
+[ecapa]: https://huggingface.co/speechbrain/spkrec-ecapa-voxceleb

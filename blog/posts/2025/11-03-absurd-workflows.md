@@ -23,7 +23,7 @@ facets:
 # Absurd Workflows: Durable Execution With Just Postgres
 
 It's probably no surprise to you that we're building
-[agents](https://www.anthropic.com/engineering/building-effective-agents)
+[agents][agents]
 somewhere.  Everybody does it.  Building a good agent, however, brings back
 some of the historic challenges involving durable execution.
 
@@ -32,7 +32,7 @@ systems.  Many of these, however, are incredibly complex and require you to
 sign up for another third-party service.  I generally try to avoid bringing in
 extra complexity if I can avoid it, so I wanted to see how far I can go with
 just Postgres.  To this end, I wrote
-[Absurd](https://github.com/earendil-works/absurd) [^1], a tiny SQL-only
+[Absurd][absurd] [^1], a tiny SQL-only
 library with a very thin SDK to enable durable workflows on top of just
 Postgres — no extension needed.
 
@@ -44,9 +44,9 @@ state or duplicating work.  Durable execution can be thought of as the combinati
 of a queue system and a state store that remembers the most recently seen execution state.
 
 Because Postgres [is excellent at
-queues](https://web.archive.org/web/20190530143429/https://www.2ndquadrant.com/en/blog/what-is-select-skip-locked-for-in-postgresql-9-5/)
+queues][is-excellent-at-queues]
 thanks to `SELECT ... FOR UPDATE SKIP LOCKED`, you can use it for the queue (e.g.,
-with [pgmq](https://github.com/pgmq/pgmq)).  And because it's a database, you
+with [pgmq][pgmq]).  And because it's a database, you
 can also use it to store the state.
 
 The state is important.  With durable execution, instead of running your logic in
@@ -58,7 +58,7 @@ restore the exact state and continue where it left off, as if nothing happened.
 ## Absurd At A High Level
 
 Absurd at the core is a single `.sql` file
-([`absurd.sql`](https://github.com/earendil-works/absurd/blob/main/sql/absurd.sql))
+([`absurd.sql`][absurd-sql])
 which needs to be applied to a database of your choice.  That SQL file's goal is
 to move the complexity of SDKs into the database.  SDKs then make the
 system convenient by abstracting the low-level operations in a way that
@@ -202,9 +202,9 @@ await absurd.emitEvent(eventName, { confirmedAt: new Date().toISOString() });
 
 Really, that's it.  There is really not much to it.  It's just a queue and a
 state store — that's all you need.  There is [no compiler
-plugin](https://useworkflow.dev/) and no [separate
-service](https://www.inngest.com/) or [whole runtime
-integration](https://temporal.io/).  Just Postgres.  That's not to throw shade
+plugin][no-compiler-plugin] and no [separate
+service][separate-service] or [whole runtime
+integration][whole-runtime-integration].  Just Postgres.  That's not to throw shade
 on these other solutions; they are great.  But not every problem necessarily
 needs to scale to that level of complexity, and you can get quite far with much
 less.  Particularly if you want to build software that other people should be
@@ -212,3 +212,12 @@ able to self-host, that might be quite appealing.
 
 [^1]: It's named Absurd because durable workflows are absurdly simple, but have 
     been overcomplicated in recent years.
+
+[agents]: https://www.anthropic.com/engineering/building-effective-agents
+[absurd]: https://github.com/earendil-works/absurd
+[is-excellent-at-queues]: https://web.archive.org/web/20190530143429/https://www.2ndquadrant.com/en/blog/what-is-select-skip-locked-for-in-postgresql-9-5/
+[pgmq]: https://github.com/pgmq/pgmq
+[absurd-sql]: https://github.com/earendil-works/absurd/blob/main/sql/absurd.sql
+[no-compiler-plugin]: https://useworkflow.dev/
+[separate-service]: https://www.inngest.com/
+[whole-runtime-integration]: https://temporal.io/

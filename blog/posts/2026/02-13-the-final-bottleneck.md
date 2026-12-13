@@ -37,8 +37,8 @@ reflect.
 ## You Are Here
 
 Software engineers often believe that [if we make the bathtub
-bigger](/2020/1/1/async-pressure/), overflow disappears.  It doesn't.
-[OpenClaw](https://en.wikipedia.org/wiki/OpenClaw) right now has north of 2,500
+bigger][if-we-make-the], overflow disappears.  It doesn't.
+[OpenClaw][openclaw] right now has north of 2,500
 pull requests open.  That's a big bathtub.
 
 Anyone who has worked with queues knows this: if input grows faster than
@@ -66,7 +66,7 @@ about how to keep up with the pace they themselves created.
 Humanity has been here before.  Many times over.  We already talk about the
 Luddites a lot in the context of AI, but it's interesting to see what led up to
 it.  Mark Cartwright wrote a great [article about the textile
-industry](https://www.worldhistory.org/article/2183/the-textile-industry-in-the-british-industrial-rev/)
+industry][article-about-the-textile]
 in Britain during the industrial revolution.  At its core was a simple idea:
 whenever a bottleneck was removed, innovation happened downstream from that.
 Weaving sped up? Yarn became the constraint. Faster spinning? Fibre needed to be
@@ -87,9 +87,9 @@ bottleneck, algorithmic complexity still makes or breaks software at scale.
 ## Giving Up?
 
 When one part of the pipeline becomes dramatically faster, you need to throttle
-input.  [Pi](https://pi.dev/) is a great example of this.  PRs are auto closed
+input.  [Pi][pi] is a great example of this.  PRs are auto closed
 unless people are trusted.  It takes [OSS
-vacations](https://x.com/badlogicgames/status/2021164603506368693).  That's one
+vacations][oss-vacations].  That's one
 option: you just throttle the inflow.  You push against your newfound powers
 until you can handle them.
 
@@ -120,7 +120,7 @@ comprehend the change we are going through, and future generations will just
 laugh about our challenges.  It feels different to me, because what I see taking
 place in some Open Source projects, in some companies and teams feels deeply
 wrong and unsustainable.  Even Steve Yegge himself now [casts
-doubts](https://steve-yegge.medium.com/the-ai-vampire-eda6e4f07163) about the
+doubts][casts-doubts] about the
 sustainability of the ever-increasing pace of code creation.
 
 So what if we need to give in?  What if we need to pave the way for this new
@@ -133,11 +133,20 @@ responsibility for what we ship, because society will demand it.  Non-sentient
 machines will never be able to carry responsibility, and it looks like we will
 need to deal with this problem before machines achieve this status.
 Regardless of how [bizarre they appear to
-act](https://en.wikipedia.org/wiki/Moltbook) already.
+act][bizarre-they-appear-to] already.
 
 [I too am the bottleneck
-now](https://x.com/thorstenball/status/2022310010391302259).  But you know what?
+now][i-too-am-the].  But you know what?
 Two years ago, I too was the bottleneck.  I was the bottleneck all along.  The
 machine did not really change that.  And for as long as I carry responsibilities
 and am accountable, this will remain true.  If we manage to push accountability
 upwards, it might change, but so far, how that would happen is not clear.
+
+[if-we-make-the]: /2020/1/1/async-pressure/
+[openclaw]: https://en.wikipedia.org/wiki/OpenClaw
+[article-about-the-textile]: https://www.worldhistory.org/article/2183/the-textile-industry-in-the-british-industrial-rev/
+[pi]: https://pi.dev/
+[oss-vacations]: https://x.com/badlogicgames/status/2021164603506368693
+[casts-doubts]: https://steve-yegge.medium.com/the-ai-vampire-eda6e4f07163
+[bizarre-they-appear-to]: https://en.wikipedia.org/wiki/Moltbook
+[i-too-am-the]: https://x.com/thorstenball/status/2022310010391302259

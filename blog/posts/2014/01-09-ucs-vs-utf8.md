@@ -41,11 +41,11 @@ I'm not going to talk about all the history of Unicode here, many people
 have been doing this before.  In case you *are* curious, here are some
 links that might be of interest:
 
-- [Unicode and ISO/IEC 10646](http://babelstone.blogspot.co.uk/2007/06/unicode-and-isoiec-10646.html)
+- [Unicode and ISO/IEC 10646][unicode-and-iso-iec]
 
-- [Early Years of Unicode](http://www.unicode.org/history/earlyyears.html)
+- [Early Years of Unicode][early-years-of-unicode]
 
-- [Universal Character Set](http://en.wikipedia.org/wiki/ISO/IEC_10646#Correlation_to_Unicode)
+- [Universal Character Set][universal-character-set]
 
 However there are some basics that are important to know even today to get
 an understanding of why things work in certain ways.  When Unicode and ISO
@@ -71,7 +71,7 @@ what data was there in the string before.
 
 In 1992 UTF-8 was created (so a few years before Unicode 2.0) and nowadays
 it's probably the most popular encoding for data exchange.  UTF-8 supports
-an astonishing [80% of the internet](http://w3techs.com/technologies/details/en-utf8/all/all).  UTF-8 is
+an astonishing [80% of the internet][80-of-the-internet].  UTF-8 is
 very pragmatic but not just that, it's also very reliable.
 
 When the Unicode consortium gave up on UCS-2 because it was no longer
@@ -306,3 +306,8 @@ language does not need to provide support for ASCII strings separately.
 I'm definitely expecting more languages to take the UTF-8 route in the
 future and just provide more tools to deal with Unicode as part of the
 standard library.
+
+[unicode-and-iso-iec]: http://babelstone.blogspot.co.uk/2007/06/unicode-and-isoiec-10646.html
+[early-years-of-unicode]: http://www.unicode.org/history/earlyyears.html
+[universal-character-set]: http://en.wikipedia.org/wiki/ISO/IEC_10646#Correlation_to_Unicode
+[80-of-the-internet]: http://w3techs.com/technologies/details/en-utf8/all/all

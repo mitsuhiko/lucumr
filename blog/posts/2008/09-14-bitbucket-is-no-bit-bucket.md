@@ -22,15 +22,15 @@ facets:
 
 # Bitbucket is no Bit bucket
 
-When [github](http://github.com/) appeared on the internets for the
+When [github][github] appeared on the internets for the
 first time, there was a short period of time when I saw the admins of
-that sitehappy github users [See [the follow up to this post](/2008/9/20/apologies-to-github/)
+that sitehappy github users [See [the follow up to this post][follow-up-to-this]
 for an explanation] jump into many IRC channels of projects that were
 using git already to switch to github for hosting. Personally for me
 that was alarming because after a while it appered that git without the
 hub was no accepted option any more for open source projects.
 
-Ever since [we](http://pocoo.org/)'re running our own server I think
+Ever since [we][we]'re running our own server I think
 nobody of us ever regretted to host our personal development tools such
 as subversion (or now mercurial), trac, irc bots and a lot more. Root
 servers have become pretty cheap (especially in Germany) and
@@ -45,13 +45,13 @@ cental hosting platform because it provides things you would be missing
 otherwise (branchviewers, fork overviews or something).
 
 This was pretty much the reason why I wasn't interested that much in
-[bitbucket](http://bitbucket.org/) either. I found it a well done
+[bitbucket][bitbucket] either. I found it a well done
 version of hgweb with very fair hosting plans with builtin wiki and bug
 tracker. Basically the thing I would prefer over Google's code hosting
 (I'm not a big fan of subversion any more you know).
 
 A few days ago however I signed up on bitbucket so that I could push to
-the [dozer](http://www.bitbucket.org/bbangert/dozer/) repository. A
+the [dozer][dozer] repository. A
 few hours later jespern queried me on freenode and welcomed me to
 bitbucket. First I was afraid the conversion that started would evolve
 into a github like "switch to our service, you won't regret it"
@@ -116,5 +116,13 @@ people behind bitbucket will care about you to not loose you. Because
 the success of a website always depends on the number of happy users :-)
 
 The (by now inofficial) pocoo mirrors are [listed on my bitbucket
-account](http://www.bitbucket.org/mitsuhiko/). Don't get the headline?
-[Read up bit bucket](http://en.wikipedia.org/wiki/Bit_bucket).
+account][listed-on-my-bitbucket]. Don't get the headline?
+[Read up bit bucket][read-up-bit-bucket].
+
+[github]: http://github.com/
+[follow-up-to-this]: /2008/9/20/apologies-to-github/
+[we]: http://pocoo.org/
+[bitbucket]: http://bitbucket.org/
+[dozer]: http://www.bitbucket.org/bbangert/dozer/
+[listed-on-my-bitbucket]: http://www.bitbucket.org/mitsuhiko/
+[read-up-bit-bucket]: http://en.wikipedia.org/wiki/Bit_bucket

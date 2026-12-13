@@ -22,7 +22,7 @@ facets:
 
 # Better Models: Worse Tools
 
-A very strange [Pi issue](https://github.com/earendil-works/pi/issues/6278)
+A very strange [Pi issue][pi-issue]
 sent me down a rabbit hole over the last two days.  The short version is that
 newer Claude models sometimes call Pi's edit tool with extra, invented fields in
 the nested `edits[]` array.  And not Haiku or some small model: Opus 4.8.  The
@@ -156,7 +156,7 @@ The failure is also heavily context-dependent.  A fresh single-turn prompt like
 "edit this file" did not reproduce it at all for me.  An agentic history where the
 model had read files, diagnosed a problem and then composed a multi-line edit
 could reproduce it.  And more annoyingly, not all transcripts will show that behavior.
-In fact, I needed [Petr Baudis](https://github.com/pasky)'s transcripts to
+In fact, I needed [Petr Baudis][petr-baudis]'s transcripts to
 reproduce this for me at all!  In that user's session continuing the session
 caused Opus 4.8 to fail around 20% of the time.  Stripping thinking blocks from
 history reduced the failure rate by half.  Turning on strict tool invocation
@@ -204,7 +204,7 @@ Now I'm somewhat worried about the track we're on here.  Alternative tool
 schemas might not just be unfamiliar.  They might be implicitly punished by
 post-training that optimizes for one particular, forgiving tool ecology.  And
 that ecology is not documented.  While there is a [text editor
-tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool)
+tool][text-editor-tool]
 that is documented, you will see that this format is in fact not followed by
 Claude Code.  What Claude Code does internally (which is a closed-source
 harness) is hidden from you.
@@ -235,9 +235,9 @@ that's why Claude Code does not attempt to use it.
 Will this problem be with us in other harnesses too?  One huge issue with
 Anthropic is that the models are completely closed, and so is the harness.
 Codex models are also closed, but at least the harness is not.  We also have
-[gpt-oss](https://github.com/openai/gpt-oss) which is at least a bit
+[gpt-oss][gpt-oss] which is at least a bit
 interesting.  The models are explicitly trained to use OpenAI's
-[harmony](https://github.com/openai/harmony) response format and there is
+[harmony][harmony] response format and there is
 a lot of documentation that at least tells us how OpenAI people think about
 this.
 
@@ -258,7 +258,7 @@ I would imagine.
 The marker in harmony helps the sampler to detect when it needs to sample with a
 specific grammar, and because it is part of the transcript, it makes that rather
 easy to do.  For hosted GPT models, there is also an option to provide a
-[LARK](https://lark-parser.readthedocs.io/en/latest/grammar.html) grammar for
+[LARK][lark] grammar for
 custom tools that need to adhere to something like this.
 
 Anthropic appears different from that, though maybe not entirely.  If an array
@@ -321,4 +321,11 @@ an alternative tool schema, then the harness needs stronger guarantees
 somewhere.
 
 If you want to find out more, or you want to discuss this, consider reading the
-[issue on the Pi tracker](https://github.com/earendil-works/pi/issues/6278).
+[issue on the Pi tracker][pi-issue].
+
+[pi-issue]: https://github.com/earendil-works/pi/issues/6278
+[petr-baudis]: https://github.com/pasky
+[text-editor-tool]: https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool
+[gpt-oss]: https://github.com/openai/gpt-oss
+[harmony]: https://github.com/openai/harmony
+[lark]: https://lark-parser.readthedocs.io/en/latest/grammar.html

@@ -136,7 +136,7 @@ in a different format.
 
 What I took away from the last month is that there is a lot of value in
 being able to adjust to changes quickly.  We were in the lucky position of
-[our game](http://warchest.com/radsoldiers) being featured on iTunes over
+[our game][game] being featured on iTunes over
 Christmas in a few countries but that comes with downsides.  We suddenly
 had a lot more players than you would otherwise expect and suddenly we
 wanted answers to questions we did not even know we would ask two months
@@ -183,3 +183,5 @@ so while I have the chance I will opt for a more flexible data store and
 right now that means I will use a SQL database.
 
 And I still like you MongoDB.
+
+[game]: http://warchest.com/radsoldiers

@@ -22,10 +22,10 @@ facets:
 
 # AI Changes Everything
 
-At the moment I'm [working on a new project](/2025/3/31/leaving/).
+At the moment I'm [working on a new project][working-on-a-new].
 Even over the last two months, the way I do this has changed profoundly.
 Where I used to spend most of my time in Cursor, I now mostly use [Claude
-Code](https://www.anthropic.com/claude-code), almost entirely
+Code][claude-code], almost entirely
 hands-off.
 
 Do I program any faster?  Not really.  But it feels like I've gained 30%
@@ -51,7 +51,7 @@ really is.  As an engineer coming from a world of deterministic things,
 who deeply values the craft of engineering, to accept the messiness of
 what agents are doing took a while to digest.  It took me a while to even
 warm up to tool usage by AI in the first place — just two years ago I was
-convinced [AI might kill my wife](/2023/2/17/the-killing-ai/).  In
+convinced [AI might kill my wife][ai-might-kill-my].  In
 those two years however we've come incredibly far.  We have reached the
 point where even if we stopped here (and there is no indication we will)
 AI is already a new substrate for a lot of new innovation, ideas and
@@ -71,7 +71,7 @@ to begin exploring their transformation.
 That's what makes this moment feel so strange — half revolutionary, half
 prelude.  And yet, oddly, there are so many technologists who are
 holdouts.  How could techies reject this change?  Thomas Ptacek's piece
-"[My AI Skeptic Friends Are All Nuts](https://fly.io/blog/youre-all-nuts/)" really resonated with me.  It
+"[My AI Skeptic Friends Are All Nuts][ai-skeptic-friends-are]" really resonated with me.  It
 takes a humorous stab at the push against AI that is taking place from my
 very circles.  Why is it that so many people I've respected in tech for
 years — engineers, open source contributors — are the ones most resistant
@@ -128,3 +128,8 @@ when everything changed.
 I encourage you not meet that moment with cynicism or fear: meet it with
 curiosity, responsibility and the conviction that this future will be
 bright and worth embracing.
+
+[working-on-a-new]: /2025/3/31/leaving/
+[claude-code]: https://www.anthropic.com/claude-code
+[ai-might-kill-my]: /2023/2/17/the-killing-ai/
+[ai-skeptic-friends-are]: https://fly.io/blog/youre-all-nuts/

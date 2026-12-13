@@ -23,14 +23,14 @@ facets:
 # Temporary Contact Number based Contact Tracing
 
 I have already talked here before about [privacy preserving contact
-tracing](../../3/contact-tracing/) to fight Covid-19 but I figured I
+tracing][privacy-preserving-contact-tracing] to fight Covid-19 but I figured I
 give an update to this.  I have spent the last week now investigating
 different approaches to this and my view has changed quite a bit.
 
 I strongly believe that contact tracing through phone apps is one of our
 best chances to return to normal and without losing our civil liberties.
 If you want to understand why, have a look at [previous post about this
-topic](../../3/contact-tracing/).
+topic][privacy-preserving-contact-tracing].
 
 ## Two Fundamental Approaches
 
@@ -53,7 +53,7 @@ any such system absolutely needs to be voluntary.
 
 So if I no longer believe in favour of the centralized approach, what do I
 prefer then?  Quite simply put an approach based on temporary contact
-numbers, short [TCNs](https://tcn-coalition.org/).  These protocols are
+numbers, short [TCNs][tcns].  These protocols are
 fundamentally decentralized and give us some other benefits.
 
 ## Reality on the Ground
@@ -72,7 +72,7 @@ payload.  That's not enough to make fancy public key cryptography work
 which would be necessary for centralized approaches to play to their
 advantages.  This is also why systems that currently follow the
 centralized approach will typically exchange a short ID and the extra
-payload is then actually exchanged through the cloud or [GATT](https://en.wikipedia.org/wiki/Bluetooth_Low_Energy#GATT_operations).
+payload is then actually exchanged through the cloud or [GATT][gatt].
 The former makes a system that could be somewhat decentralized much more
 centralized.
 
@@ -89,7 +89,7 @@ discovered by an Android device so there might be a way to fix this.
 ## TCN Strawman Protocol
 
 The TCN strawman protocol is the most basic of all these protocols.  It
-was first written down by the [Co-Epi project](https://www.coepi.org/)
+was first written down by the [Co-Epi project][co-epi-project]
 and is very easy to explain.
 
 1. all mobile phones randomly generate TCNs and remember and broadcast
@@ -113,7 +113,7 @@ of the data set.
 
 ## DP-3T
 
-[DP-3T](https://github.com/DP-3T/documents/) is currently one of the
+[DP-3T][dp-3t] is currently one of the
 most promising protocols here.  It has a low cost variant which satisfies
 most of the qualities of the strawman protocol while reducing the amount
 of data greatly (to around 1.5MB of data per day for a peak infection rate
@@ -149,7 +149,7 @@ generate 14 derivations of the secret key and the 96 TCNs for each day.
 
 In the more complex version the device uploads seeds of the secret keys
 for all time windows in the infection window.  On the backend server a
-[cuckoo filter](https://en.wikipedia.org/wiki/Cuckoo_filter) is created
+[cuckoo filter][cuckoo-filter] is created
 every 4 hours and the seeds are inserted.  Because Cuckoo filters have a
 small probability of producing false positives parameters need to be
 selected appropriately to reduce this risk.  The upside is that the sets
@@ -157,18 +157,29 @@ of identifiers used by the same user are hidden.
 
 ## PEPP-PT and Local Governments
 
-So this leads us to [PEPP-PT](https://www.pepp-pt.org/).  It would
+So this leads us to [PEPP-PT][pepp-pt].  It would
 appear that PEPP-PT is evaluating DP-3T as the reference protocol and
 they are going to open source the code with the idea to support local
 authorities in implementing their own version.  Officially they have not
 decided between centralized or TCN approaches yet, but there seems to be a
 high chance it will be the latter.  The concept is also very simple.
 Simple enough that if you want to explain this system to others, there is
-also a nice little [comic strip available](https://ncase.me/contact-tracing/) that explains it.
+also a nice little [comic strip available][comic-strip-available] that explains it.
 
 If your local government is planning on implementing a covid tracing app
-it might be worth directing them towards [Co-Epi](https://github.com/Co-Epi).  It already has an implementation
+it might be worth directing them towards [Co-Epi][co-epi].  It already has an implementation
 of many of the same ideas in their GitHub repository.  If they do want a
 centralized approach the Singaporean government Open Sourced their
-application under GPL3 under the name [BlueTrace](https://bluetrace.io/).  It avoids largely unnecessary cloud
+application under GPL3 under the name [BlueTrace][bluetrace].  It avoids largely unnecessary cloud
 infrastructure from what I can tell.
+
+[privacy-preserving-contact-tracing]: ../../3/contact-tracing/
+[tcns]: https://tcn-coalition.org/
+[gatt]: https://en.wikipedia.org/wiki/Bluetooth_Low_Energy#GATT_operations
+[co-epi-project]: https://www.coepi.org/
+[dp-3t]: https://github.com/DP-3T/documents/
+[cuckoo-filter]: https://en.wikipedia.org/wiki/Cuckoo_filter
+[pepp-pt]: https://www.pepp-pt.org/
+[comic-strip-available]: https://ncase.me/contact-tracing/
+[co-epi]: https://github.com/Co-Epi
+[bluetrace]: https://bluetrace.io/

@@ -72,7 +72,7 @@ that future out of fear by attacking the foundations of it from all kinds of
 different angles.  This fight comes from copyright law, various moral aspects
 as well as downplaying the status-quo capabilities of AI.  All of these things
 are absolutely worth considering!  You might remember from a [recent blog post
-about AI](/2023/2/17/the-killing-ai/) that I myself posted something here
+about AI][recent-blog-post-about] that I myself posted something here
 that outlines some of the potential issues with AI.  Nevertheless, AI will
 continue to advance, and being afraid of it is simply unproductive.  Rather than
 becoming despondent about AI, my pessimistic side assumes that things can go
@@ -83,3 +83,5 @@ between a pragmatic form of pessimism and destructive pessimism.  And as
 cheesy as it sounds, try to surround yourself with supportive individuals
 who can help you maintain a positive outlook and try to be that person for
 others.  You don't have to be an optimist for wanting to succeed!
+
+[recent-blog-post-about]: /2023/2/17/the-killing-ai/

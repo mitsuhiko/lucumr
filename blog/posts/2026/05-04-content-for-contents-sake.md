@@ -33,7 +33,7 @@ Or maybe not.  I don't know.  I, like many others, noticed that some words keep
 showing up more than before, and the obvious assumption is that LLMs are at
 fault.  What I did was take 90 days' worth of my local coding sessions and look
 for medium-frequency words where their use is inflated compared to what
-[wordfreq](https://github.com/tecnickcom/wordfreq) would assume their frequency
+[wordfreq][wordfreq] would assume their frequency
 should be.  Then I looked for the more common of these words and did a Google
 Trends search (filtered to the US).  Note that some words like "capability" are
 more likely going to show up in coding sessions just because of the nature of
@@ -72,8 +72,8 @@ the highest-frequency words.  They were, as you would expect, things like "add",
 it thought were engineering-related, and I excluded them entirely from the list.
 Then I also removed the most common words to begin with.  In the end, I ended up
 with the list above, plus some other ones that are internal project names.  For
-instance, [habitat](https://earendil-works.github.io/absurd/tools/habitat/) and
-[absurd](https://earendil-works.github.io/absurd/), as well as some other internal
+instance, [habitat][habitat] and
+[absurd][absurd], as well as some other internal
 code names, were heavily over-represented, and I had to remove those.  As you
 can see, not entirely scientific.  But of the resulting list of words with a
 high divergence compared to wordfreq, they *all* also showed spikes on Google
@@ -93,7 +93,7 @@ LLM text.  The first time I became aware of this was that I used the word
 up, but I really liked it for what I wanted to express and I did not want to use
 the word "foundation".  Since then, however, I am reading this word everywhere.
 This, in itself, might be a case of the [Baader-Meinhof
-phenomenon](https://en.wikipedia.org/wiki/Frequency_illusion), but you can also
+phenomenon][baader-meinhof-phenomenon], but you can also
 see from the selection above that my coding agent loves substrate more than it
 should, and that Google Trends shows an increase.
 
@@ -129,7 +129,7 @@ algorithms before, but now it has become incredibly toxic.  As more and more
 people discover that they can use LLMs to optimize their following, they are
 entering an arms race with the algorithms and real genuine human signal is
 losing out quickly.  There are entire companies now that just exist to [automate
-sending LLM-generated shit](https://polsia.com/) and people evidently pay money
+sending LLM-generated shit][automate-sending-llm-generated] and people evidently pay money
 for it.
 
 ## Speed Should Kill
@@ -165,7 +165,7 @@ the British are suspicious of misuse of a central database after what happened i
 Nazi Germany.  Likewise the US has the Firearm Owners Protection Act from 1986,
 which also bans the US from creating a central database of gun owners.  The
 gun-tracing methodologies that result from not having such a database [look like
-something out of a Wes Anderson movie](https://www.youtube.com/watch?v=rMQ2b6ZwwCU).
+something out of a Wes Anderson movie][look-like-something-out].
 We have known for a long time that certain things should not be easy, because of
 the misuse that happens.
 
@@ -174,12 +174,12 @@ Now we are probably going to learn the same lesson in many more situations
 because LLMs make almost anything that involves human text much easier.  This is
 hitting existing text-based systems quickly.  Take, for instance, the EU
 complaints system, which is now [buckling under the pressure of
-AI](https://www.politico.eu/article/eu-system-buckles-under-pressure-of-ai-powered-complaints/).
-Or take any AI-adjacent project's issue tracker.  [Pi](https://pi.dev/) is routinely
+AI][buckling-under-the-pressure].
+Or take any AI-adjacent project's issue tracker.  [Pi][pi] is routinely
 getting AI-generated issue requests, sometimes even
-[without](https://github.com/badlogic/pi-mono/issues/4111) [the
-knowledge](https://github.com/badlogic/pi-mono/issues/3862) [of the
-author](https://github.com/badlogic/pi-mono/issues/3783).
+[without][without] [the
+knowledge][knowledge] [of the
+author][of-the-author].
 
 ## Trust Erosion and Gaslighting
 
@@ -198,7 +198,7 @@ to me.  You sending me an AI-generated issue request and following up with an
 apology five minutes later?  Well, I guess mistakes happen.  Yet, in many ways,
 what is going on and will continue to go on is unsettling.
 
-I recently talked with my friend [Ben](https://github.com/benvinegar) who said
+I recently talked with my friend [Ben][ben] who said
 he forced someone to call him to continue a conversation because he was no
 longer convinced he was talking to a human.
 
@@ -246,8 +246,22 @@ more acceptance that sometimes the right response is no response at all.
 <small>
 
 And as for AI assistance on this blog, I have an [AI transparency
-disclaimer](/ai-transparency/) for a while.  In this particular blog post I used
+disclaimer][ai-transparency-disclaimer] for a while.  In this particular blog post I used
 Pi as an agent to help me generate the dynamic visualization and I used
 to write the code to analyze and scrape Google Trends.
 
 </small>
+
+[wordfreq]: https://github.com/tecnickcom/wordfreq
+[habitat]: https://earendil-works.github.io/absurd/tools/habitat/
+[absurd]: https://earendil-works.github.io/absurd/
+[baader-meinhof-phenomenon]: https://en.wikipedia.org/wiki/Frequency_illusion
+[automate-sending-llm-generated]: https://polsia.com/
+[look-like-something-out]: https://www.youtube.com/watch?v=rMQ2b6ZwwCU
+[buckling-under-the-pressure]: https://www.politico.eu/article/eu-system-buckles-under-pressure-of-ai-powered-complaints/
+[pi]: https://pi.dev/
+[without]: https://github.com/badlogic/pi-mono/issues/4111
+[knowledge]: https://github.com/badlogic/pi-mono/issues/3862
+[of-the-author]: https://github.com/badlogic/pi-mono/issues/3783
+[ben]: https://github.com/benvinegar
+[ai-transparency-disclaimer]: /ai-transparency/

@@ -23,7 +23,7 @@ facets:
 
 # Open Source and Games
 
-A few days ago the [Humble Indie Bundle 2](http://www.humblebundle.com/)
+A few days ago the [Humble Indie Bundle 2][humble-indie-bundle-2]
 released.  It contains five independently developed games including the
 universally acclaimed "Braid" puzzle and "Machinarium" adventure games.
 As with last year they upgraded the bundle after a certain amount of
@@ -245,3 +245,5 @@ Indie games are what brought me back to graphic programming because they
 show that even with a limited budged and simpler artstyle you can create
 great games.  And without realization that I wouldn't have learned a whole
 lot new things over the last few months.
+
+[humble-indie-bundle-2]: http://www.humblebundle.com/

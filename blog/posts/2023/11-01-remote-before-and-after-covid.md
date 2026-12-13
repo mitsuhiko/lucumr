@@ -76,7 +76,7 @@ realize how much harder this is.  Compare this to meeting people in person.
 A day in person with another human being can replace a week of async online
 collaboration and a month of chipping away at a problem in isolation.
 
-When I started working on / at Sentry, I already knew enough about [David](https://cra.mr/) that I knew we're on the same page.  On the other
+When I started working on / at Sentry, I already knew enough about [David][david] that I knew we're on the same page.  On the other
 hand, I also knew that San Francisco wouldn't be the place for me.  So if
 I wanted to work on Sentry, I also *had to work hard* to make remote work.
 The way I went into remote work for Sentry I was determined to figure out
@@ -209,3 +209,5 @@ want to necessarily have these conversations at the work place, but you
 will see the despair in your fellow coworkers when you grab a coffee.  You
 can reach out, you can talk, you can support.  The best emoji game will
 not replace that kind of encounter.
+
+[david]: https://cra.mr/

@@ -43,7 +43,7 @@ are needed?
 
 ## Enter The Any Type
 
-A solution for this issue comes in the form of the [Any](https://doc.rust-lang.org/std/any/trait.Any.html) type.  It lets you
+A solution for this issue comes in the form of the [Any][any] type.  It lets you
 take a `'static` type and box it up as a `dyn Any` so you can do
 something with it later.  That later is for instance can involve a
 downcast to the original type.  This means you can store arbitrary types
@@ -125,7 +125,7 @@ But what if you need to have some sort of interior mutability?
 ## Interior Mutability Extension Map
 
 Let's look at a common case of a web framework or template engine.  Take
-the [MiniJinja](https://github.com/mitsuhiko/minijinja) template engine
+the [MiniJinja][minijinja] template engine
 for instance.  It has a `State` object which is created once per
 template initialization, is not `Send` or `Sync` and holds state the
 engine needs for the evaluation.  What if you want to make it possible for
@@ -194,7 +194,7 @@ Alright.  But what if we want to do the same trick as above but with
 `Send` and `Sync`?  Well in that case we need a locking type.  Sadly the
 `Mutex` or `RwLock` from the standard library does not provide a way to
 hold on to the loan and map it, so we need to use something else.  You can
-use the [parking_lot](https://crates.io/crates/parking_lot) crate
+use the [parking_lot][parkinglot] crate
 instead which provides the necessary functionality:
 
 ```rust
@@ -247,6 +247,11 @@ impl Extensions {
 Note that this extension map does not implement `Debug`.  A simple
 changing of the trait bounds unfortunately does not yield the result we
 want.  To fix this we need something else.  We need [the as-any pattern in
-Part 2](/2022/1/7/as-any-hack/).
+Part 2][as-any-pattern-in].
 
 Happy extending!
+
+[any]: https://doc.rust-lang.org/std/any/trait.Any.html
+[minijinja]: https://github.com/mitsuhiko/minijinja
+[parkinglot]: https://crates.io/crates/parking_lot
+[as-any-pattern-in]: /2022/1/7/as-any-hack/

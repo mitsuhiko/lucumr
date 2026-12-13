@@ -24,7 +24,7 @@ facets:
 
 I feel that some vibecoded software changes somewhat randomly and unexpectedly.
 That made me think about Bruegel's ["The Tower of
-Babel"](https://en.wikipedia.org/wiki/The_Tower_of_Babel_(Bruegel)) which shows
+Babel"][tower-of-babel] which shows
 an already quite chaotic depiction of the Tower of Babel.  The story is one of
 pride and ambition and ultimately why people no longer speak the same language.
 But it is also a story about the unity that makes technological progress work.
@@ -91,4 +91,7 @@ continue after shared understanding has already collapsed.  The complete lack of
 an immediate failure is what makes it curious and a bit disorienting.  The tower
 does not fall, it just keeps rising.
 
-[^1]: [Genesis 11:3-6, KJV](https://www.biblegateway.com/passage/?search=Genesis%2011%3A3-6&version=KJV).
+[^1]: [Genesis 11:3-6, KJV][genesis-11-3-6].
+
+[tower-of-babel]: https://en.wikipedia.org/wiki/The_Tower_of_Babel_(Bruegel)
+[genesis-11-3-6]: https://www.biblegateway.com/passage/?search=Genesis%2011%3A3-6&version=KJV

@@ -22,9 +22,9 @@ facets:
 
 # Your MCP Doesn't Need 30 Tools: It Needs Code
 
-I wrote a while back about why [code performs better](/2025/7/3/tools/)
+I wrote a while back about why [code performs better][code-performs-better]
 than MCP ([Model Context
-Protocol](https://en.wikipedia.org/wiki/Model_Context_Protocol)) for some
+Protocol][model-context-protocol]) for some
 tasks. In particular, I pointed out that if you have command line tools
 available, agentic coding tools seem very happy to use those. In the meantime,
 I learned a few more things that put some nuance to this. There are a handful
@@ -62,7 +62,7 @@ slows down tool use when multiple turns are needed.
 In general, doing multiple turns is very hard with CLI tools because you need
 to teach the agent how to manage sessions.  A good example of this is when you
 ask it to use [tmux for remote-controlling an LLDB
-session](https://www.youtube.com/watch?v=tg61cevJthc).  It's absolutely capable
+session][tmux-for-remote-controlling].  It's absolutely capable
 of doing it, but it can lose track of the state of its tmux session.  During
 some tests, I ended up with it renaming the session halfway through,
 forgetting that it had a session (and thus not killing it).
@@ -95,7 +95,7 @@ It's very clear that there are limits to what these shell tools can do.  At
 some point, you start to fight those tools.  They are in many ways only as good
 as their user interface, and some of these user interfaces are just
 inherently tricky.  For instance, when evaluated, [tmux performs better than
-GNU screen](https://mariozechner.at/posts/2025-08-15-mcp-vs-cli/), largely
+GNU screen][tmux-performs-better-than], largely
 because the command-line interface of tmux is better and less error-prone.  But
 either way, it requires the agent to maintain a stateful session, and it's not
 particularly good at this today.
@@ -103,12 +103,12 @@ particularly good at this today.
 What is stateful out of the box, however, is MCP.  One surprisingly useful way
 of running an MCP server is to make it an MCP server with a single tool (the
 ubertool) which is just a Python interpreter that runs [`eval()` with retained
-state](https://github.com/mitsuhiko/pexpect-mcp/blob/main/src/pexpect_mcp/server.py).
+state][eval-with-retained-state].
 It maintains state in the background and exposes tools that the agent already
 knows how to use.
 
 I did this experiment in a few ways now, the one that is public is
-[`pexpect-mcp`](https://github.com/mitsuhiko/pexpect-mcp/).  It's an MCP that
+[`pexpect-mcp`][pexpect-mcp].  It's an MCP that
 exposes a single tool called `pexpect_tool`.  It is, however, in many ways a
 misnomer.  It's not really a `pexpect` tool — it's a Python interpreter running
 out of a virtualenv that has `pexpect` installed.
@@ -179,7 +179,7 @@ from that to a reusable Python script is low.
 
 Now I don't want to bore you too much with lots of Claude output, but I
 took a crashing demo app that [Mario
-wrote](https://mariozechner.at/posts/2025-08-15-mcp-vs-cli/) and asked it to
+wrote][tmux-performs-better-than] and asked it to
 debug with LLDB through `pexpect_tool`. Here is what that looked like:
 
 <details><summary>Expand to see entire session</summary>
@@ -418,11 +418,11 @@ is any bash command.
 
 As interesting as the `pexpect` case is, that was not my original motivation.
 What I started to look into is replacing [Playwright's
-MCP](https://github.com/microsoft/playwright-mcp) with an MCP that just exposes
+MCP][playwright-s-mcp] with an MCP that just exposes
 the Playwright API via JavaScript.  This is an experiment I have been running
 for a while, and the results are somewhat promising but also not promising
 enough yet.  If you want to play with it, the MCP is called
-"[playwrightess](https://github.com/mitsuhiko/playwrightess-mcp)" is pretty
+"[playwrightess][playwrightess]" is pretty
 simple.  It just lets it execute JavaScript code against a sync playwright
 client.  Same idea.  Here, the tool usage is particularly nice because it gets
 down from ~30 tool definitions to 1:
@@ -488,3 +488,12 @@ debugging more than once, that shows some promise.  Does it perform better than
 Playwright MCP?  Not in the current form, but I want to see if this idea can be
 taken further.  It is quite verbose in the scripts that it writes, and it is not
 really well tuned between screenshots and text extraction.
+
+[code-performs-better]: /2025/7/3/tools/
+[model-context-protocol]: https://en.wikipedia.org/wiki/Model_Context_Protocol
+[tmux-for-remote-controlling]: https://www.youtube.com/watch?v=tg61cevJthc
+[tmux-performs-better-than]: https://mariozechner.at/posts/2025-08-15-mcp-vs-cli/
+[eval-with-retained-state]: https://github.com/mitsuhiko/pexpect-mcp/blob/main/src/pexpect_mcp/server.py
+[pexpect-mcp]: https://github.com/mitsuhiko/pexpect-mcp/
+[playwright-s-mcp]: https://github.com/microsoft/playwright-mcp
+[playwrightess]: https://github.com/mitsuhiko/playwrightess-mcp

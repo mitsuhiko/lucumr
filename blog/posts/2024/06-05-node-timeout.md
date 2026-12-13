@@ -23,8 +23,8 @@ facets:
 # Your Node is Leaking Memory? setTimeout Could be the Reason
 
 This is mostly an FYI for node developers.  The issue being discussed in
-this post has caused [us](https://sentry.io)
-[quite a bit of pain](https://github.com/getsentry/sentry-javascript/issues/12317).
+this post has caused [us][us]
+[quite a bit of pain][quite-a-bit-of].
 It has to do with how node deals with timeouts.  In short: you can
 very easily create memory leaks [^1] with the `setTimeout` API in node.
 You're probably familiar with that API since it's one that browsers
@@ -161,7 +161,7 @@ class MyThing {
 ```
 
 Except it doesn't (today).  In fact today doing this will cause an
-unrecoverable memory leak because of a [bug in node](https://github.com/nodejs/node/issues/53335) [^2].  Once that will be
+unrecoverable memory leak because of a [bug in node][bug-in-node] [^2].  Once that will be
 resolved however that should be a fine way to avoid problem.
 
 <details><summary>Workaround for the leak with a Monkey-Patch</summary>Since the bug is only triggered when a timer manages to run to completion,
@@ -235,7 +235,7 @@ local storage as a user.
 
 We're not the first to run into issues like this.  For instance Next.js is
 trying to work around related issues by periodically patching `setTimeout`
-and `setInterval` to [forcefully clearning out intervals](https://github.com/vercel/next.js/pull/57235) to avoid memory leakage
+and `setInterval` to [forcefully clearning out intervals][forcefully-clearning-out-intervals] to avoid memory leakage
 in the dev server.  (Which unfortunately sometimes runs into the node bug
 mentioned above due to it's own use of `toPrimitive`)
 
@@ -249,7 +249,7 @@ local storages were attached to the timeouts we found in the heap dumps,
 some of which held on to massive react component trees.
 
 Async local storage is great: I'm a huge proponent of it!  If you have
-ever used [Flask](https://flask.palletsprojects.com/) you will realize
+ever used [Flask][flask] you will realize
 that Flask is built on a similar concept (thread locals, nowadays context
 vars) to give you access to the right request object.  What however makes
 async local storage a bit scary is that it's *very easy* to hold on to
@@ -266,7 +266,7 @@ have to embrace the idea about shedding contextual state.  It's incredibly
 easy to leak async local storage today if you spawn "background"
 operations that last.  For instance today a `console.log` will on first
 use allocate an internal TTY resource [which accidentally holds on to the
-calling async local storage](https://github.com/nodejs/node/issues/48651) of completely unrelated
+calling async local storage][which-accidentally-holds-on] of completely unrelated
 stuff.  Whenever a thing such as `console.log` wants to create a long
 lasting resource until the end of the program, helper APIs could be
 provided that automatically prevent *all* async local storage from
@@ -280,3 +280,10 @@ reference to that token.  However due to a node bug it is currently
 possible for these leaks to be unrecoverable.
 
 [^2]: How we found *that bug* might be worth a story for another day.
+
+[us]: https://sentry.io
+[quite-a-bit-of]: https://github.com/getsentry/sentry-javascript/issues/12317
+[bug-in-node]: https://github.com/nodejs/node/issues/53335
+[forcefully-clearning-out-intervals]: https://github.com/vercel/next.js/pull/57235
+[flask]: https://flask.palletsprojects.com/
+[which-accidentally-holds-on]: https://github.com/nodejs/node/issues/48651

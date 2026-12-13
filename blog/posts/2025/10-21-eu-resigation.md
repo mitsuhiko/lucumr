@@ -25,8 +25,8 @@ facets:
 Plenty has been written about how hard it is to build in Europe versus the US.
 The list is always the same with little process: brittle politics, dense
 bureaucracy, mandatory notaries, endless and rigid
-[KYC](https://en.wikipedia.org/wiki/Know_your_customer) and
-[AML](https://en.wikipedia.org/wiki/Anti%E2%80%93money_laundering) processes.
+[KYC][kyc] and
+[AML][aml] processes.
 Fine.  I know, you know.
 
 I'm not here to add another complaint to the pile (but if we meet over a beer
@@ -99,6 +99,10 @@ praying for their failure.  I'd rather see both Europe and the US succeed than
 celebrate Europe failing slightly less.
 
 And no, saying I feel gratitude and happiness when I get a midnight reply
-doesn't make me anti-work-life balance ([I am not](/2025/9/4/996/)).  But when
+doesn't make me anti-work-life balance ([I am not][i-am-not]).  But when
 something is really critical and someoen sends you a document in minutes, even
 late at night, both sides feel good about it.
+
+[kyc]: https://en.wikipedia.org/wiki/Know_your_customer
+[aml]: https://en.wikipedia.org/wiki/Anti%E2%80%93money_laundering
+[i-am-not]: /2025/9/4/996/

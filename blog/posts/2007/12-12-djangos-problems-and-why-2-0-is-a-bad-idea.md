@@ -23,7 +23,7 @@ facets:
 
 # Django's Problems and Why 2.0 is a Bad Idea
 
-I stumbled about [this thread on django-developers](http://groups.google.com/group/django-developers/browse_thread/thread/b4c237ad76f9eeca)
+I stumbled about [this thread on django-developers][thread-on-django-developers]
 which proposes calling the Django 1.0 release Django 2.0. One the one
 hand version numbers say nothing. Just take Wine or Trac as two examples
 that are already very stable but still below the magical 1.0 release.
@@ -70,3 +70,5 @@ time ago that some pages have up to 30 queries on a page.
 
 I don't want to say that django fails in what it's doing. But it's far
 from 2.0.
+
+[thread-on-django-developers]: http://groups.google.com/group/django-developers/browse_thread/thread/b4c237ad76f9eeca

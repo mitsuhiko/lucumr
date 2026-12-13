@@ -24,7 +24,7 @@ facets:
 
 There is a bit of schadenfreude on Twitter right now about Anthropic being hit
 by the US government's export control directive to [suspend access to Fable and
-Mythos](https://www.anthropic.com/news/fable-mythos-access).  Anthropic and
+Mythos][suspend-access-to-fable].  Anthropic and
 their leadership have spent a lot of time and effort describing its own
 technology as dangerous and in need of strict controls and regulation.  Now that
 the US government appears to have taken that framing seriously and told them to
@@ -69,7 +69,7 @@ regulation but a question of might and power, something that Europe lacks.
 
 Europe has spent years trying to regulate large American technology companies,
 sometimes for good reasons.  I am not reflexively against that.  The DMA matters
-[because access matters](/2026/6/10/gaslighting/).  Users should have agency
+[because access matters][because-access-matters].  Users should have agency
 over their devices, their data, and the software they run.  But regulation is a
 useless substitute for capability and we are lacking that.  Regulation might try
 to force open doors but if those doors only come from American or Chinese
@@ -100,14 +100,14 @@ Not just on the European level, but within every single member state.  We
 protect the trusts and established enterprises, who are risk averse and
 entrenched, instead of trusting the next generation to build great companies.
 We created a culture where process [becomes an excuse for low
-agency](/2025/10/21/eu-resigation/).  We made it hard to build new and large
+agency][becomes-an-excuse-for].  We made it hard to build new and large
 companies and then act surprised when our most ambitious founders move somewhere
 else or just decided to incorporate their companies in the US.
 
 Increasingly, Europeans who want to build very large technology companies move
 to the United States.  They do it because the capital markets are better, the
 startup infrastructure is better, [employee equity is better
-understood](/2026/4/23/equity-for-europeans/).  I cannot blame anyone doing it,
+understood][employee-equity-is-better].  I cannot blame anyone doing it,
 and I'm guilty of this myself as we have incorporated our holding in Delaware.
 If you are trying to raise serious money, hire aggressively, and move quickly,
 the US often looks like the only game in town.  Because quite frankly: it is.
@@ -147,7 +147,7 @@ and where things are failing.  Too many entrepreneurs are blaming EU regulation
 for failures that are originating within the member states.  EU regulation is
 the result of a democratic process between countries that are lobbying in favor
 of their local industries against others in the same economic bloc.  No amount
-of [abolishment of the EU](/2025/12/9/fixing-europe/) is going to fix this harsh
+of [abolishment of the EU][abolishment-of-the-eu] is going to fix this harsh
 reality.  Nothing more demonstrates this as the inability for cross-border M&A in
 the European Union.  It's not the EU that blocks it, it's the country that loses
 out.
@@ -259,3 +259,9 @@ Artificial Intelligence is quickly becoming another instrument of militarization
 and national rivalry, when it could be one of the most powerful tools for
 cooperation we have.  We should be using it to help people across societies and
 languages understand one another, not fighting over who gets to control it.
+
+[suspend-access-to-fable]: https://www.anthropic.com/news/fable-mythos-access
+[because-access-matters]: /2026/6/10/gaslighting/
+[becomes-an-excuse-for]: /2025/10/21/eu-resigation/
+[employee-equity-is-better]: /2026/4/23/equity-for-europeans/
+[abolishment-of-the-eu]: /2025/12/9/fixing-europe/

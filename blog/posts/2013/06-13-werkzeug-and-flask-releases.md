@@ -23,7 +23,7 @@ facets:
 # New Werkzeug and Flask Releases
 
 I'm very happy to announce that after a long break there are finally new
-releases for [Werkzeug](http://werkzeug.pocoo.org/) and [Flask](http://flask.pocoo.org/).  These releases took their fair amount of
+releases for [Werkzeug][werkzeug] and [Flask][flask].  These releases took their fair amount of
 time and I will ensure the process is quicker next time around.  There is
 however a good reason it took this long: they come with support for Python
 3 and we had to do some API changes in the process.
@@ -32,7 +32,7 @@ however a good reason it took this long: they come with support for Python
 
 Let's start with the unfortunate things first: we probably (slightly)
 broke your code in Werkzeug.  This was necessary because some
-functionality just does not map well to the updated [PEP 3333](http://www.python.org/dev/peps/pep-3333/) specification.  This
+functionality just does not map well to the updated [PEP 3333][pep-3333] specification.  This
 backwards incompatible breakage is mostly limited to the `werkzeug.urls`
 module as well as the `Headers` and `EnvironHeaders` data structures.
 You will notice that headers are now coming back in unicode at all times,
@@ -153,3 +153,7 @@ else who contributed.
 In this release the number of commits skyrocketed.  While the total
 changelog might not look all that impressive, the underlying improvements
 and code cleanups are substantial.
+
+[werkzeug]: http://werkzeug.pocoo.org/
+[flask]: http://flask.pocoo.org/
+[pep-3333]: http://www.python.org/dev/peps/pep-3333/

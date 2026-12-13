@@ -23,8 +23,8 @@ facets:
 
 # Micropackages and Open Source Trust Scaling
 
-Like everybody else this week [we](https://www.getsentry.com/) had fun
-with [the pad-left disaster](http://www.haneycodes.net/npm-left-pad-have-we-forgotten-how-to-program/).
+Like everybody else this week [we][we] had fun
+with [the pad-left disaster][pad-left-disaster].
 We're from the Python community and our exposure to the node ecosystem is
 primarily for the client side.  We're big fans of the ecosystem that
 develops around react and as such quite a bit of our daily workflow
@@ -38,8 +38,8 @@ strings.  It has more to do with how the ecosystem evolving around npm has
 created the most dangerous and irresponsible environment which in many
 ways leaves me scared.
 
-My opinion very quickly went from "[Oh that's funny](https://twitter.com/mitsuhiko/status/712429716356124673)" to
-"[This concerns me](https://twitter.com/mitsuhiko/status/712430645671280640)".
+My opinion very quickly went from "[Oh that's funny][oh-that-s-funny]" to
+"[This concerns me][concerns-me]".
 
 ## Dependency Explosion
 
@@ -77,7 +77,7 @@ for a few years will have encountered this.
 
 The most obvious costs are that packages need to be downloaded from
 somewhere.  This corresponds to direct cost.  The most shocking example I
-encountered for this is the [isarray](https://www.npmjs.com/package/isarray)
+encountered for this is the [isarray][isarray]
 npm package.  It's currently being downloaded short of 19 million times a
 month from npm.  The entire contents of that package can fit into a single
 line:
@@ -168,7 +168,7 @@ packages, b) other people would notice a release.  I doubt people would
 notice a new isarray release.  Yet `isarray` is not sandboxed and runs
 with the same rights as the rest of the code you have.
 
-For instance sindresorhus [maintains 827 npm packages](https://www.npmjs.com/~sindresorhus).  Most of which are probably one
+For instance sindresorhus [maintains 827 npm packages][maintains-827-npm-packages].  Most of which are probably one
 liners.  I have no idea how good his opsec is, but my assumption is that
 it's significantly harder for him to ensure that all of those are actually
 his releases than it is for me as I only have to look over a handful.
@@ -181,7 +181,7 @@ npm we get very little extra security from a package signature compared to
 just trusting the username/password auth on package publish.
 
 Why package signatures are not the holy grail was [covered by Donald
-Stufft](https://caremad.io/2013/07/packaging-signing-not-holy-grail/)
+Stufft][covered-by-donald-stufft]
 aka Mr PyPI.  You should definitely read that since he's describing the
 overarching issue much better than I could ever do.
 
@@ -195,7 +195,7 @@ partially pinned one-liner libraries for which it would be easily enough
 to roll out backdoor update if one gets hold of credentials.
 
 *Update: it has been pointed out that keybase shrinkwrapped in the node
-client and that the new client is written in Go.* [Source](https://twitter.com/maxtaco/status/713037656255557632)
+client and that the new client is written in Go.* [Source][twitter-713037656255557632]
 
 If micro-dependencies want to have a future then something must change in
 npm.  Maybe they would have to get a specific tag so that the system can
@@ -205,3 +205,12 @@ they should require a CC0 license to simplify copyright dialogs etc.
 But as it stands right now I feel like this entire thing is a huge
 disaster waiting to happen and if you are not using node shrinkwrap yet
 you better get started quickly.
+
+[we]: https://www.getsentry.com/
+[pad-left-disaster]: http://www.haneycodes.net/npm-left-pad-have-we-forgotten-how-to-program/
+[oh-that-s-funny]: https://twitter.com/mitsuhiko/status/712429716356124673
+[concerns-me]: https://twitter.com/mitsuhiko/status/712430645671280640
+[isarray]: https://www.npmjs.com/package/isarray
+[maintains-827-npm-packages]: https://www.npmjs.com/~sindresorhus
+[covered-by-donald-stufft]: https://caremad.io/2013/07/packaging-signing-not-holy-grail/
+[twitter-713037656255557632]: https://twitter.com/maxtaco/status/713037656255557632

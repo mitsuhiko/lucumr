@@ -23,9 +23,9 @@ facets:
 # Codeberg Divides
 
 Codeberg recently [changed its
-terms](https://lobste.rs/s/ax914v/protecting_our_floss_commons_from_llms) to
+terms][changed-its-terms] to
 exclude projects that are largely written with generative AI.  Considering I
-[want GitHub to get some competition](/2026/4/28/before-github/) I have thoughts
+[want GitHub to get some competition][want-github-to-get] I have thoughts
 about this.
 
 GitHub's governance has never been democratic and there is plenty about the
@@ -42,12 +42,12 @@ platform.  A majority can still decide that certain projects and people no
 longer belong.
 
 The new [terms prohibit
-projects](https://codeberg.org/Codeberg/org/src/branch/main/TermsOfUse.md) that
+projects][terms-prohibit-projects] that
 mostly consist of code written by generative AI tools.  That's fine, but these
 days I could not assign authorship percentages to my recent projects.  For me
 this rule is quite vague and I would bet that it makes it hard to enforce.  In
 practice my assumptoin is that [the center will
-leave](/2026/4/11/the-center-has-a-bias/).
+leave][center-will-leave].
 
 If anything a harsher line would probably be preferable.  If Codeberg wants no
 LLM involvement, it should say so.  On the other hand if the objection is just 
@@ -70,3 +70,7 @@ just wish Codeberg were more forward-looking here and be willing to host the
 Open Source software of tomorrow and not only software approved by the community
 today.
 
+[changed-its-terms]: https://lobste.rs/s/ax914v/protecting_our_floss_commons_from_llms
+[want-github-to-get]: /2026/4/28/before-github/
+[terms-prohibit-projects]: https://codeberg.org/Codeberg/org/src/branch/main/TermsOfUse.md
+[center-will-leave]: /2026/4/11/the-center-has-a-bias/

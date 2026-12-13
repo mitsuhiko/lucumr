@@ -24,7 +24,7 @@ facets:
 # Rust Adventures: Abusing Serde
 
 When programmers point to things they like about Rust they are relatively
-quickly pointing out [serde](https://serde.rs/) as an example of something
+quickly pointing out [serde][serde] as an example of something
 that is a pleasure to work with.  Serde is a *Ser*ialization and *De*serialization framework for Rust.  It's relatively format independent and
 lets you work with JSON, YAML and a range of different formats.
 
@@ -43,7 +43,7 @@ deserializing one can also get away with just a custom serializer that
 typically uses for IPC, template engine context or format
 conversion.
 
-What does this look like in practice?  Let's have a look at my [MiniJinja](https://github.com/mitsuhiko/minijinja) template engine from a user's
+What does this look like in practice?  Let's have a look at my [MiniJinja][minijinja] template engine from a user's
 perspective.  MiniJinja uses serde as a core data model to pass structured
 data to the templates so they can evaluate at runtime.  Here is what this
 looks like for the developer:
@@ -104,7 +104,7 @@ buffering mode where data is stored in an internal `Content` type which
 can represent the entirety of the serde data model.  This content then can
 in a separate step be again passed to another serializer.
 
-I'm using this pattern not just in `MiniJinja` but also in my [insta](https://insta.rs/) snapshot testing tool for redactions.  To avoid
+I'm using this pattern not just in `MiniJinja` but also in my [insta][insta] snapshot testing tool for redactions.  To avoid
 instability in snapshots taken from test runs caused by non-deterministic
 data I'm first serializing into an internal format, then run a redaction
 step on it, to then serialize it to the final preferred format (for
@@ -118,7 +118,7 @@ incompatible.  As mentioned earlier, serde has a specific data model and
 what does not fit into that data model is going to run into issues.  For
 instance the largest integer that serde can encode is an i128.  If you
 want an arbitrary precision integer in your format you're out of luck.
-Well not entirely it turns out, because you can use [in band signalling](https://en.wikipedia.org/wiki/In-band_signaling) to pass additional
+Well not entirely it turns out, because you can use [in band signalling][in-band-signalling] to pass additional
 data.  This is for instance how the serde JSON serializer can represent
 arbitrary precision integers. It does it by reserving a special key in a
 single-value object to indicate to the internal JSON serialize/serializer
@@ -139,7 +139,7 @@ to pass between serialize and serializer is not at all serializable?
 This is where clever use of thread local state can be a neat workaround.
 
 In case of MiniJinja the internal representation of runtime values is a
-type called [Value](https://docs.rs/minijinja/0.8.2/minijinja/value/struct.Value.html).
+type called [Value][value].
 As you would expect it can hold integers, floating point values, strings,
 lists, objects and a bunch of more things.  It can however also hold data
 that serde does not know anything about.  In particular it can hold
@@ -331,7 +331,7 @@ an IPC system to exchange data between processes.  The challenge here is
 that for efficiency reasons it can be necessary to use shared memory for
 large memory segments or to pass open files in the form of file
 descriptors (as these files might be sockets etc.).  In my experimental
-[unix-ipc](https://github.com/mitsuhiko/unix-ipc) crate this is exactly
+[unix-ipc][unix-ipc] crate this is exactly
 what I did.
 
 What I'm doing there is establishing a secondary stash area where the
@@ -407,14 +407,24 @@ better way.
 There are in fact quite a few issues with serde today that are related to
 the above hacks:
 
-- [serde requires in-band signalling](https://github.com/serde-rs/serde/issues/1463)
+- [serde requires in-band signalling][serde-requires-in-band]
 
-- [Internal buffering disrupts format-specific deserialization features](https://github.com/serde-rs/serde/issues/1183)
+- [Internal buffering disrupts format-specific deserialization features][internal-buffering-disrupts-format]
 
-- [serde_json's arbitrary precision feature incompatible with flatten](https://github.com/serde-rs/json/issues/721)
+- [serde_json's arbitrary precision feature incompatible with flatten][serdejson-s-arbitrary-precision]
 
 With that said, there is definitely a lot of further abuse that can be
 done with serde before we need to go and rewrite it but it might be time
 to slowly start thinking about what a hypothetical future version of
 serde looks like that is a bit more friendly to extensions to the data
 model that could get away with fewer hacks.
+
+[serde]: https://serde.rs/
+[minijinja]: https://github.com/mitsuhiko/minijinja
+[insta]: https://insta.rs/
+[in-band-signalling]: https://en.wikipedia.org/wiki/In-band_signaling
+[value]: https://docs.rs/minijinja/0.8.2/minijinja/value/struct.Value.html
+[unix-ipc]: https://github.com/mitsuhiko/unix-ipc
+[serde-requires-in-band]: https://github.com/serde-rs/serde/issues/1463
+[internal-buffering-disrupts-format]: https://github.com/serde-rs/serde/issues/1183
+[serdejson-s-arbitrary-precision]: https://github.com/serde-rs/json/issues/721

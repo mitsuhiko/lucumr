@@ -24,9 +24,9 @@ facets:
 
 Using Claude Code and other agentic coding tools has become all the rage.  Not
 only is it getting [millions of
-downloads](https://npmtrends.com/@anthropic-ai/claude-code-vs-@sentry/react),
+downloads][millions-of-downloads],
 but these tools are also gaining features that help streamline workflows.  As
-you know, [I got very excited](/2025/6/4/changes/) about agentic coding in May,
+you know, [I got very excited][i-got-very-excited] about agentic coding in May,
 and I've tried many of the new features that have been added.  I've spent
 considerable time exploring everything on my plate.
 
@@ -66,7 +66,7 @@ and it's unstructured.  This proves suboptimal in practice for my uses.
 Another issue I keep running into with Claude Code is that if you do use a
 slash command, the argument to the slash command for some reason [does not
 support file-based
-autocomplete](https://github.com/anthropics/claude-code/issues/818).
+autocomplete][does-not-support-file].
 
 To make them work better, I often ask Claude to use the current Git state to
 determine which files to operate on.  For instance, I have a command in this
@@ -249,3 +249,7 @@ capabilities with time.  There are real dragons there!
 You can still review things as they land, but it becomes increasingly harder to
 do so later.  While LLMs are reducing the cost of refactoring, the cost doesn't
 drop to zero, and regressions are common.
+
+[millions-of-downloads]: https://npmtrends.com/@anthropic-ai/claude-code-vs-@sentry/react
+[i-got-very-excited]: /2025/6/4/changes/
+[does-not-support-file]: https://github.com/anthropics/claude-code/issues/818

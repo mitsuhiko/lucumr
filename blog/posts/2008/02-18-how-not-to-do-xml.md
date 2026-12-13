@@ -22,7 +22,7 @@ facets:
 
 # How not to do XML
 
-Imagine for the moment there [was a PHP blog software](http://wordpress.org/) that has the ability to dump the blog posts
+Imagine for the moment there [was a PHP blog software][was-a-php-blog] that has the ability to dump the blog posts
 into some sort of extended RSS 2 feed and import from there later and
 probably from a different installation. That's nice, XML is a flexible
 format and RSS allows extensions via namespaces. Even better, there are
@@ -51,7 +51,7 @@ especially because it's so much easier to handle embedded HTML/XHTML for
 dumping as cdata and not XML, especially if you are working with PHP.
 
 But WordPress was able to import that.... so I looked at their
-parser.... [WORDPRESS PARSES THAT WXR FILE](http://trac.wordpress.org/browser/trunk/wp-admin/import/wordpress.php?rev=6870)
+parser.... [WORDPRESS PARSES THAT WXR FILE][wordpress-parses-that-wxr]
 USING REGULAR EXPRESSIONS!!! Argharhgarhghargh. That's not XML what you
 are doing there, that's nothing. WordPress can't even parse it's own
 file if you bind the WordPress exporter namespace to a different prefix!
@@ -74,3 +74,6 @@ aesthetics, web standards, and usability.
 
 Without further comments... I lost my faith into standards that moment.
 Wait a second, I lost it earlier. Still sad.
+
+[was-a-php-blog]: http://wordpress.org/
+[wordpress-parses-that-wxr]: http://trac.wordpress.org/browser/trunk/wp-admin/import/wordpress.php?rev=6870

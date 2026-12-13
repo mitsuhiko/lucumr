@@ -23,7 +23,7 @@ facets:
 # Codec Confusion in Python
 
 Alright, I admit Alex Gaynor is a pretty clever guy but I was very close
-to strangling him today for [this tweet](https://twitter.com/alex_gaynor/status/234050951173005312):
+to strangling him today for [this tweet][tweet]:
 
 > @alex_gaynor: WTF does str.encode or unicode.decode even do on Python2?
 >
@@ -159,3 +159,5 @@ would have had to do was to add a `b` prefix for bytestrings and made the
 `u` implied.  And we would not now end up with inferior codec support in
 Python 3 because the byte to byte and Unicode to Unicode codecs were
 removed.
+
+[tweet]: https://twitter.com/alex_gaynor/status/234050951173005312

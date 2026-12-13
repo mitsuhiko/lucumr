@@ -22,8 +22,8 @@ facets:
 
 # Automatic Server Reloading in Rust on Change: What is listenfd/systemfd?
 
-When I developed [Werkzeug](https://werkzeug.palletsprojects.com/) (and
-later [Flask](https://flask.palletsprojects.com/)), the most
+When I developed [Werkzeug][werkzeug] (and
+later [Flask][flask]), the most
 important part of the developer experience for me was enabling fast, automatic
 reloading.  Werkzeug (and with it Flask), this is achieved by using two
 procsses at all times.  The parent process holds on to the file descriptor
@@ -36,7 +36,7 @@ case the inner process fails to come up during restarts, you get an error
 message.
 
 A few years ago, I wanted to accomplish the same experience for working
-with Rust code which is why I wrote [systemfd](https://github.com/mitsuhiko/systemfd) and [listenfd](https://github.com/mitsuhiko/listenfd).  I however realized that I
+with Rust code which is why I wrote [systemfd][systemfd] and [listenfd][listenfd].  I however realized that I
 never really wrote here about how they work and disappointingly I think
 those crates, and a good auto-reloading experience in Rust are largely
 unknown.
@@ -47,8 +47,8 @@ Firstly one needs to monitor the file system for changes.  While in theory
 I could have done this myself, there was already a tool that could do
 that.
 
-At the time there was [cargo watch](https://crates.io/crates/cargo-watch).  Today one might instead use it
-together with the more generic [watchexec](https://github.com/watchexec/watchexec).  Either one monitor your
+At the time there was [cargo watch][cargo-watch].  Today one might instead use it
+together with the more generic [watchexec][watchexec].  Either one monitor your
 workspace for changes and then executes a command.  So you can for
 instance tell it to restart your program.  One of these will work:
 
@@ -59,12 +59,12 @@ cargo watch -x run
 
 You will need a tool like that to do the watching part.  At this point I
 recommend the more generic `watchexec` which you can find on [homebrew and
-elsewhere](https://github.com/watchexec/watchexec/blob/main/doc/packages.md).
+elsewhere][homebrew-and-elsewhere].
 
 ## Passing Sockets
 
 But what about the socket?  The solution to this problem I picked comes
-from [systemd](https://en.wikipedia.org/wiki/Systemd).  Systemd has a
+from [systemd][systemd].  Systemd has a
 "protocol" that standardizes passing file descriptors from one process to
 another through environment variables.  In systemd parlance this is called
 "socket activation," as it allows systemd to only launch a program if
@@ -73,10 +73,10 @@ originally introduced by Apple as part of launchd.
 
 To make this work with Rust, I created two crates:
 
-- [systemfd](https://github.com/mitsuhiko/systemfd) is the command
+- [systemfd][systemfd] is the command
 line tool that opens sockets and passes them on to other programs.
 
-- [listenfd](https://crates.io/crates/listenfd) is a Rust crate that
+- [listenfd][listenfd-2] is a Rust crate that
 accepts file descriptors from systemd or `systemfd`.
 
 It's worth noting that systemfd is not exclusivly useful to Rust.  The
@@ -206,3 +206,13 @@ However, maintaining such an integrated experience is a much more involved
 effort than what I have.  Hopefully, someone will be inspired to further
 enhance the developer experience and achieve deeper integration with Rust
 frameworks, making it more accessible and convenient for everyone.
+
+[werkzeug]: https://werkzeug.palletsprojects.com/
+[flask]: https://flask.palletsprojects.com/
+[systemfd]: https://github.com/mitsuhiko/systemfd
+[listenfd]: https://github.com/mitsuhiko/listenfd
+[cargo-watch]: https://crates.io/crates/cargo-watch
+[watchexec]: https://github.com/watchexec/watchexec
+[homebrew-and-elsewhere]: https://github.com/watchexec/watchexec/blob/main/doc/packages.md
+[systemd]: https://en.wikipedia.org/wiki/Systemd
+[listenfd-2]: https://crates.io/crates/listenfd

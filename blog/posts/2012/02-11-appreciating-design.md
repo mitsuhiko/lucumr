@@ -24,7 +24,7 @@ facets:
 # Appreciating Design
 
 I think no piece of software had a bigger impact on my work than
-[Trac](http://trac.edgewall.org/).  Nowadays people often look down on
+[Trac][trac].  Nowadays people often look down on
 Trac for various different reasons but if you keep in mind how bug
 management and revision control web interfaces in the open source world
 looked before Trac you can see why it initially had that much hype around
@@ -99,7 +99,7 @@ Ultimately all of that would have been great however if the users would
 have appreciated the elegance of the design.  But that's not how it seems
 to work.  A user expects his software to work and the internals don't
 matter at all.  And this is not just true for Trac.  Battlefield 3, which
-I [wrote about last year](/2011/11/15/modern-web-applications-are-here/), moved the main
+I [wrote about last year][wrote-about-last-year], moved the main
 menu into a browser.  There are a bunch of reasons why the whole concept
 in generally is technically amazing, but for the user it was not
 understandable why it was cool or useful.
@@ -164,3 +164,6 @@ into it.
 
 I know nothing about cars but damn do I love looking at brochures and
 reading about them.
+
+[trac]: http://trac.edgewall.org/
+[wrote-about-last-year]: /2011/11/15/modern-web-applications-are-here/

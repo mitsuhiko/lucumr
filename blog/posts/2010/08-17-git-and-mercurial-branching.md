@@ -40,7 +40,7 @@ tools for collaboration. These tools are essentially `hg incoming`, `hg
 outgoing` and the `hg serve` command. Additionally the zeroconf
 extension is pretty awesome when you collaborate locally.
 
-Just to give you an example: Georg and me where hacking on [Logbook](http://logbook.pocoo.org/) at EuroPython over an ad-hoc Wifi network
+Just to give you an example: Georg and me where hacking on [Logbook][logbook] at EuroPython over an ad-hoc Wifi network
 because the people running the conference were unable to keep the
 network running. Even though logbook is hosted at github currently, we
 were using mercurial for hacking locally. You fire up an `hg serve` in
@@ -99,7 +99,7 @@ That's a limitation I can totally live with. The cherry picking command
 in git has a flag that allows me to add a "signed off" flag. That way I
 can preserve the original author of the changeset and add my own name
 for the signed off flag. So a changeset shows both authors. Here an
-example of how this looks like: [commit 36a421bb3a235f696131 to Flask](http://github.com/mitsuhiko/flask/commit/36a421bb3a235f696131bc8a546492fc04a411f0).
+example of how this looks like: [commit 36a421bb3a235f696131 to Flask][commit-36a421bb3a235f696131-to-flask].
 This is actually implemented by just adding a mime-like header as footer
 to the changeset, nothing fancy with commit metadata etc. However the
 important thing of this feature is that it's consistently implemented by
@@ -252,3 +252,6 @@ people switching from the friendly lands from mercurial I am pretty sure
 very few core developer of git had a look a serious at "the other tool"
 to get an idea of what everybody is buzzing about when the topic "hg and
 git branching" comes up.
+
+[logbook]: http://logbook.pocoo.org/
+[commit-36a421bb3a235f696131-to-flask]: http://github.com/mitsuhiko/flask/commit/36a421bb3a235f696131bc8a546492fc04a411f0

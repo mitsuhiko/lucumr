@@ -22,7 +22,7 @@ facets:
 
 # Debugging Routers
 
-I have been using [Pi](https://pi.dev/) quite excessively for things that are
+I have been using [Pi][pi] quite excessively for things that are
 not coding.  In particular, troubleshooting.  Because it runs in a terminal, you
 can have it running on remote servers trivially and even in recovery consoles.
 
@@ -57,3 +57,5 @@ Also, a great use case is to have the agent just take a look at the networking
 settings and see if it can optimize something.  In my case, it definitely
 identified some rather unfortunate settings choices, and it managed to finally
 unfuck my IPv6 setup, which I just really did not have the motivation for myself.
+
+[pi]: https://pi.dev/

@@ -321,7 +321,7 @@ to make a new string type a possibility.
 
 ## "We broke their World"
 
-[Nick talked about](http://readthedocs.org/docs/ncoghlan_devs-python-notes/en/latest/py3k_binary_protocols.html)
+[Nick talked about][nick-talked-about]
 how the Python core team broke the web developer's world.  The core team
 broke the world in so far as they broke Python's backwards compatibility.
 But they did not break our world any more than the other developer's world
@@ -476,3 +476,5 @@ upgrades to Python 3 hard and possible ways to improve on that?  Can we
 reopen the option of doing a Python 2.8 if it makes porting easier?  Can
 we accept PyPy as a valid Python implementation that is worth considering
 as having an effect on how we write code?
+
+[nick-talked-about]: http://readthedocs.org/docs/ncoghlan_devs-python-notes/en/latest/py3k_binary_protocols.html

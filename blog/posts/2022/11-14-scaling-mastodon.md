@@ -22,10 +22,10 @@ facets:
 
 # Scaling Mastodon is Impossible
 
-In light of [recent events at Twitter](https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk) a
+In light of [recent events at Twitter][recent-events-at-twitter] a
 lot of the people that I follow (or used to follow) on that platform have
-started evaluating (or moved) to [Mastodon](https://en.wikipedia.org/wiki/Mastodon_(software)).  And [I also
-have a Mastodon account now](https://hachyderm.io/@mitsuhiko).  But
+started evaluating (or moved) to [Mastodon][mastodon].  And [I also
+have a Mastodon account now][i-also-have-a].  But
 after a few days with this thing I have a lot of thoughts on this that are
 too long for a Tweet or Toot.  Since some of my followers asked though I
 decided do a longform version of this and explain my dissatifaction with
@@ -72,7 +72,7 @@ Let's ignore Twitter for a second and let's talk about software
 engineering.  Specifically dependency management.  I think dependency
 management is an interesting proxy for the problem here and there are some
 lessons to be learned from it.  As a frequent reader of this blog you
-might remember me writing quite a lot about [scaling](/2022/1/10/dependency-risk-and-funding/) [code](/2019/7/29/dependency-scaling/) [dependencies](/2016/3/24/open-source-trust-scaling/).  When I started writing Python
+might remember me writing quite a lot about [scaling][scaling] [code][code] [dependencies][dependencies].  When I started writing Python
 developers used much fewer dependencies than today.  When you did use
 dependencies, it was your own problem to figure out how to get it as
 automated depencency downloading originally was not a thing yet.  The
@@ -117,7 +117,7 @@ absence of a bad player!
 Obviously there are nuances here and it's clear that central services come
 with risks, but so do decentralized services and they don't have clear
 upsides.  On decentralized systems in particular I encourage you to read
-[Moxie's take on web3](https://moxie.org/2022/01/07/web3-first-impressions.html) which
+[Moxie's take on web3][moxie-s-take-on] which
 outlines the challenges of this much better than I ever could.  In
 particular it makes two very important points, namely that people don't
 like self hosting (at scale) and that it's easier to move platforms than
@@ -131,7 +131,7 @@ packaging infrastructure in Python is rather tighly controlled.
 You might now get the impression that I'm really into centralization.  I'm
 not really, but I think my position here is complicated.  Going back to
 the topic of decentralized dependency hosting you might remember that I
-was recently [quite critical of PyPI](/2022/7/9/congratulations/).  I'm
+was recently [quite critical of PyPI][quite-critical-of-pypi].  I'm
 very well aware that a centralized service comes with risks and that you
 need to follow whatever rules that service sets.
 
@@ -146,7 +146,7 @@ of public services and frustration about taxation.  And there is some
 merit to these ideas.  There is also a proxy war going on about freedom of
 speech and expression and the desire to create safe spaces.  I welcome you
 to watch Jonathan Haidt's talk about [the moral roots of liberals and
-conservatives](https://www.youtube.com/watch?v=8SOQduoLgRw) for a bit
+conservatives][moral-roots-of-liberals] for a bit
 of context on that.
 
 So really before we talk about centralization and decentralization, I
@@ -185,12 +185,12 @@ of moderation better or worse.
 
 Yet there is the belief that you can somehow create a coherent experience
 into a "whatever".  Whatever it is actually.  My first mastodon instance
-was [de-federated by accident from my current instance](https://github.com/hachyderm/hack/issues/4).  I moved to that instance
+was [de-federated by accident from my current instance][de-federated-by-accident].  I moved to that instance
 though because many other hackers in the Open Source space did, and unlike
 Fosstodon it seems to allow non English content which I do care about
 quite a bit.  (After all my life and household is multilingual and I don't
 live in an English speaking country.)  Yet that instance [still defederates
-qoto](https://github.com/hachyderm/hack/issues/8) and I'm guessing
+qoto][still-defederates-qoto] and I'm guessing
 because qoto permits unpopular opinions and does not block servers itself.
 
 Federation makes all of these questions play out chaotically and there is
@@ -233,13 +233,13 @@ one that you're not on comes with a whole lot of extra risks.
 First of all there is the issue of what illegal content might be hosted
 there, but then there is also the issue of what happens if someone
 popular joins the instance.  Imagine you're a rather small server and
-suddenly [Eli Lilly and Company](https://en.wikipedia.org/wiki/Eli_Lilly_and_Company)
+suddenly [Eli Lilly and Company][eli-lilly-and-company]
 joins your instance.  Today they have around 140K followers on Twitter
 and they are a publicly traded company.  First of all with an account
 that large, every one of their posts will cause a lot of load on your
 infrastructure.  Secondly though, they are a very interesting target to
 attack.  A fake tweet attributed to them recently [caused their stock to
-plumet](https://www.forbes.com/sites/brucelee/2022/11/12/fake-eli-lilly-twitter-account-claims-insulin-is-free-stock-falls-43/)
+plumet][caused-their-stock-to]
 after it became possible to verify on Twitter for 8 USD no questions
 asked.  That problem is only worse on Mastodon.  Not only is this a
 problem for the server operator, it is also one for a company.
@@ -265,16 +265,16 @@ users.
 Mastodon is getting some traction today, but Mastodon is around for a long
 time.  And with that, may of the problems it had over the years are
 still unresolved.  For instance you might read about [Wil Wheaton's
-failure to use Mastodon](https://wilwheaton.net/2018/08/the-world-is-a-terrible-place-right-now-and-thats-largely-because-it-is-what-we-make-it/)
-due to his popularity and [another server operator's take on the issue](https://nolanlawson.com/2018/08/31/mastodon-and-the-challenges-of-abuse-in-a-federated-system/).
-You might be interested to learn that the [oldest open Mastodon issue](https://github.com/mastodon/mastodon/issues/34) is six years old and
+failure to use Mastodon][wil-wheaton-s-failure]
+due to his popularity and [another server operator's take on the issue][another-server-operator-s].
+You might be interested to learn that the [oldest open Mastodon issue][oldest-open-mastodon-issue] is six years old and
 asks for backfilling posts after first subscribing and is still unsolved.
-Or that the [most controversial and replied to issue](https://github.com/mastodon/mastodon/issues/8565) is about optionally
+Or that the [most controversial and replied to issue][most-controversial-and-replied] is about optionally
 disabling replies to posts like on Twitter.
 
-Or that [there are popular forks of Mastodon](https://github.com/hometown-fork/hometown) with different goals than
+Or that [there are popular forks of Mastodon][there-are-popular-forks] with different goals than
 Mastodon who can't get their changes merged back.  There is also
-[glitch-soc](https://glitch-soc.github.io/docs/) which has even more of
+[glitch-soc][glitch-soc] which has even more of
 a departure from core Mastodon from what I can tell.
 
 And alongside the Mastodon forks, there are countless of other ActivityPub
@@ -295,7 +295,7 @@ instances to participate at all, or for those to come with some other
 restrictions that will require special handling.
 
 Many developers don't want to accept the problem of back-pressure.  (A
-topic [I wrote about quite a bit](/2020/1/1/async-pressure/)
+topic [I wrote about quite a bit][i-wrote-about-quite]
 incidentally).  Unfortunately some bad servers can really break you, and
 you will have to avoid federating to them.  In general too many small
 servers will likely cause issues for very popular accounts on popular
@@ -323,8 +323,8 @@ step into place and replace it.  But the risk of that happening, keeps the
 organization somewhat in check.
 
 Wikipedia is also not unique in that regard.  The very popular chess
-platform [lichess](https://lichess.org/) is both [Open Source and a
-foundation](https://lichess.org/blog/Y1wpBhEAAB8AwbeG/taking-lichess-to-the-next-level).
+platform [lichess][lichess] is both [Open Source and a
+foundation][open-source-and-a].
 I personally would love to see more than this.
 
 A "Not Twitter Foundation" that runs an installation of an Open Source
@@ -335,3 +335,26 @@ with different languages and following different local laws.
 
 And then let the market figure out if that foundation does a good job at
 running it, and if not someone else will replace it.
+
+[recent-events-at-twitter]: https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk
+[mastodon]: https://en.wikipedia.org/wiki/Mastodon_(software)
+[i-also-have-a]: https://hachyderm.io/@mitsuhiko
+[scaling]: /2022/1/10/dependency-risk-and-funding/
+[code]: /2019/7/29/dependency-scaling/
+[dependencies]: /2016/3/24/open-source-trust-scaling/
+[moxie-s-take-on]: https://moxie.org/2022/01/07/web3-first-impressions.html
+[quite-critical-of-pypi]: /2022/7/9/congratulations/
+[moral-roots-of-liberals]: https://www.youtube.com/watch?v=8SOQduoLgRw
+[de-federated-by-accident]: https://github.com/hachyderm/hack/issues/4
+[still-defederates-qoto]: https://github.com/hachyderm/hack/issues/8
+[eli-lilly-and-company]: https://en.wikipedia.org/wiki/Eli_Lilly_and_Company
+[caused-their-stock-to]: https://www.forbes.com/sites/brucelee/2022/11/12/fake-eli-lilly-twitter-account-claims-insulin-is-free-stock-falls-43/
+[wil-wheaton-s-failure]: https://wilwheaton.net/2018/08/the-world-is-a-terrible-place-right-now-and-thats-largely-because-it-is-what-we-make-it/
+[another-server-operator-s]: https://nolanlawson.com/2018/08/31/mastodon-and-the-challenges-of-abuse-in-a-federated-system/
+[oldest-open-mastodon-issue]: https://github.com/mastodon/mastodon/issues/34
+[most-controversial-and-replied]: https://github.com/mastodon/mastodon/issues/8565
+[there-are-popular-forks]: https://github.com/hometown-fork/hometown
+[glitch-soc]: https://glitch-soc.github.io/docs/
+[i-wrote-about-quite]: /2020/1/1/async-pressure/
+[lichess]: https://lichess.org/
+[open-source-and-a]: https://lichess.org/blog/Y1wpBhEAAB8AwbeG/taking-lichess-to-the-next-level

@@ -27,10 +27,10 @@ used: the Sentry MCP[^1].  Previously I had already moved entirely away from
 Playwright to a Playwright skill.
 
 In the last month or so there have been discussions about using [dynamic tool
-loadouts](https://www.anthropic.com/engineering/advanced-tool-use) to defer
+loadouts][dynamic-tool-loadouts] to defer
 loading of tool definitions until later.  Anthropic has also been toying around
 with the idea of wiring together MCP calls via code, something [I have
-experimented with](/2025/7/3/tools/).
+experimented with][i-have-experimented-with].
 
 I want to share my updated findings with all of this and why the deferred tool
 loading that Anthropic came up with does not fix my lack of love for MCP.  Maybe
@@ -90,7 +90,7 @@ So that obviously raises the question: if skills work so well, can I move the
 MCP outside of the context entirely and invoke it through the CLI in a similar
 way as Anthropic proposes?  The answer is yes, you can, but it doesn't work
 well.  One option here is Peter Steinberger's
-[mcporter](https://github.com/steipete/mcporter).  In short, it reads the
+[mcporter][mcporter].  In short, it reads the
 `.mcp.json` files and exposes the MCPs behind it as callable tools:
 
 ```
@@ -143,3 +143,7 @@ tool descriptions in READMEs and skill files.
     Playwright.  In the meantime I added and removed two more MCPs: Linear and
     Sentry, mostly because of authentication issues and neither having a great
     command line interface.
+
+[dynamic-tool-loadouts]: https://www.anthropic.com/engineering/advanced-tool-use
+[i-have-experimented-with]: /2025/7/3/tools/
+[mcporter]: https://github.com/steipete/mcporter

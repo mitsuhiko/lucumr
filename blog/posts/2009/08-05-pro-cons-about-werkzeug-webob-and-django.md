@@ -22,9 +22,9 @@ facets:
 
 # Pro/Cons about Werkzeug, WebOb and Django
 
-Yesterday I had a discussion with [Ben Bangert](http://twitter.com/benbangert) from the Pylons team, [Philip Jenvey](http://twitter.com/pjenvey) and zepolen from the pylons IRC channel.
+Yesterday I had a discussion with [Ben Bangert][ben-bangert] from the Pylons team, [Philip Jenvey][philip-jenvey] and zepolen from the pylons IRC channel.
 The topic of the discussion was why we have Request and Response objects
-in [Werkzeug](http://werkzeug.pocoo.org/), [WebOb](http://pythonpaste.org/webob/) and [Django](http://djangoproject.com/) and what we could to to improve the
+in [Werkzeug][werkzeug], [WebOb][webob] and [Django][django] and what we could to to improve the
 situation a bit.
 
 We decided on writing down what we like or dislike on these three
@@ -134,7 +134,7 @@ certainly is that it does not really know what belongs into it and what
 not. That situation will slightly improve with the next version of it
 when some deprecated interfaces go away and when the debugger is moved
 into a new library together with all sorts of debugging tools such as
-profilers, leak finders and more (enter [flickzeug](http://dev.pocoo.org/projects/flickzeug/)).
+profilers, leak finders and more (enter [flickzeug][flickzeug]).
 
 Werkzeug is based on the principle that things should have a nice API
 but at the same time allow you to use the underlying functions. For
@@ -229,3 +229,10 @@ packaging situation. A lot of small stuff I work on works perfectly fine
 with nothing but what Werkzeug provides which is pretty handy. So yes,
 it's selfish to not break it up, but that's how I feel about the
 situation currently.
+
+[ben-bangert]: http://twitter.com/benbangert
+[philip-jenvey]: http://twitter.com/pjenvey
+[werkzeug]: http://werkzeug.pocoo.org/
+[webob]: http://pythonpaste.org/webob/
+[django]: http://djangoproject.com/
+[flickzeug]: http://dev.pocoo.org/projects/flickzeug/

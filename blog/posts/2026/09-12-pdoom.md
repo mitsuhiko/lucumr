@@ -25,12 +25,12 @@ facets:
 This week some flavor of "AI is going to kill us all" went viral.  In particular
 one where an employee put his personal probability of that happening above
 10%.  Which made me go to the [Wikipedia page of
-P(doom)](https://en.wikipedia.org/wiki/P(doom)) and I realized that Dario
+P(doom)][wikipedia-page-of-p] and I realized that Dario
 Amodei's apparent probability of something bad happening seems to be between
 10-25%.  And well, Dario then wrote about [pacing the frontier
-](https://darioamodei.com/post/we-must-pace-the-frontier).  And Sam read it and
-[wants to pace too](https://x.com/sama/status/2098811563415150910).  And well,
-[so does Musk](https://x.com/elonmusk/status/2098789109980332057).
+][pacing-the-frontier].  And Sam read it and
+[wants to pace too][wants-to-pace-too].  And well,
+[so does Musk][so-does-musk].
 
 I encourage you strongly to read the post, because I think it's a good one.  And
 yet, when I read the post I could not help but feel in strong opposition to it,
@@ -48,10 +48,10 @@ is not a huge stretch but also one that describes a clear, unfortunate outcome
 we should fight: persistent botnets and other forms of nuisance.  And well, we
 don't have to look very far to see the issues left and right.  Wikipedia has a
 page called [2026 OpenAI agent
-cyberattacks](https://en.wikipedia.org/wiki/2026_OpenAI_agent_cyberattacks)
+cyberattacks][2026-openai-agent-cyberattacks]
 which gives you at least some overview of what we figured out agents have hacked
 up to this point.  Except I know it's not up to date, because for instance they
-also poisoned [RubyGems](https://www.rubyhack.ai/).
+also poisoned [RubyGems][rubygems].
 
 Today these systems might be annoying, but they can be turned off when we figure
 out where they are.  Except, it seems like OpenAI and Anthropic are operating at
@@ -80,7 +80,7 @@ here.  There are really only two companies: Anthropic and OpenAI.  Nobody else
 matters in this space right now (this might change, but we're talking about the
 right now).  Both of those companies are basically coming from the same origin.  The
 solution that Dario proposed, at least in part, is a third-party evaluator that
-in this case is [METR](https://en.wikipedia.org/wiki/METR).  Which,
+in this case is [METR][metr].  Which,
 unsurprisingly, also has strong ties to both OpenAI and Anthropic.  Sure, there
 are some philosophical differences between the companies, but they are much more
 alike than they are different.
@@ -104,7 +104,7 @@ I can tell you when the topic of AI safety and pacing is much less of a concern:
 if we actually were forced to have open weight models to begin with.  A powerful
 technology that is out there for everyone to use comes with built-in pacing.  In
 a way it's the truest form of
-[MAD](https://en.wikipedia.org/wiki/Mutually_assured_destruction) or
+[MAD][mad] or
 proliferation.  I would argue we are in this pickle in the first place because
 right now the public is massively supporting (indirectly) the development of
 these models but simultaneously has to buy back the economic benefits that they
@@ -160,7 +160,7 @@ running, let alone what you pay for all of this.
 
 We now have mathematicians who are scared that their use of ChatGPT leads to
 future models being trained on their ideas, and OpenAI apparently [can't even
-rule it out](https://www.bbc.com/news/articles/cy7zygy3rl2o).
+rule it out][can-t-even-rule].
 
 Ideally the regulators would have forced these models to actually benefit the
 commons if they are from the commons.  The internet has, for instance, greatly
@@ -195,3 +195,13 @@ Universities and research groups will have to pour a lot of money into the
 closed models as well, to keep up with others who do.
 
 In a way, I'm really confused that society is taking all of this so well.
+
+[wikipedia-page-of-p]: https://en.wikipedia.org/wiki/P(doom)
+[pacing-the-frontier]: https://darioamodei.com/post/we-must-pace-the-frontier
+[wants-to-pace-too]: https://x.com/sama/status/2098811563415150910
+[so-does-musk]: https://x.com/elonmusk/status/2098789109980332057
+[2026-openai-agent-cyberattacks]: https://en.wikipedia.org/wiki/2026_OpenAI_agent_cyberattacks
+[rubygems]: https://www.rubyhack.ai/
+[metr]: https://en.wikipedia.org/wiki/METR
+[mad]: https://en.wikipedia.org/wiki/Mutually_assured_destruction
+[can-t-even-rule]: https://www.bbc.com/news/articles/cy7zygy3rl2o

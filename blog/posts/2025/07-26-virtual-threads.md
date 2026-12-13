@@ -23,9 +23,9 @@ facets:
 # From Async/Await to Virtual Threads
 
 Last November I wrote a post about how the programming interface of threads
-[beats the one of async/await](/2024/11/18/threads-beat-async-await/).  In May,
+[beats the one of async/await][beats-the-one-of].  In May,
 Mark Shannon brought up the idea of [virtual threads for
-Python](https://discuss.python.org/t/add-virtual-threads-to-python/91403)
+Python][virtual-threads-for-python]
 on Python's discussion board and also referred back to that article that I
 wrote.  At EuroPython we had a chat about that topic and that reminded me that
 I just never came around to writing part two of that article.
@@ -38,7 +38,7 @@ programming.  By introducing a syntax element into the programming language, the
 problem of concurrent programming has been exposed to more people.  The
 unfortunate side effect is that it requires a very complex internal machinery
 that leaks into the programming language to the user and it requires [colored
-functions](https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/).
+functions][colored-functions].
 
 Threads, on the other hand, are in many ways a much simpler concept, but the
 threading APIs that have proliferated all over the place over the last
@@ -48,7 +48,7 @@ in many ways improved on that.
 One key part of how async/await works in Python is that nothing really
 happens until you call await.  You're guaranteed not to be suspended.
 Unfortunately, recent changes with
-[free-threading](https://docs.python.org/3/howto/free-threading-python.html)
+[free-threading][free-threading]
 make that guarantee rather pointless.  Because you still need to write code to
 be aware of other threads, and so now we have the complexity of both the async
 ecosystem and the threading system at all times.
@@ -61,7 +61,7 @@ by fully embracing threads.
 Another really positive thing that came out of async in Python was that a lot of
 experimentation was made to improve the ergonomics of those APIs.  The most
 important innovation has been the idea of [structured
-concurrency](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/).
+concurrency][structured-concurrency].
 Structured concurrency is all about the idea of disallowing one task to outlive
 its parent. And this is also a really good feature because it allows, for
 instance, a task to also have a relationship to the parent task, which makes the
@@ -101,7 +101,7 @@ better API?"
 So if we have only threads, then we are back to some performance challenges
 that motivated asyncio in the first place.  The solution for this will involve
 virtual threads.  You can read all about them [in the previous
-post](/2024/11/18/threads-beat-async-await/).
+post][beats-the-one-of].
 
 One of the key parts of enabling virtual threads is also a commitment to
 handling many of the challenges with async I/O directly as part of the runtime.
@@ -202,7 +202,7 @@ over the loop iteration variable.
 
 Regardless, I think the important thing you should take away from this is that
 this type of programming does not require thinking about
-[futures](https://en.wikipedia.org/wiki/Futures_and_promises).  Even though it
+[futures][futures].  Even though it
 could support futures, you can actually express a whole lot of programming code
 without needing to defer to an abstraction like that.
 
@@ -320,3 +320,10 @@ threads and less about a fully fleshed out idea.  There are a lot of questions
 open about this, particularly in the context of Python, but the idea of no
 longer having to deal with colored functions really appeals to me and I hope we
 can explore it a bit.
+
+[beats-the-one-of]: /2024/11/18/threads-beat-async-await/
+[virtual-threads-for-python]: https://discuss.python.org/t/add-virtual-threads-to-python/91403
+[colored-functions]: https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/
+[free-threading]: https://docs.python.org/3/howto/free-threading-python.html
+[structured-concurrency]: https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/
+[futures]: https://en.wikipedia.org/wiki/Futures_and_promises

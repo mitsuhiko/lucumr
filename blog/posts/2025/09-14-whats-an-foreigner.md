@@ -24,14 +24,14 @@ facets:
 
 Across many countries, resistance to immigration is rising — even places with
 little immigration, like Japan, now [see rallies against
-it](https://www.japantimes.co.jp/news/2025/09/02/japan/anti-immigration-support-musk/).
+it][see-rallies-against-it].
 I'm not going to take a side here.  I want to examine a simpler question: who
 do we mean when we say "foreigner"?
 
 I would argue there isn't a universal answer.  Laws differ, but so do social
 definitions.  In Vienna, where I live, immigration is visible: roughly half of
 primary school children [don't speak German at
-home](https://www.theinternational.at/half-of-viennas-primary-school-students-dont-speak-german-at-home/).
+home][don-t-speak-german].
 Austria makes citizenship hard to obtain.  Many people born here aren't
 citizens; at the same time, EU citizens living here have broad rights and
 labor-market access similar to native Austrians.  Over my lifetime, the fear of
@@ -44,7 +44,7 @@ signifcant increase in social mobility.
 I believe this is quite different from what is happening in the United States.
 The present-day US debate is more tightly tied to citizenship and allegiance,
 which is partly why current fights there include [attempts to
-narrow](https://www.whitehouse.gov/presidential-actions/2025/01/protecting-the-meaning-and-value-of-american-citizenship/)
+narrow][attempts-to-narrow]
 who gets citizenship at birth.  The worry is less about which foreigners come
 and more about the terms of becoming American and whether newcomers will
 embrace what some define as American values.
@@ -93,3 +93,7 @@ themselves.  In a world where capital moves freely but most people cannot,
 where climate change might soon displace millions, and where birth rates are
 collapsing in wealthy nations, our immigration systems will be tested and
 stressed, and our current laws and regulations are likely inadequate.
+
+[see-rallies-against-it]: https://www.japantimes.co.jp/news/2025/09/02/japan/anti-immigration-support-musk/
+[don-t-speak-german]: https://www.theinternational.at/half-of-viennas-primary-school-students-dont-speak-german-at-home/
+[attempts-to-narrow]: https://www.whitehouse.gov/presidential-actions/2025/01/protecting-the-meaning-and-value-of-american-citizenship/

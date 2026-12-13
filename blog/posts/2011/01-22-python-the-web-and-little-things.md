@@ -24,9 +24,9 @@ facets:
 
 # Python, the Web and Little Things on my Mind
 
-A few days ago [PEP 3333](http://www.python.org/dev/peps/pep-3333/) was
+A few days ago [PEP 3333][pep-3333] was
 accepted.  In case you don't know what this is: it's a specification of
-WSGI ([PEP 333](http://www.python.org/dev/peps/pep-333/)) updated for
+WSGI ([PEP 333][pep-333]) updated for
 Python 3.  In case you are wondering what it does: it basically just
 specifies something very close to what everybody was expecting for Python
 3 anyways.  Together with that also some work went into improving the
@@ -54,10 +54,10 @@ opportunity now to drive things forward.  The fact that urllib on Python 3
 is behaving unexpected with regard to Unicode and bytes means that we will
 probably see some actual working IRI libraries.
 
-The problem there however is that a direct port of [Werkzeug](http://werkzeug.pocoo.org/) to Python 3 is very unlikely.  To make a
+The problem there however is that a direct port of [Werkzeug][werkzeug] to Python 3 is very unlikely.  To make a
 transition possible I would probably have to change some interfaces also
 for Python 2.  Otherwise a painless upgrade seems to be pretty unlikely.
-This is a lot easier for higher level interfaces such as [Flask](http://flask.pocoo.org/) which is based on Werkzeug.  That will
+This is a lot easier for higher level interfaces such as [Flask][flask] which is based on Werkzeug.  That will
 probably work the moment Werkzeug itself works as there is barely anything
 in there that would not survive a run through 2to3.
 
@@ -66,7 +66,7 @@ lot of time which I am not yet willing to spend due to the low demand of
 users being interested in Python 3.  This I think has two reasons:
 
 1. A switch to Python 3 is a lot of work and you don't win anything.
-Python 3 performs considerably worse than Python 2 ([Source](http://shootout.alioth.debian.org/u32/which-programming-languages-are-fastest.php))
+Python 3 performs considerably worse than Python 2 ([Source][debian-which-programming-languages])
 for certain tasks and Python 2 already wasn't the fastest interpreter.
 Part of that can probably be explained with Unicode requiring more
 memory internally than bytestrings did (2 to 4 times as much for
@@ -81,8 +81,8 @@ pretty much a chicken-egg problem.
 1. PyPy, stackless and alternative Python implementations don't have
 plans for Python 3 or no plans yet.  For a long time CPython was the
 only implementation everybody cared about.  However this seems to be
-changing.  To [quote](https://www.google.com/buzz/bcannon/bZDN1jNZ3uC/Is-this-finally-going-to-push-CPython-into-the)
-[Brett Cannon](http://sayspy.blogspot.com/):
+changing.  To [quote][quote]
+[Brett Cannon][brett-cannon]:
 
 > Is this finally going to push CPython into the realm of being the
 reference implementation of Python with PyPy being the one
@@ -114,7 +114,7 @@ Personally I am looking forward to this year's PyCon where there will be
 most likely a bunch of discussions about the future of Python.  Either way
 it will be bright.
 
-A pretty depressing quote on Python 3 [came from Mark Pilgrim](http://www.reddit.com/r/IAmA/comments/f545e/i_am_a_fourtime_published_author_i_write_free/c1dcgsm):
+A pretty depressing quote on Python 3 [came from Mark Pilgrim][came-from-mark-pilgrim]:
 
 > Python 3 is a commercial disaster. In 2010Q3 I had negative sales of
 DiP3 [Dive into Python 3]. More people returned it than bought it. I'm
@@ -154,7 +154,7 @@ zip file with Flask and all dependencies to drop into a folder.  That way
 you don't have to deal with virtualenv or anything else if you don't want
 to or if you can't.
 
-Another possible merge would of course be Werkzeug and [WebOb](http://pythonpaste.org/webob/).  With better communication early on
+Another possible merge would of course be Werkzeug and [WebOb][webob].  With better communication early on
 this problem would have never been and we would only have one library now.
 Independent of if such a merge will be possible or not, Werkzeug is
 currently in the process of being cleaned up and improved so that a switch
@@ -195,3 +195,13 @@ With that I want to primarily encourage developer to take place in such
 discussions who are currently not doing that.  Most frameworks have IRC
 channels on Freenode and there are also various backrooms where such
 discussions can take place.
+
+[pep-3333]: http://www.python.org/dev/peps/pep-3333/
+[pep-333]: http://www.python.org/dev/peps/pep-333/
+[werkzeug]: http://werkzeug.pocoo.org/
+[flask]: http://flask.pocoo.org/
+[debian-which-programming-languages]: http://shootout.alioth.debian.org/u32/which-programming-languages-are-fastest.php
+[quote]: https://www.google.com/buzz/bcannon/bZDN1jNZ3uC/Is-this-finally-going-to-push-CPython-into-the
+[brett-cannon]: http://sayspy.blogspot.com/
+[came-from-mark-pilgrim]: http://www.reddit.com/r/IAmA/comments/f545e/i_am_a_fourtime_published_author_i_write_free/c1dcgsm
+[webob]: http://pythonpaste.org/webob/

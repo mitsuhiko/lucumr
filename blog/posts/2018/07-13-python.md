@@ -22,7 +22,7 @@ facets:
 
 # Python
 
-Guido van Rossum [announced that he's stepping down as BDFL](https://mail.python.org/pipermail/python-committers/2018-July/005664.html).
+Guido van Rossum [announced that he's stepping down as BDFL][announced-that-he-s].
 It made me think.  The Python programming language has left a profound
 impact on my life.  It's my home, it gave me many of my friendships and
 acquaintances.  It gave me my work, supplied me with many invaluable
@@ -52,3 +52,5 @@ and it stays relevant and useful into ones professional life.
 In case you are reading this Guido: I cannot express enough how much I owe to
 you.  For all the strong disagreements I had with some of your decisions
 over the years please do not forget that I always appreciated it.
+
+[announced-that-he-s]: https://mail.python.org/pipermail/python-committers/2018-July/005664.html

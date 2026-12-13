@@ -24,9 +24,9 @@ facets:
 # Say "Yes" to JavaScript
 
 A few days ago Mozilla finally removed some options from their control
-panel.  The one I am most happy about is [the removal](https://bugzilla.mozilla.org/show_bug.cgi?id=873709) of the "Disable
+panel.  The one I am most happy about is [the removal][removal] of the "Disable
 JavaScript" checkbox.  This goes hand in hand with an earlier blog post
-by Alex Limi about [Checkboxes that kill your product](http://limi.net/checkboxes-that-kill/).  If you have not read that
+by Alex Limi about [Checkboxes that kill your product][checkboxes-that-kill-your].  If you have not read that
 link, do it now.
 
 My immediate response to change of removing the switch was: "Thank god,
@@ -91,3 +91,6 @@ intelligently remove obnoxious JavaScript from specific pages.
 JavaScript is quickly becoming a huge part of modern web applications.  We
 as developers should be happy that browsers go our way and make our life
 easier.
+
+[removal]: https://bugzilla.mozilla.org/show_bug.cgi?id=873709
+[checkboxes-that-kill-your]: http://limi.net/checkboxes-that-kill/

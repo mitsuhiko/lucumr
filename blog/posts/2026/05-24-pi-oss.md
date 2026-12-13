@@ -22,8 +22,8 @@ facets:
 
 # Building Pi With Pi
 
-[Pi](https://pi.dev/) is now part of Earendil, but in the important sense it is
-still [Mario's](https://mariozechner.at/) project.  He has been living with its
+[Pi][pi] is now part of Earendil, but in the important sense it is
+still [Mario's][mario-s] project.  He has been living with its
 issue tracker longer than I have, and he has been exposed to the weirdness of
 the new form of agent traffic in Open Source projects for longer too.  This post
 is mostly a reflection of my own experience after spending more time in the
@@ -161,7 +161,7 @@ pull off a dark factory and we also don't yet have the desire.  That said, there
 is quite a bit of parallelism going on, and it is mostly for reproducing issues.
 
 The small setup we use for this is three tiny pieces in Pi's own committed
-[`.pi`](https://github.com/earendil-works/pi/tree/main/.pi) folder.  `/is` (for
+[`.pi`][pi-2] folder.  `/is` (for
 analyze **is**sue) is a prompt for analyzing GitHub issues: it labels and assigns
 the issue, reads the full thread and links, then explicitly tells the agent not
 to trust the analysis in the issue and to derive its own diagnosis from the
@@ -215,6 +215,11 @@ hard, and it is tempting to avoid it when you can sit alone with your clanker.
 But isolation is not where Open Source derives its value.  The value is in the
 community and the structure that lets projects outlive their original creators.
 
-[^1]: To me, [clanker](https://en.wikipedia.org/wiki/Clanker) is a much
+[^1]: To me, [clanker][clanker] is a much
     preferable term for agent.  Agency lies with humans, not with machines.
     Calling these things agents I still believe is a mistake, but alas.
+
+[pi]: https://pi.dev/
+[mario-s]: https://mariozechner.at/
+[pi-2]: https://github.com/earendil-works/pi/tree/main/.pi
+[clanker]: https://en.wikipedia.org/wiki/Clanker

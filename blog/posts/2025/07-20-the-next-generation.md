@@ -25,13 +25,13 @@ facets:
 *This post is addressed to the Python community, one I am glad to be a member of.*
 
 I'm product of my community.  A decade ago I [wrote about how much I owed the
-Python community](/2014/2/13/programming-communities/).  Recently I found
+Python community][wrote-about-how-much].  Recently I found
 myself reminiscing again. This year at EuroPython I even gave a brief lightning
 talk recalling my time in the community — it made me tear up a little.
 
 There were two reasons for this trip down memory lane.  First, I had the
 opportunity to be part of the [new Python
-documentary](https://www.youtube.com/watch?v=pqBqdNIPrbo), which brought back a
+documentary][new-python-documentary], which brought back a
 flood of memories (good and bad).  Second, I've found myself accidentally
 pulled towards agentic coding and vibe coders[^1].  Over the last month and a half
 I have spoken with so many people on AI and programming and realized that a
@@ -60,7 +60,7 @@ than anything else we have done in the last decade.
 For the Python community in particular, this is a moment to reflect.  Python has
 demonstrated its inclusivity repeatedly — think of how many people have become
 successful software engineers through outreach programs (like
-[PyLadies](https://pyladies.com/)) and community support.  I myself can credit
+[PyLadies][pyladies]) and community support.  I myself can credit
 much of my early carreer from learning from others on the Python IRC channels.
 
 We need to pay close attention to vibe coding.  And that not because it might
@@ -90,7 +90,12 @@ the important lessons about engineering.  We do not want to have a generation
 of developers held captive by a companies building vibe-coding tools with
 little incentive for their users to break from those shackles.
 
-[^1]: I'm using [vibe coders](https://en.wikipedia.org/wiki/Vibe_coding) here
+[^1]: I'm using [vibe coders][vibe-coders] here
       as people that give in to having the machine program for them.  I believe
       that many programmers will start in this way before they transition to more
       traditional software engineering.
+
+[wrote-about-how-much]: /2014/2/13/programming-communities/
+[new-python-documentary]: https://www.youtube.com/watch?v=pqBqdNIPrbo
+[pyladies]: https://pyladies.com/
+[vibe-coders]: https://en.wikipedia.org/wiki/Vibe_coding

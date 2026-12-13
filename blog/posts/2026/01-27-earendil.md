@@ -23,11 +23,11 @@ facets:
 # Colin and Earendil
 
 Regular readers of this blog will know that I started a new company.  We have
-put out just a [tiny bit of information today](https://earendil.com/purpose/),
+put out just a [tiny bit of information today][tiny-bit-of-information],
 and some keen folks have discovered and reached out by email with many
 thoughtful responses.  It has been delightful.
 
-[Colin](https://colin.day/) and I met here, in Vienna.  We started sharing
+[Colin][colin] and I met here, in Vienna.  We started sharing
 coffees, ideas, and lunches, and soon found shared values despite coming from
 different backgrounds and different parts of the world.  We are excited about
 the future, but we're equally vigilant of it.  After traveling together a bit,
@@ -47,7 +47,7 @@ more than just your little bubble.  It also creates the necessary counter
 balance to think in these times.
 
 The world that is emerging in front of our eyes is one of change.  We
-incorporated as a [PBC](https://en.wikipedia.org/wiki/Benefit_corporation) with
+incorporated as a [PBC][pbc] with
 a founding charter to craft software and open protocols, strengthen human
 agency, bridge division and ignorance and to cultivate lasting joy and
 understanding.  Things we believe in deeply.
@@ -63,5 +63,10 @@ the world a better place than we found it.  Rather than reject the changes that
 are happening, we look to nudge them towards the right direction.
 
 If you want to follow along you can [subscribe to our
-newsletter](https://earendil.com/posts/subscribe/), written by humans not
+newsletter][subscribe-to-our-newsletter], written by humans not
 machines.
+
+[tiny-bit-of-information]: https://earendil.com/purpose/
+[colin]: https://colin.day/
+[pbc]: https://en.wikipedia.org/wiki/Benefit_corporation
+[subscribe-to-our-newsletter]: https://earendil.com/posts/subscribe/

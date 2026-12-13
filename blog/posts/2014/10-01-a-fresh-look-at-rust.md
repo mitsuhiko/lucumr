@@ -33,7 +33,7 @@ and better.
 There is still no end to the changes in sight but it feels a lot more
 stable now than a few months ago, and some API design patterns begin to
 emerge.  I felt like now is a good time to explore this a bit more and
-started to rewrite my [redis library](http://github.com/mitsuhiko/redis-rs) to fit better into the scope of
+started to rewrite my [redis library][redis-library] to fit better into the scope of
 the language.
 
 ## Where is Rust Positioned?
@@ -137,7 +137,7 @@ pretty good.  It comes with a package manager that handles dependencies
 for you, so you can start using libraries other people wrote without
 having to deal with a crappy or non existing ecosystem.  Python got much
 better over the years but packaging is still the biggest frustration
-people have.  [Cargo](http://crates.io/) (rust's package manager) is
+people have.  [Cargo][cargo] (rust's package manager) is
 barely half a year old, but it has a full time developer on it and it's
 fun to use.
 
@@ -233,7 +233,7 @@ Python.
 This however is not the best we could do in Rust.  Rust has compiler
 extensions which open up a whole range of possibilities.  For instance
 there is a Rust library which statically verifies that Postgres SQL
-commands are well formed: [rust-postgres-macros](https://github.com/sfackler/rust-postgres-macros):
+commands are well formed: [rust-postgres-macros][rust-postgres-macros]:
 
 ```
 test.rs:8:26: 8:63 error: Invalid syntax at position 10: syntax error at or near "FORM"
@@ -261,4 +261,9 @@ helping hands.  The Windows support (while getting better) especially
 needs more love.
 
 If there is interest in some more practical Rust experience I will
-probably write something up about my experience making [redis-rs](https://github.com/mitsuhiko/redis-rs/).
+probably write something up about my experience making [redis-rs][redis-rs].
+
+[redis-library]: http://github.com/mitsuhiko/redis-rs
+[cargo]: http://crates.io/
+[rust-postgres-macros]: https://github.com/sfackler/rust-postgres-macros
+[redis-rs]: https://github.com/mitsuhiko/redis-rs/

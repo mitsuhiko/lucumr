@@ -26,8 +26,8 @@ facets:
 On my trip through the Scotland I bought an edition of "Linux Format" to
 have something to read while waiting for the train. I was reading the
 letters to the editor when I came across one letter that was basically
-an insult to the magazine complaining about their [Mono](http://www.mono-project.com/) support. Apparently they reviewed
-[Tomboy](http://www.gnome.org/projects/tomboy/) in an earlier edition
+an insult to the magazine complaining about their [Mono][mono] support. Apparently they reviewed
+[Tomboy][tomboy] in an earlier edition
 and haven't criticised for using Microsoft technology.
 
 I came in contact with C# and .NET about two years ago when it was .NET
@@ -92,7 +92,7 @@ convincing enough.
 There are just two languages I dare to compare with C#. One is obviously
 Java where C# got mosts of it's inspiration. The other one is D, a
 rather new language(**Edit:** Apparently D is a lot older than I
-remembered. [turns out](http://www.reddit.com/r/programming/comments/6wewu/mono_isnt_just_for_apes/c051x69)
+remembered. [turns out][turns-out]
 it's there since 1999) that unlike C# or Java is not running on an
 runtime environment but produces nativ code only. There is another one
 which is called Vala and popped up a while ago which basically tries to
@@ -264,3 +264,7 @@ because Microsoft came up with the idea.
 So if you haven't had a look at Mono yet because you've heard so many
 negative things about it: Forget about that and give it a try yourself.
 You can't lose :)
+
+[mono]: http://www.mono-project.com/
+[tomboy]: http://www.gnome.org/projects/tomboy/
+[turns-out]: http://www.reddit.com/r/programming/comments/6wewu/mono_isnt_just_for_apes/c051x69

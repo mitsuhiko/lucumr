@@ -23,7 +23,7 @@ facets:
 # Anger, Anxiety and Agency
 
 Sean Goedecke wrote a post arguing that [you should never be angry at
-work](https://www.seangoedecke.com/you-should-never-be-angry-at-work/) — a post
+work][you-should-never-be] — a post
 with which I strongly agree.  Anger can be a useful signal, but being angry at
 work rarely improves the situation.  More often, it makes life worse for the
 people around you, many of whom have no more power over the source of your anger
@@ -33,7 +33,7 @@ if you don't agree with it and are not in a position to change it, you should
 not start a mutiny, not even a small-scale one.  Nothing good comes from that.
 
 In the discussion around that topic, one of the most upvoted comments on the
-[Lobsters thread](https://lobste.rs/s/mbmn1f/you_should_never_be_angry_at_work)
+[Lobsters thread][lobsters-thread]
 asked a question I had to think about quite a bit:
 
 > How can you work in tech right now and *not* be angry?
@@ -57,7 +57,7 @@ narrative that is pretty pervasive is that if AI will usher in productivity
 gains, those gains are going to benefit companies rather than employees.  And
 well at least [someone at Meta
 wants
-that](https://thenextweb.com/news/meta-bosworth-ai-productivity-more-work-not-time-off).
+that][someone-at-meta-wants].
 Yet I also find that plenty of people in leadership positions express doubt
 about AI.  They see that an increasing share of their costs is being funneled
 directly to some large AI labs.  They express worries about what will happen to
@@ -117,3 +117,7 @@ only urge anyone who feels anger and looks for a villain right to instead remain
 curious instead.  To be curious enough to understand what is changing, excited
 enough to experiment with it.  And then, from what we learn, earn the right to
 decide when resistance is warranted and where to direct it.
+
+[you-should-never-be]: https://www.seangoedecke.com/you-should-never-be-angry-at-work/
+[lobsters-thread]: https://lobste.rs/s/mbmn1f/you_should_never_be_angry_at_work
+[someone-at-meta-wants]: https://thenextweb.com/news/meta-bosworth-ai-productivity-more-work-not-time-off

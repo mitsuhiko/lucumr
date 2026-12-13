@@ -38,7 +38,7 @@ told that I should stop complaining about the Python 3 Unicode system
 because I wrote code nobody else writes (HTTP libraries and things of that
 sort) I decided to write something else this time: a command line
 application.  And not just the app, I wrote a handy little library called
-[click](http://click.pocoo.org/) to make this easier.
+[click][click] to make this easier.
 
 Note that I'm doing what about every newby Python programmer does: writing
 a command line application.  The "Hello World" of Python programs.  But
@@ -203,13 +203,13 @@ fail.
 And it's not just me saying this.  These are bugs in Python related to
 this braindead idea of doing Unicode:
 
-- [ASCII is a bad filesystem default encoding](http://bugs.python.org/issue13643#msg149941)
+- [ASCII is a bad filesystem default encoding][ascii-is-a-bad]
 
-- [Use surrogateescape as default error handler](http://bugs.python.org/issue19977)
+- [Use surrogateescape as default error handler][use-surrogateescape-as-default]
 
-- [Python 3 raises Unicode errors in the C locale](http://bugs.python.org/issue19846)
+- [Python 3 raises Unicode errors in the C locale][python-3-raises-unicode]
 
-- [LC_CTYPE=C:  pydoc leaves terminal in an unusable state](http://bugs.python.org/issue21398) (this is relevant to Click
+- [LC_CTYPE=C:  pydoc leaves terminal in an unusable state][lcctype-c-pydoc-leaves] (this is relevant to Click
 because the pager support is provided by the stdlib pydoc module)
 
 But then if you Google around you will find so much more.  Just check how
@@ -313,7 +313,7 @@ to stdout instead, you would have to flush.  Why?  Because stdout is a
 buffer on top of another buffer and if you don't flush it forefully you
 might get output in wrong order.
 
-And it's not just me.  For instance see [twisted's compat module](https://github.com/twisted/twisted/blob/log-booyah-6750-4/twisted/python/compat.py)
+And it's not just me.  For instance see [twisted's compat module][twisted-s-compat-module]
 for the same mess in slightly different color.
 
 ## Dancing The Encoding Dance
@@ -421,3 +421,10 @@ The much more likely thing to happen is that people stick to Python 2 or
 build broken stuff on Python 3.  Or they go with Go.  Which uses an even
 simpler model than Python 2: everything is a byte string.  The assumed
 encoding is UTF-8.  End of the story.
+
+[click]: http://click.pocoo.org/
+[ascii-is-a-bad]: http://bugs.python.org/issue13643#msg149941
+[use-surrogateescape-as-default]: http://bugs.python.org/issue19977
+[python-3-raises-unicode]: http://bugs.python.org/issue19846
+[lcctype-c-pydoc-leaves]: http://bugs.python.org/issue21398
+[twisted-s-compat-module]: https://github.com/twisted/twisted/blob/log-booyah-6750-4/twisted/python/compat.py

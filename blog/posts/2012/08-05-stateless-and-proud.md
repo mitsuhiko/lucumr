@@ -165,14 +165,14 @@ of the general concept I found was Juggernaut which happens to be no
 longer maintained.  Also it was not particularly good to begin with but
 that does not invalidate the concept.
 
-It's basically how we're approaching the problem at [Fireteam](http://fireteam.net/) albeit not for web browsers and not for Flask.
+It's basically how we're approaching the problem at [Fireteam][fireteam] albeit not for web browsers and not for Flask.
 It is however how I believe these problems should be solved.
 
 Basically we have a bunch of workers that run pretty much off-the-shelf
 Python web applications.  What makes them more interesting than your
 regular Flask application is that almost all requests going into the
 infrastructure are separated from their HTTP request (if you're curious
-about that see [We're doing HTTP right](http://fireteam.net/blog/were-doing-http-right)) and only the payload
+about that see [We're doing HTTP right][we-re-doing-http]) and only the payload
 of the request is processed.  Once we know what a request does (where it's
 routed, what data was transmitted with it) we're calling a function that
 is responsible for providing a response and the result is then serialized
@@ -258,3 +258,6 @@ that is a much better way to develop remote APIs and web applications.
 Until that happens though I want to share my thoughts on that topic so
 that others might dive into making a reusable implementation of these
 concepts instead of going down the road of making yet another Tornado.
+
+[fireteam]: http://fireteam.net/
+[we-re-doing-http]: http://fireteam.net/blog/were-doing-http-right

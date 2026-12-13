@@ -39,13 +39,13 @@ Wifi device to see you as the gateway instead of the actual gateway.  The
 easiest way is just to go to the settings and change the gateway to your
 computer's IP.  The second ingredient is an HTTP proxy, ideally one that
 can also decrypt and reencrypt SSL traffic.  Personally I can recommend
-[Charles](http://www.charlesproxy.com/) for that.  Lastly you will need
+[Charles][charles] for that.  Lastly you will need
 another proxy that can work transparently which sits between your device
-and Charles.  On OS X [redsocks](http://darkk.net.ru/redsocks/) gets
+and Charles.  On OS X [redsocks][redsocks] gets
 this job done.
 
 If you don't want to spend the money on Charles or you want to rewrite
-traffic with Python you can use [mitmproxy](http://mitmproxy.org/).
+traffic with Python you can use [mitmproxy][mitmproxy].
 
 ## The Setup
 
@@ -61,7 +61,7 @@ $ sudo sysctl -w net.inet.ip.forwarding=1
 After that you should be able to browse the internet again on your Wifi
 device.
 
-The second step is installing `redsocks`.  If you have [brew](http://mxcl.github.com/homebrew/) that's a very trivial operation:
+The second step is installing `redsocks`.  If you have [brew][brew] that's a very trivial operation:
 
 ```
 $ brew install redsocks
@@ -149,9 +149,15 @@ After all that your HTTP traffic should show up in your SSL interception
 proxy.  SSL will only work if the application on your Wifi device is
 trusting your SSL interception proxy's CA.  For browsers for instance
 that's trivial to change.  The Charles Certificate can be added to the
-trust store by following this link: [charles.crt](http://charlesproxy.com/charles.crt).  Note that this will not work
+trust store by following this link: [charles.crt][charles-crt].  Note that this will not work
 with applications that don't use the system's CA trust store.  In that
 case you will need to recompile your application so that it trusts the
 Charles CA.
 
 ![](../../../../static/charles.png)
+
+[charles]: http://www.charlesproxy.com/
+[redsocks]: http://darkk.net.ru/redsocks/
+[mitmproxy]: http://mitmproxy.org/
+[brew]: http://mxcl.github.com/homebrew/
+[charles-crt]: http://charlesproxy.com/charles.crt

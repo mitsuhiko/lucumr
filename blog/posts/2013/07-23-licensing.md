@@ -149,13 +149,13 @@ able to get your GPLv3 software in any app store, no matter how hard you
 try.  The license restrictions of the AppStore, Google's Play Store and
 similar distribution systems and the GPLv3 are just not compatible.
 
-[^1]: [the 451 group: On the continuing decline of the GPL](http://blogs.the451group.com/opensource/2011/12/15/on-the-continuing-decline-of-the-gpl/)
+[^1]: [the 451 group: On the continuing decline of the GPL][451-group-on-the]
 
-[^2]: [GNU General Public License Version 3](http://www.gnu.org/licenses/gpl-3.0-standalone.html)
+[^2]: [GNU General Public License Version 3][gnu-general-public-license]
 
-[^3]: [Linus Torvalds on the GPL Version being used (2007)](http://thread.gmane.org/gmane.linux.kernel/372812)
+[^3]: [Linus Torvalds on the GPL Version being used (2007)][linus-torvalds-on-the]
 
-[^4]: [LWN: Busy busy busybox](http://lwn.net/Articles/202106/)
+[^4]: [LWN: Busy busy busybox][lwn-busy-busy-busybox]
 
 ## The Stricter GPL
 
@@ -184,7 +184,7 @@ inherits that right.
 I am not sure if that was the intended use of the license, but that's at
 least what it's definitely being used for now.
 
-[^5]: [http://www.gnu.org/licenses/agpl-3.0-standalone.html](http://www.gnu.org/licenses/agpl-3.0-standalone.html)
+[^5]: [http://www.gnu.org/licenses/agpl-3.0-standalone.html][gnu-agpl-3-0]
 
 ## Anti GPL Movement
 
@@ -272,7 +272,7 @@ future versions of the GPL.  Even some GNU projects seem to be disagreeing
 with the goals of the GNU project and the Free Software Foundation.  On
 December 10th 2012 GnuTLS split off the GNU project [^12].
 
-[^12]: [Nikos Mavrogiannopoulos: gnutls is moving](http://article.gmane.org/gmane.network.gnutls.general/3026)
+[^12]: [Nikos Mavrogiannopoulos: gnutls is moving][nikos-mavrogiannopoulos-gnutls-is]
 
 ## The New Licensing
 
@@ -320,7 +320,7 @@ the Apache Software License 2.0 should be a thing of the past now that
 everything upgrades to GPLv3, but it turns out that enough people are
 either stuck with GPLv2 only or do not agree with the GPLv3 that some
 Apache Software licensed projects are required to migrate.  For instance
-Twitter's Bootstrap is currently [migrating from ASL2.0 to MIT](https://github.com/twbs/bootstrap/issues/2054) precisely because
+Twitter's Bootstrap is currently [migrating from ASL2.0 to MIT][migrating-from-asl2-0] precisely because
 some people still need GPLv2 compatibility.  Among those projects that
 were affected were Drupal, WordPress, Joomla, the MoinMoin Wiki and
 others.  And even that case shows that people don't care that much about
@@ -345,22 +345,22 @@ version of the library that was BSD licensed.  But if Debian would decide
 to make that software depend on the new version that is AGPLv3 licensed
 then the whole software would change license to AGPLv3 as well.
 
-[^6]: [Rob Landley: GPL version 2 only for BusyBox 1.3.0](http://article.gmane.org/gmane.linux.busybox/16880)
+[^6]: [Rob Landley: GPL version 2 only for BusyBox 1.3.0][rob-landley-gpl-version]
 
-[^7]: [Rob Landley: I'm going out now. I may be some time](http://thread.gmane.org/gmane.linux.busybox/17254)
+[^7]: [Rob Landley: I'm going out now. I may be some time][rob-landley-i-m]
 
-[^8]: [Rob Landley on Toybox being BSD](http://landley.net/notes-2011.html#13-11-2011)
+[^8]: [Rob Landley on Toybox being BSD][rob-landley-on-toybox]
 
-[^9]: [Android Licensing Information](http://source.android.com/source/licenses.html)
+[^9]: [Android Licensing Information][android-licensing-information]
 
-[^10]: [LWN: Android and the GPLv2 death penalty](https://lwn.net/Articles/455013/)
+[^10]: [LWN: Android and the GPLv2 death penalty][lwn-android-and-the]
 
-[^11]: [7 Reasons Why Free Software Is Losing Influence](http://www.datamation.com/open-source/7-reasons-why-free-software-is-losing-influence.html)
+[^11]: [7 Reasons Why Free Software Is Losing Influence][7-reasons-why-free]
 
 [^13]: [Licensing of Software on GitHub: A Quantitative
-Analysis by Aaron Williamson](http://www.softwarefreedom.org/resources/2013/lcs-slides-aaronw/)
+Analysis by Aaron Williamson][licensing-of-software-on]
 
-[^14]: [Berkeley DB 6.0 license change to AGPLv3](http://lists.debian.org/debian-legal/2013/07/msg00000.html)
+[^14]: [Berkeley DB 6.0 license change to AGPLv3][berkeley-db-6-0]
 
 ## Licenses and Intentions
 
@@ -372,7 +372,7 @@ license.
 On one hand it's entertaining, on the other it shows you how many people
 pick licenses with ulterior motives that might not have been written into
 the original license text.  One of my favourite threads on that issue is
-the one about [Nuitka and GPLv3](http://lists.debian.org/debian-legal/2012/01/msg00012.html) which at
+the one about [Nuitka and GPLv3][nuitka-and-gplv3] which at
 it's core is a discussion if the GPLv3 can be used to make it impossible
 for others to commercialize the software.
 
@@ -434,7 +434,7 @@ entertainment media like computer games,  that provide lessons involved
 other people's content etc.
 
 [^15]: [Richard Stallman: How the Swedish Pirate Party Platform
-Backfires on Free Software](http://www.gnu.org/philosophy/pirate-party.html)
+Backfires on Free Software][richard-stallman-how-the]
 
 ## Real Help with Licensing
 
@@ -463,3 +463,21 @@ Right now I believe, the license choosing wizard of GitHub is a shitty
 And it's probably not just a bad solution, it's one that might actually be
 hurtful if people are not aware of what the effects of the respective
 license are.
+
+[451-group-on-the]: http://blogs.the451group.com/opensource/2011/12/15/on-the-continuing-decline-of-the-gpl/
+[gnu-general-public-license]: http://www.gnu.org/licenses/gpl-3.0-standalone.html
+[linus-torvalds-on-the]: http://thread.gmane.org/gmane.linux.kernel/372812
+[lwn-busy-busy-busybox]: http://lwn.net/Articles/202106/
+[gnu-agpl-3-0]: http://www.gnu.org/licenses/agpl-3.0-standalone.html
+[nikos-mavrogiannopoulos-gnutls-is]: http://article.gmane.org/gmane.network.gnutls.general/3026
+[migrating-from-asl2-0]: https://github.com/twbs/bootstrap/issues/2054
+[rob-landley-gpl-version]: http://article.gmane.org/gmane.linux.busybox/16880
+[rob-landley-i-m]: http://thread.gmane.org/gmane.linux.busybox/17254
+[rob-landley-on-toybox]: http://landley.net/notes-2011.html#13-11-2011
+[android-licensing-information]: http://source.android.com/source/licenses.html
+[lwn-android-and-the]: https://lwn.net/Articles/455013/
+[7-reasons-why-free]: http://www.datamation.com/open-source/7-reasons-why-free-software-is-losing-influence.html
+[licensing-of-software-on]: http://www.softwarefreedom.org/resources/2013/lcs-slides-aaronw/
+[berkeley-db-6-0]: http://lists.debian.org/debian-legal/2013/07/msg00000.html
+[nuitka-and-gplv3]: http://lists.debian.org/debian-legal/2012/01/msg00012.html
+[richard-stallman-how-the]: http://www.gnu.org/philosophy/pirate-party.html

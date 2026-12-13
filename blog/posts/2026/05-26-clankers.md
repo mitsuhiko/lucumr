@@ -22,7 +22,7 @@ facets:
 
 # Clanker: A Word For The Machine
 
-[In my last post](/2026/5/24/pi-oss/) I used the word "clanker[^1]" as an
+[In my last post][in-my-last-post] I used the word "clanker[^1]" as an
 alternative to "agent" quite consistently and probably excessively.  That choice
 ended up attracting a lot more attention than I expected in the Hacker News
 comment section of that post and a number of folks had a very strong reaction:
@@ -46,7 +46,7 @@ negotiates, acts, and can be blamed.  In the current AI discourse we
 increasingly do a lot of anthropomorphizing and the term "agent" is now
 frequently being used to put blame on an abstract machine.  But the machine
 cannot be responsible, whoever is wielding it is.  If it [drops your
-database](https://www.theguardian.com/technology/2026/apr/29/claude-ai-deletes-firm-database)
+database][drops-your-database]
 it was not at fault, you were.
 
 Agent makes the machine sound like a person with delegated authority and I do
@@ -72,7 +72,7 @@ capable tool is problematic for a whole bunch of reasons.
 
 Today's machines are dumb (but truly fascinating) token predictors that emits
 text, calls tools, and are steered by prompts and the training that went into
-them.  They can simulate distress [and affection](/2023/2/17/the-killing-ai/),
+them.  They can simulate distress [and affection][and-affection],
 can simulate being offended, apologize and mimic all kinds of things that humans
 would do.
 
@@ -97,7 +97,7 @@ interesting and are trying to reach out for advice.
 
 I do not want to mock these people but some of those messages are distressing
 and I do not know how to deal with them.  They show signs of what people have
-started calling [AI psychosis](https://en.wikipedia.org/wiki/Chatbot_psychosis).
+started calling [AI psychosis][ai-psychosis].
 
 It's why I want cold and detached language for these systems.  I want to use
 words that remind us that the thing on the other side is not a person.
@@ -114,7 +114,7 @@ On the other hand a machine is not human, a model is not a race and the GPU
 cluster that is powering them is not being oppressed.  A coding assistant does
 not need dignity, emancipation, or civil rights.  That's also why I find the
 discussion about [model
-welfare](https://www.anthropic.com/news/exploring-model-welfare) to be actively
+welfare][model-welfare] to be actively
 harmful.  I'm sure you can find ways to measure the "trauma" of models or their
 feelings but I greatly dislike this theater.  It risks elevating models to a
 position they should not occupy.  Models are machines and they are not enslaved
@@ -231,4 +231,11 @@ isn't what matters as much as the boundary which is important to me.
 
 [^1]: The term Clanker was initially popularized by Star Wars: The Clone Wars
       but was apparently already in use in science fiction before:
-      [sfdictionary: clanker](https://sfdictionary.com/view/3048/clanker)
+      [sfdictionary: clanker][sfdictionary-clanker]
+
+[in-my-last-post]: /2026/5/24/pi-oss/
+[drops-your-database]: https://www.theguardian.com/technology/2026/apr/29/claude-ai-deletes-firm-database
+[and-affection]: /2023/2/17/the-killing-ai/
+[ai-psychosis]: https://en.wikipedia.org/wiki/Chatbot_psychosis
+[model-welfare]: https://www.anthropic.com/news/exploring-model-welfare
+[sfdictionary-clanker]: https://sfdictionary.com/view/3048/clanker

@@ -23,7 +23,7 @@ facets:
 # What Actually Is Claude Code's Plan Mode?
 
 I've mentioned this a few times now, but when I started using Claude it was
-because [Peter](https://x.com/steipete/) got me hooked on it.  From the very
+because [Peter][peter] got me hooked on it.  From the very
 beginning I became a religious user of what is colloquially called YOLO mode,
 which basically gives the agent all the permissions so I can just watch it do
 its stuff.
@@ -41,9 +41,9 @@ into an editor, answering them, and then doing a bunch of iterations until I'm
 decently happy with the end result.
 
 That has been my approach and I thought that this was pretty popular these days.
-For instance Mario's [pi](https://shittycodingagent.ai/) which I also use, does
+For instance Mario's [pi][pi] which I also use, does
 not have a plan mode and Amp is [removing
-theirs](https://x.com/beyang/status/2001150592480313425).
+theirs][removing-theirs].
 
 However today I had two interesting conversations with people who really like
 plan mode.  As a non-user of plan mode, I wanted to understand how it works.  So
@@ -238,4 +238,9 @@ reminders and a handful of examples.
 
 [^1]: This incidentally is also why it's possible for the plan mode
     confirmation screen to come up with an error message, that [there is no
-plan](https://x.com/mitsuhiko/status/1997983563891818736) unprompted.
+plan][there-is-no-plan] unprompted.
+
+[peter]: https://x.com/steipete/
+[pi]: https://shittycodingagent.ai/
+[removing-theirs]: https://x.com/beyang/status/2001150592480313425
+[there-is-no-plan]: https://x.com/mitsuhiko/status/1997983563891818736

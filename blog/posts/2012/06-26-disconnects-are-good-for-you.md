@@ -135,7 +135,7 @@ happens if you send invalid JSON data to such a ZeroMQ endpoint?  Correct:
 an exception and most likely a stuck client.
 
 But this is not limited to uncaught exceptions.  The authorization flow of
-[salt](http://saltstack.org) is taking long enough on our servers that
+[salt][salt] is taking long enough on our servers that
 if you restart the salt master in the wrong moment you end up with a stuck
 minion.  Very annoying behavior because it means someone has to SSH into
 the server restarting the stuck process.  If your server management tool
@@ -223,3 +223,5 @@ state the socket is in in your app and to bring it by hand into the state
 before the crash/restart.  If for instance I could write the application
 in a way that if I restart it, it restarts exactly at the point where it
 left off, ZeroMQ's behavior would work fine again.
+
+[salt]: http://saltstack.org

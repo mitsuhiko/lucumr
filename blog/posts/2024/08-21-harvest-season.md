@@ -22,11 +22,11 @@ facets:
 
 # Rye and uv: August is Harvest Season for Python Packaging
 
-It has been a few months since I wrote about [Rye](https://rye.astral.sh/) here last.  You might remember that in
-February I passed over stewardship of my Rye packaging too to [Astral](https://astral.sh/).  The folks over there have been super busy in
+It has been a few months since I wrote about [Rye][rye] here last.  You might remember that in
+February I passed over stewardship of my Rye packaging too to [Astral][astral].  The folks over there have been super busy in
 building a lot of amazing tooling for Python packaging in the last few
 months.  If you have been using Rye in the last few months you will have
-noticed that the underlying resolver and installer [uv](https://docs.astral.sh/uv/) got a lot better and faster.
+noticed that the underlying resolver and installer [uv][uv] got a lot better and faster.
 
 As of the most recent release, `uv` also gained a lot of functionality that
 previously required Rye such as manipulating `pyproject.toml` files,
@@ -36,7 +36,7 @@ closer.
 
 If you are using Rye today, consider this blog post as a reminder that you
 should probably starting having a closer look at `uv` and [give feedback to
-the Astral folks](https://github.com/astral-sh/rye/discussions/1342).
+the Astral folks][give-feedback-to-the].
 
 I gave a talk just recently in Prague at EuroPython about my current view
 of the Python packaging, the lessons I learned when creating Rye and one
@@ -105,7 +105,7 @@ think that this is our best shot in the community at finding ourselves in
 a much better position than we have ever been.
 
 Have a look at the blog post that Charlie from Astral wrote about what [uv
-can do today](https://astral.sh/blog/uv-unified-python-packaging).
+can do today][uv-can-do-today].
 It's a true accomplishment worth celebrating and enjoying.
 
 ---
@@ -121,3 +121,9 @@ down or were to do something incredibly dodgy licensing wise, the
 community would be better off than before uv existed.
 
 </small>
+
+[rye]: https://rye.astral.sh/
+[astral]: https://astral.sh/
+[uv]: https://docs.astral.sh/uv/
+[give-feedback-to-the]: https://github.com/astral-sh/rye/discussions/1342
+[uv-can-do-today]: https://astral.sh/blog/uv-unified-python-packaging

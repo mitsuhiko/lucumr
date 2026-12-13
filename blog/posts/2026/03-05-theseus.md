@@ -30,7 +30,7 @@ but the path it took to get there was different.  The way that port worked was
 by going via the test suite.
 
 Something related, but different, [happened with
-chardet](https://github.com/chardet/chardet/issues/327#issuecomment-4005195078).
+chardet][happened-with-chardet].
 The current maintainer reimplemented it from scratch by only pointing it to the
 API and the test suite.  The motivation: enabling relicensing from LGPL to MIT.
 I personally have a horse in the race here because I too wanted chardet to be
@@ -63,8 +63,8 @@ input in it.  That's quite possible, though probably not very likely.
 
 But this all causes some interesting new developments we are not necessarily
 ready for.  Vercel, for instance, happily [re-implemented
-bash](https://just-bash.dev/) with Clankers but [got visibly
-upset](https://x.com/cramforce/status/2027155457597669785) when someone
+bash][re-implemented-bash] with Clankers but [got visibly
+upset][got-visibly-upset] when someone
 re-implemented Next.js in the same way.
 
 There are huge consequences to this.  When the cost of generating code goes down
@@ -83,7 +83,7 @@ In the GPL case, though, I think it warms up some old fights about copyleft vs
 permissive licenses that we have not seen in a long time.  It probably does not
 feel great to have one's work rewritten with a Clanker and one's authorship
 eradicated.  Unlike the [Ship of
-Theseus](https://en.wikipedia.org/wiki/Ship_of_Theseus), though, this seems more
+Theseus][ship-of-theseus], though, this seems more
 clear-cut: if you throw away all code and start from scratch, even if the end
 result behaves the same, it's a new ship.  It only continues to carry the name.
 Which may be another argument for why authors should hold on to trademarks
@@ -96,3 +96,8 @@ spirit by restricting what can be done with it.  This development plays into my
 worldview.  I understand, though, that not everyone shares that view, and I
 expect more fights over the emergence of slopforks as a result.  After all, it
 combines two very heated topics, licensing and AI, in the worst possible way.
+
+[happened-with-chardet]: https://github.com/chardet/chardet/issues/327#issuecomment-4005195078
+[re-implemented-bash]: https://just-bash.dev/
+[got-visibly-upset]: https://x.com/cramforce/status/2027155457597669785
+[ship-of-theseus]: https://en.wikipedia.org/wiki/Ship_of_Theseus

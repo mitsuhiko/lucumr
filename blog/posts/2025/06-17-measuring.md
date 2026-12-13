@@ -23,9 +23,9 @@ facets:
 # We Can Just Measure Things
 
 This week I spent time with friends to letting agents go wild
-and see [what we could build in 24 hours](https://vibetunnel.sh/).  I
+and see [what we could build in 24 hours][what-we-could-build].  I
 took some notes for myself to reflect on that experience.  I won't bore
-you with another vibecoding post, but you can read [Peter's post](https://steipete.me/posts/2025/vibetunnel-turn-any-browser-into-your-mac-terminal)
+you with another vibecoding post, but you can read [Peter's post][peter-s-post]
 about how that went.
 
 As fun as it was, it also was frustrating in other ways and in entire
@@ -34,7 +34,7 @@ Xcode for this project.  This got me thinking quite a bit more that this
 has been an entirely unacceptable experience for a long time, but with
 programming agents, the pain becomes measurable.
 
-When I first dove into programming I found the idea of [RTFM](https://en.wikipedia.org/wiki/RTFM) quite hilarious.  "Why are you
+When I first dove into programming I found the idea of [RTFM][rtfm] quite hilarious.  "Why are you
 asking dumb questions, just read it up."  The unfortunate reality is that
 the manual often doesn't exist — or is wrong.  In fact, we as engineers
 are quite willing to subject each others to completely inadequate tooling,
@@ -56,7 +56,7 @@ of the language, ecosystem churn and other aspects.
 
 Using agents to measure code quality is great because agents don't judge
 me, but they do judge the code they are writing.  Not all agents will
-swear, but they will [express frustration with libraries](https://x.com/ankrgyl/status/1934415308800053485) when loops don't go
+swear, but they will [express frustration with libraries][express-frustration-with-libraries] when loops don't go
 well or give up.  That opens up an opportunity to bring some measurements
 into not agent performance, but the health of a project.
 
@@ -129,3 +129,8 @@ you can use agents to evaluate the developer experience.
 
 Because so can your users.  I can confidently say it's not just me that
 does not like Xcode, my agent also expresses frustration — measurably so.
+
+[what-we-could-build]: https://vibetunnel.sh/
+[peter-s-post]: https://steipete.me/posts/2025/vibetunnel-turn-any-browser-into-your-mac-terminal
+[rtfm]: https://en.wikipedia.org/wiki/RTFM
+[express-frustration-with-libraries]: https://x.com/ankrgyl/status/1934415308800053485

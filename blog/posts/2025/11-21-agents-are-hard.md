@@ -40,8 +40,8 @@ SDK like the OpenAI SDK or the Anthropic SDK, or you can go with a higher level
 abstraction such as the Vercel AI SDK or Pydantic.  The choice we made a while
 back was to adopt the Vercel AI SDK but only the provider abstractions, and to
 basically [drive the agent loop
-ourselves](https://ai-sdk.dev/cookbook/node/manual-agent-loop).  At this point
-[we](https://earendil.com/) would not make that choice again.  There is
+ourselves][drive-the-agent-loop].  At this point
+[we][we] would not make that choice again.  There is
 absolutely nothing wrong with the Vercel AI SDK, but when you are trying to
 build an agent, two things happen that we originally didn't anticipate:
 
@@ -250,7 +250,7 @@ because it is becoming an increasingly frustrating aspect of building an agent.
 ## Coding Agent Updates
 
 As for my experience with coding agents, not really all that much has changed.
-The main new development is that I'm trialing [Amp](https://ampcode.com/) more.
+The main new development is that I'm trialing [Amp][amp] more.
 In case you're curious why: it's not that it's objectively a better agent than
 what I'm using, but I really quite like the way they're thinking about agents
 from what they're posting.  The interactions of the different sub agents like
@@ -266,23 +266,34 @@ That's just a random assortment of things that I feel might also be worth
 sharing:
 
 * [What if you don't need MCP at
-  all?](https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/):
+  all?][what-if-you-don]:
   Mario argues that many MCP servers are overengineered and include large
   toolsets that consume lots of context.  He proposes a minimalist approach for
   browser-agent use-cases by relying on simple CLI tools (e.g., start, navigate,
   evaluate JS, screenshot) executed via Bash, which keeps token usage small and
   workflows flexible.  I [built a Claude/Amp Skill out of
-it](https://github.com/mitsuhiko/agent-commands/tree/main/skills/web-browser).
+it][built-a-claude-amp].
 * [The fate of "small" open
-  source](https://nolanlawson.com/2025/11/16/the-fate-of-small-open-source/):
+  source][fate-of-small-open]:
   The author argues that the age of tiny, single-purpose open-source libraries is
   coming to an end, largely because built-in platform APIs and AI tools can now
   generate simple utilities on demand.  [Thank fucking
-god](https://lucumr.pocoo.org/2025/1/24/build-it-yourself/).
-* [Tmux is love](https://x.com/mitsuhiko/status/1991997262810218983).  There is
+god][thank-fucking-god].
+* [Tmux is love][tmux-is-love].  There is
   no article that goes with it, but the TLDR is that Tmux is great.  If you
   have anything that remotely looks like an interactive system that an agent
   should work with, you should [give it some Tmux
-  skills](https://github.com/mitsuhiko/agent-commands/tree/main/skills/tmux).
-* [LLM APIs are a Synchronization Problem](/2025/11/22/llm-apis/).  This was a
+  skills][give-it-some-tmux].
+* [LLM APIs are a Synchronization Problem][llm-apis-are-a].  This was a
   separate realization that was too long for this post, so I wrote a separate one.
+
+[drive-the-agent-loop]: https://ai-sdk.dev/cookbook/node/manual-agent-loop
+[we]: https://earendil.com/
+[amp]: https://ampcode.com/
+[what-if-you-don]: https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/
+[built-a-claude-amp]: https://github.com/mitsuhiko/agent-commands/tree/main/skills/web-browser
+[fate-of-small-open]: https://nolanlawson.com/2025/11/16/the-fate-of-small-open-source/
+[thank-fucking-god]: https://lucumr.pocoo.org/2025/1/24/build-it-yourself/
+[tmux-is-love]: https://x.com/mitsuhiko/status/1991997262810218983
+[give-it-some-tmux]: https://github.com/mitsuhiko/agent-commands/tree/main/skills/tmux
+[llm-apis-are-a]: /2025/11/22/llm-apis/

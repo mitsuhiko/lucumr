@@ -216,7 +216,7 @@ things in mind.
 ## Outside the Box
 
 Let's have a look outside of our comfy Python box.  A family of libraries
-I like a lot is [msgpack](http://msgpack.org/).  It's essentially a
+I like a lot is [msgpack][msgpack].  It's essentially a
 binary version of JSON that's quite efficient to parse.  The Python
 library essentially suffers like many other libraries from the "one
 method to rule them all" mantra.  (Yes, there is a streaming reader but
@@ -364,3 +364,5 @@ fork your library because you decided a layered API is not something you
 want to expose to your user.
 
 </small>
+
+[msgpack]: http://msgpack.org/

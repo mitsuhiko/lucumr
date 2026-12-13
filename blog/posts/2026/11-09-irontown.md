@@ -23,7 +23,7 @@ facets:
 # AI and Irontown
 
 For our last movie night we watched [Princess
-Mononoke](https://en.wikipedia.org/wiki/Princess_Mononoke).  I remembered loving
+Mononoke][princess-mononoke].  I remembered loving
 that movie when I was younger, but watching it as an adult made me once again
 realize how Miyazaki has a way of expressing diverging sides without picking
 one.  The film shows people, animals and spirits with legitimate and largely
@@ -83,7 +83,7 @@ either side.  He sets out to "see with eyes unclouded by hate," and in the
 course of the movie he is seen as an unaligned actor.  He helps people on both
 sides, and stands in their way to prevent further conflict.  He doesn't feel
 like a pacifist, but he's the closest to one there is.  He's a truth seeker in
-a changing world.  Because [he engages](/2026/4/11/the-center-has-a-bias/) he's
+a changing world.  Because [he engages][he-engages] he's
 seen as suspicious by both sides, and ends up shot by the people of Irontown
 when he tries to rescue San.
 
@@ -93,7 +93,7 @@ for humanity, but it comes at significant cost.  And many of those costs will be
 carried by people who aren't going to benefit from it.
 
 So it's no surprise that AI feels like a threat to many today.  Communities
-currently [strongly align](/2026/6/6/communities-of-not/) themselves with one
+currently [strongly align][strongly-align] themselves with one
 side and fight against the other.  The forest spirit did not have to die and the
 boars did not have to die in a senseless war.
 
@@ -105,3 +105,7 @@ damage it can do, and the choices we still have about what we build and what
 we're willing to sacrifice for it.  I like to think there is a path for people
 with differing opinions can find a way to live alongside before losing something
 we can't get back.
+
+[princess-mononoke]: https://en.wikipedia.org/wiki/Princess_Mononoke
+[he-engages]: /2026/4/11/the-center-has-a-bias/
+[strongly-align]: /2026/6/6/communities-of-not/

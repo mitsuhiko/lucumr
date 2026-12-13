@@ -23,7 +23,7 @@ facets:
 
 # Mercurial for Subversion Users
 
-More and more projects are switching over to [mercurial](http://www.selenic.com/mercurial/) or similar DVCS. Great as
+More and more projects are switching over to [mercurial][mercurial] or similar DVCS. Great as
 mercurial is, it's hard to get started if you are used to subversion
 because the concept behind Subversion (svn) and mercurial (hg) is
 fundamentally different. This article should help you understand how
@@ -148,3 +148,5 @@ When I left everybody had all the changes locally because they pulled
 and I could remove my notebook and everybody continued working on their
 way home. When we met again on IRC I copied my repo on the server and
 everybody pushed their local changes to it.
+
+[mercurial]: http://www.selenic.com/mercurial/

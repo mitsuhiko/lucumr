@@ -25,10 +25,10 @@ facets:
 Given that building programming languages and interpreters is the
 developer's most favorite hobby, I will never stop writing templating
 engines.  About three years ago I first wanted to see if I can make an
-implementation of my [Jinja2 template engine](https://jinja.palletsprojects.com/) for Rust.  It's called [MiniJinja](https://github.com/mitsuhiko/minijinja/) and very close in behavior to
+implementation of my [Jinja2 template engine][jinja2-template-engine] for Rust.  It's called [MiniJinja][minijinja] and very close in behavior to
 Jinja2.  Close enought that I have seen people pick it up more than I
 thought they would.  For instance the Hugging Face [Text Generation
-Inference uses it](https://github.com/huggingface/text-generation-inference/blob/d8402eaf6723818eec2d8abf7715b9dc42da07df/router/src/infer.rs)
+Inference uses it][text-generation-inference-uses]
 for chat templates.
 
 I wrote it primarily just to see how you would introduce dynamic things
@@ -47,7 +47,7 @@ different from how Rust likes to think about data.  The runtime is
 entirely dynamic and requires a form of garbage collection for those
 values.  In case of a simple templating engine like Jinja2 you can largely
 get away with reference counting.  The way this works in practice is that
-MiniJinja has a type called [Value](https://docs.rs/minijinja/latest/minijinja/value/struct.Value.html)
+MiniJinja has a type called [Value][value]
 which can be cloned to increment the refcount, and when it's dropped the
 refcount is decremented.  The value is the basic type that can hold all
 kinds of things (integers, strings, functions, sequences, etc.).  In
@@ -135,7 +135,7 @@ let v: &Vec<i32> = value.downcast_object_ref().unwrap();
 println!("{:?}", value);
 ```
 
-In order to do this, MiniJinja provides a trait called [Object](https://docs.rs/minijinja/latest/minijinja/value/trait.Object.html)
+In order to do this, MiniJinja provides a trait called [Object][object]
 which if a type implements can be boxed into a value.  All the dynamic
 operations of the value are forwarded into the internal `Object`.  These
 operations are the following:
@@ -626,7 +626,7 @@ macro_rules! type_erase {
 
 The full macro that is in MiniJinja is a bit more feature rich.  It also
 generates documentation and implementations for other traits.  If you want
-to see the full one look here: [type_erase.rs](https://github.com/mitsuhiko/minijinja/blob/main/minijinja/src/value/type_erase.rs).
+to see the full one look here: [type_erase.rs][typeerase-rs].
 
 ## Putting it Together
 
@@ -681,7 +681,7 @@ because Rust tells you that you cannot make something into an object does
 not mean that you actually can't.  It just requires some creativity and
 the willingness to actually use unsafe code.  Another thing is that this
 yet again makes a pretty good argument in favor of [compile time
-introspection](https://soasis.org/posts/a-mirror-for-rust-a-plan-for-generic-compile-time-introspection-in-rust/).
+introspection][compile-time-introspection].
 Zig programmers will laugh / cry about this since comptime is a much more
 powerful system to make something like this work compared to the
 ridiculous macro abuse necessary in Rust.
@@ -693,3 +693,11 @@ that involves moving the object which means manipulating the reference
 count.  If you are okay with the implication that this requires, you
 can avoid most of what this blog post talks about and just use
 `Arc<Self>`.
+
+[jinja2-template-engine]: https://jinja.palletsprojects.com/
+[minijinja]: https://github.com/mitsuhiko/minijinja/
+[text-generation-inference-uses]: https://github.com/huggingface/text-generation-inference/blob/d8402eaf6723818eec2d8abf7715b9dc42da07df/router/src/infer.rs
+[value]: https://docs.rs/minijinja/latest/minijinja/value/struct.Value.html
+[object]: https://docs.rs/minijinja/latest/minijinja/value/trait.Object.html
+[typeerase-rs]: https://github.com/mitsuhiko/minijinja/blob/main/minijinja/src/value/type_erase.rs
+[compile-time-introspection]: https://soasis.org/posts/a-mirror-for-rust-a-plan-for-generic-compile-time-introspection-in-rust/

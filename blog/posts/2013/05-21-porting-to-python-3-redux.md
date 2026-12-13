@@ -32,7 +32,7 @@ iteration speeds.  Thankfully it turns out that if you target the right
 versions of Python you can do much better.
 
 Thomas Waldmann from the MoinMoin project started running Jinja2 through
-my [python-modernize](https://github.com/mitsuhiko/python-modernize)
+my [python-modernize][python-modernize]
 with the right parameters and ended up with a unified codebase that runs
 on 2.6, 2.7 and 3.3.  With a bit of cleanup afterwards we were able to
 come up with a nice codebase that runs in all versions of Python and also
@@ -129,7 +129,7 @@ into your project.
 
 ## Start with Modernize
 
-To start with the port the [python-modernize](https://github.com/mitsuhiko/python-modernize) library is a good start.
+To start with the port the [python-modernize][python-modernize] library is a good start.
 It is a version of 2to3 that produces code that runs in either.  While
 it's pretty buggy still and the default options are not particularly
 great, it can get you quite far with regards to doing the boring parts for
@@ -377,7 +377,7 @@ Python interpreter.  There are a few problems with it:
 the average case you create a temporary object for no good reason.
 
 - The set-like behavior of the builtin dictionary views cannot be
-replicated in pure Python due to [limitations in the interpreter](http://bugs.python.org/issue2226).
+replicated in pure Python due to [limitations in the interpreter][limitations-in-the-interpreter].
 
 - Implementing views for 3.x and iterators for 2.x would mean a lot of
 code duplication.
@@ -498,7 +498,7 @@ requires you to write `'base64_codec'` instead of `'base64'`.
 
 (These codecs are preferable over the functions in the `binascii` module
 because they support operations on streams through the [incremental
-encoding and decoding support](http://docs.python.org/3/library/codecs.html#incrementalencoder-objects).)
+encoding and decoding support][incremental-encoding-and-decoding].)
 
 ## Other Notes
 
@@ -552,12 +552,12 @@ exec_ = lambda s, *a: eval(compile(s, "<string>", "exec"), *a)
 - If you have a C module written on top of the Python C API: shoot
 yourself.  There is no tooling available for that yet from what I know
 and so much stuff changed.  Take this as an opportunity to ditch the
-way you build modules and redo it on top of [cffi](https://cffi.readthedocs.org/en/release-0.6/) or `ctypes`.  If
+way you build modules and redo it on top of [cffi][cffi] or `ctypes`.  If
 that's not an option because you're something like numpy then you will
 just have to accept the pain.  Maybe try writing some abomination on
 top of the C-preprocessor that makes porting easier.
 
-- Use [tox](https://bitbucket.org/hpk42/tox) for local testing.  Being
+- Use [tox][tox] for local testing.  Being
 able to run your tests against all python versions at once is very
 helpful and will find you a lot of issues.
 
@@ -569,3 +569,9 @@ APIs are going to behave with regards to Unicode and interoperability with
 other modules that might have changed their API.  In any case if you want
 to consider porting libraries don't bother with versions outside below
 2.5, 3.0-3.2 and it will not hurt as much.
+
+[python-modernize]: https://github.com/mitsuhiko/python-modernize
+[limitations-in-the-interpreter]: http://bugs.python.org/issue2226
+[incremental-encoding-and-decoding]: http://docs.python.org/3/library/codecs.html#incrementalencoder-objects
+[cffi]: https://cffi.readthedocs.org/en/release-0.6/
+[tox]: https://bitbucket.org/hpk42/tox

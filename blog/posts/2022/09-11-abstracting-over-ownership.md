@@ -22,7 +22,7 @@ facets:
 
 # You Can't Do That: Abstracting over Ownership in Rust with Higher-Rank Type Bounds. Or Can You?
 
-A few years ago [I wrote about](https://lucumr.pocoo.org/2018/3/31/you-cant-rust-that/)
+A few years ago [I wrote about][i-wrote-about]
 how to get better at Rust by knowing when what you want to do is impossible.  Sadly in
 many ways I don't learn from my own mistakes and I keep running into a
 particular issue over and over again: Rust's restrictions about being able to
@@ -51,7 +51,7 @@ implementation of `X` is not general enough
 = note: ...but `X<'1>` is actually implemented for the type `&'1 str`, for some specific lifetime `'1`
 ```
 
-With the recent talk about stabilization of [GATs](https://rust-lang.github.io/rfcs/1598-generic_associated_types.html) I tried
+With the recent talk about stabilization of [GATs][gats] I tried
 diving into one of my issues again and discovered that the problem is really
 hard and full of dead ends.  Let me make this less abstract and let's see what
 this is about, why it matters, and why GATs won't (necessarily) help this
@@ -66,7 +66,7 @@ when reading from a database layer or in some runtime reflection situations
 (serialization libraries, template engines that juggle with different types at
 runtime and so forth).
 
-Imagine we have an abstract value type such as [serde_json::Value](https://docs.rs/serde_json/latest/serde_json/enum.Value.html) which can contain
+Imagine we have an abstract value type such as [serde_json::Value][serdejson-value] which can contain
 one of multiple different types.  For simplicity reasons let's pretend there are
 only two values in there:
 
@@ -108,11 +108,11 @@ is that `as_str` is not always able to borrow into the value.  This should be ob
 as not all values are strings.  Even if one were willing to emulate this sort of behavior,
 it's very tricky to stringify the value on demand out of a borrowing function
 such as `as_str` as there is no mutable place to put this value.  (One could use something
-like [memo-map](https://docs.rs/memo-map/latest/memo_map/) for some specific cases)
+like [memo-map][memo-map] for some specific cases)
 
 The above problem is pretty common in Rust.  One wants to leverage borrowing when possible,
 and only fall back to some form of transformation or clone when necessary.  There is a
-utility type in the standard library called [Cow](https://doc.rust-lang.org/std/borrow/enum.Cow.html) (Clone on Write) which
+utility type in the standard library called [Cow][cow] (Clone on Write) which
 can be used for this purpose.
 
 ```rust
@@ -300,7 +300,7 @@ T: for<'a> TryConvertValue<'a>,
 ```
 
 This really says that it's defined for all `T` for which `TryConvertValue<'a>` holds
-for all lifetimes.  Rust calls this [universally quantified](https://rustc-dev-guide.rust-lang.org/appendix/background.html#quantified).  It also means
+for all lifetimes.  Rust calls this [universally quantified][universally-quantified].  It also means
 that while Rust monomorphizes the function (that means it creates one instance per typed passed)
 it does not monomorphize based on lifetimes.  This means the function has the same body no matter
 if a static or any other lifetime is passed in.  Unfortunately the above bound cannot be satisfied
@@ -429,7 +429,7 @@ note: required by a bound in `BoxedCallback::new`
 Why that is I cannot tell.  I was unable at least to find something in the changelog that would obviously
 point to some changes here.
 
-You can [play with the complete example on play.rust-lang.org](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=c6996d652a14b9ce3d180e95c2888b61).
+You can [play with the complete example on play.rust-lang.org][play-with-the-complete].
 
 ## Why and What Now?
 
@@ -446,7 +446,7 @@ but it's completely failing here.
 
 For me the interesting story here is that when I went out to originally write this post, I did
 not think this was solvable.  I tried a plenty of times.  I was generally aware I could build a
-solution that requires excessive amounts of generated code [based on the solution by @quinedotfrom the forums](https://users.rust-lang.org/t/problems-matching-up-lifetimes-between-various-traits-and-closure-parameters/71994/7)
+solution that requires excessive amounts of generated code [based on the solution by @quinedotfrom the forums][based-on-the-solution]
 for a similar issue in gtk-rs.  However even with that, it turned out quite complex and tedious
 and inapplicable for my problem.
 
@@ -459,11 +459,11 @@ Rust compilers when held the wrong way.  A lot of this advanced level of hackery
 kinds of weird edge cases and it's never quite clear if what ends up compiling was actually
 intended to do so, and if what doesn't compile really shouldn't compile.  As an example some
 of the intended changes to the compiler involving this kinds of stuff is on hold, because the
-[change would break wasm-bindgen](https://github.com/rust-lang/rust/issues/56105).
+[change would break wasm-bindgen][change-would-break-wasm].
 
 But it's not just third party libraries that are noticing limitations in expressiveness
 involving lifetimes and hacks are creeping in.  The standard library is also starting to
-notice that.  The new [thread::scope also involves some advanced black magic](https://github.com/rust-lang/rust/issues/93203#issuecomment-1041879025).  And when you
+notice that.  The new [thread::scope also involves some advanced black magic][thread-scope-also-involves].  And when you
 end up googling for the error messages or related error messages from the compiler, you run
 into many confused users that encountered similar error messages via normal looking futures
 and async/await.  The hidden transformations the compiler is generating, behind the scenes
@@ -482,24 +482,24 @@ I left so confused that I'm not even sure if my attempt of explaining it here is
 correct.  Instead I would like to point you towards some discussions involving
 this problem if you are curious about the nitty-gritty bits:
 
-- Rust issue about [HRTBs "implementation is not general enough", but is](https://github.com/rust-lang/rust/issues/70263) is an issue in the Rust bug tracker
+- Rust issue about [HRTBs "implementation is not general enough", but is][hrtbs-implementation-is-not] is an issue in the Rust bug tracker
 which has some discussion about a related problem.  It also shows quite a few workarounds
 which only work in some cases and some of these workarounds almost look like bugs in their
 own way.
 
-- There is a Rust RFC to [Allow using for<'a> syntax when declaring closures](https://github.com/rust-lang/rfcs/pull/3216).  I'm also not sure if this would solve
+- There is a Rust RFC to [Allow using for<'a> syntax when declaring closures][allow-using-for-syntax].  I'm also not sure if this would solve
 my particular problem but it has a lot discussion about very related issues and also about
 how it affects `async` blocks.
 
 - There is also another RFC with very little activity or participation for
-[Extended HRTBs](https://github.com/rust-lang/rfcs/pull/3261) which again tries to make
+[Extended HRTBs][extended-hrtbs] which again tries to make
 some stabs at solving issues related to type system restrictions today.
 
 - One of the most eye opening texts related to this entire family of issues is the
-explanation of [Early and Late Bound Variables](https://rustc-dev-guide.rust-lang.org/early-late-bound.html)
+explanation of [Early and Late Bound Variables][early-and-late-bound]
 in the Rust compiler.  It explains a bit how rust substitues generics.
 
-- A [forum thread where @quinedot explains](https://users.rust-lang.org/t/problems-matching-up-lifetimes-between-various-traits-and-closure-parameters/71994/7)
+- A [forum thread where @quinedot explains][based-on-the-solution]
 how to implement signal callbacks for `gtk-rs` that have exactly the same issue as
 outlined in this blog post.  This together with another post I have since lost to my
 browser history provided some path with a GAT like solution that however ultimately
@@ -513,7 +513,7 @@ recommend not to try to do: **do not abstact over borrows and ownership if funct
 (unless you really know what you are doing).
 
 If you want to to around with it, you can find a full implementation of this
-post's code [on play.rust-lang.org](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=c6996d652a14b9ce3d180e95c2888b61).
+post's code [on play.rust-lang.org][play-with-the-complete].
 
 ---
 
@@ -526,7 +526,22 @@ trivially solvable as pointed out by [dtolay on reddit](https://www.reddit.com/r
 which is why I unpublished the first version of this post.
 
 Also a big thank you goes to quinedot on rust-lang users who [helped me understand the problem
-better](https://users.rust-lang.org/t/problems-matching-up-lifetimes-between-various-traits-and-closure-parameters/71994/7)
+better][based-on-the-solution]
 and provided solutions that helped me move further.
 
 </small>
+
+[i-wrote-about]: https://lucumr.pocoo.org/2018/3/31/you-cant-rust-that/
+[gats]: https://rust-lang.github.io/rfcs/1598-generic_associated_types.html
+[serdejson-value]: https://docs.rs/serde_json/latest/serde_json/enum.Value.html
+[memo-map]: https://docs.rs/memo-map/latest/memo_map/
+[cow]: https://doc.rust-lang.org/std/borrow/enum.Cow.html
+[universally-quantified]: https://rustc-dev-guide.rust-lang.org/appendix/background.html#quantified
+[play-with-the-complete]: https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=c6996d652a14b9ce3d180e95c2888b61
+[based-on-the-solution]: https://users.rust-lang.org/t/problems-matching-up-lifetimes-between-various-traits-and-closure-parameters/71994/7
+[change-would-break-wasm]: https://github.com/rust-lang/rust/issues/56105
+[thread-scope-also-involves]: https://github.com/rust-lang/rust/issues/93203#issuecomment-1041879025
+[hrtbs-implementation-is-not]: https://github.com/rust-lang/rust/issues/70263
+[allow-using-for-syntax]: https://github.com/rust-lang/rfcs/pull/3216
+[extended-hrtbs]: https://github.com/rust-lang/rfcs/pull/3261
+[early-and-late-bound]: https://rustc-dev-guide.rust-lang.org/early-late-bound.html

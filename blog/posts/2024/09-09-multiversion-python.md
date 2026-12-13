@@ -22,7 +22,7 @@ facets:
 
 # Multiversion Python Thoughts
 
-Now that [uv](https://docs.astral.sh/uv/) is rapidly advancing I have
+Now that [uv][uv] is rapidly advancing I have
 started to dive back into making multi-version imports for Python work.
 The goal here is to enable multiple resolutions from the solver in uv so
 that two incompatible versions of a library can be installed and used
@@ -60,7 +60,7 @@ is also set to `'foo'` which marks it as package.
 packages at one point and are now mostly called "projects".  Within
 Python however they are not called Projects but "distribution packages".
 For instance this is what you see when you try to use the
-[importlib.metadata](https://docs.python.org/3/library/importlib.metadata.html)
+[importlib.metadata][importlib-metadata]
 API.  For now I will just call this a "distribution".
 
 Note that a distribution can ship both modules and multiple at once.  You
@@ -317,3 +317,6 @@ because people patch around in `sys.modules`.  Interestingly enough
 `sys.modules` can be manipulated but it can't be replaced.  This might
 make it possible to replace that dictionary with some more magical
 dictionary in future versions of Python potentially.
+
+[uv]: https://docs.astral.sh/uv/
+[importlib-metadata]: https://docs.python.org/3/library/importlib.metadata.html

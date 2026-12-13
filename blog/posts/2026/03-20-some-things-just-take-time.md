@@ -54,7 +54,7 @@ But there are things where speed is actively harmful, where the friction exists
 for a reason.  Compliance is one of those cases.  There's a strong desire to
 eliminate everything that processes like SOC2 require, and an entire industry of
 turnkey solutions has sprung up to help —
-[Delve](https://substack.com/home/post/p-191342187) just being one example,
+[Delve][delve] just being one example,
 there are more.
 
 There's a feeling that all the things that create friction in your life should
@@ -136,6 +136,9 @@ I value most — the projects, the relationships, the communities — are all
 things that took years to become what they are.  No tool, no matter how fast,
 was going to get them there sooner.
 
-We recently [planted a new tree](https://earendil.com/) with Colin.  I want it
+We recently [planted a new tree][planted-a-new-tree] with Colin.  I want it
 to grow into a large one.  I know that's going to take time, and I'm not in a
 rush.
+
+[delve]: https://substack.com/home/post/p-191342187
+[planted-a-new-tree]: https://earendil.com/

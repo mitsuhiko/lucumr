@@ -24,7 +24,7 @@ facets:
 # Diversity in Technology and Open Source
 
 It's a topic I generally do not talk much about but a recent [Wired
-Article](https://www.wired.com/2017/06/diversity-open-source-even-worse-tech-overall/)
+Article][wired-article]
 made me think about finally writing down my thoughts on this topic.  The
 title of that article was "Diversity in Open Source Is Even Worse Than in
 Tech Overall" and that is undoubtedly true.
@@ -96,3 +96,5 @@ developer community is.  It's not unfair to try to artificially bring
 balance a conference because the fact that the community is this
 imbalanced to that extend is a problem that needs fixing and will not fix
 itself naturally.
+
+[wired-article]: https://www.wired.com/2017/06/diversity-open-source-even-worse-tech-overall/

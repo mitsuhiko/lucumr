@@ -34,7 +34,7 @@ quite different now.  This article in itself was a victim of the author
 being confused by the rules surrounding unsafe.  It has since been changed
 with an alternative example that better explains the pitfalls.  A thank
 you goes to eddyb who
-[pointed out my mistakes on reddit](https://www.reddit.com/r/rust/comments/sg6pp5/uninitialized_memory_unsafe_rust_is_too_hard/).
+[pointed out my mistakes on reddit][pointed-out-my-mistakes].
 
 I made the case on Twitter a few days ago that writing unsafe Rust is
 harder than C or C++, so I figured it might be good to explain what I mean
@@ -205,7 +205,7 @@ addr_of_mut!((*role).name).write("basic".to_string());
 
 Are we okay now?  Remember how we used a regular struct?  If we read the
 documentation we learn that there are no guarantees of such a struct at
-all.  It turns out that despite what [the documentation currently says](https://github.com/rust-lang/reference/issues/1151) we can rely on
+all.  It turns out that despite what [the documentation currently says][documentation-currently-says] we can rely on
 fields being aligned.  If however we were dealing with `#[repr(packed)]`
 we would have to use `write_unaligned` instead which is legal if Rust were
 to pick for a member of the struct to be unaligned.  So this could be the
@@ -278,7 +278,7 @@ Over the last few years it seem to have happened that the Rust developers
 has made writing unsafe Rust harder in practice and the rules are so
 complex now that it's very hard to understand for a casual programmer and
 the documentation surrounding it can be easily misinterpreted.  An
-[earlier version of this article](https://github.com/mitsuhiko/lucumr/blob/48440d3cf151f0d774bc9ad62f903034ca2b30ff/2022/1/30/unsafe-rust.rst)
+[earlier version of this article][earlier-version-of-this]
 for instance assumed that some uses of `addr_of_mut!` were necessary that
 really were not.  And that article got quite a few shares overlooking this
 before someone pointed that mistake out!
@@ -299,3 +299,7 @@ wrong.
 Making unsafe more ergonomic is a hard problem for sure but it might be
 worth addressing.  Because one thing is clear: people won't be stopping
 writing unsafe code any time soon.
+
+[pointed-out-my-mistakes]: https://www.reddit.com/r/rust/comments/sg6pp5/uninitialized_memory_unsafe_rust_is_too_hard/
+[documentation-currently-says]: https://github.com/rust-lang/reference/issues/1151
+[earlier-version-of-this]: https://github.com/mitsuhiko/lucumr/blob/48440d3cf151f0d774bc9ad62f903034ca2b30ff/2022/1/30/unsafe-rust.rst

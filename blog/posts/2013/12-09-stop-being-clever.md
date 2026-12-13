@@ -24,7 +24,7 @@ facets:
 # Stop Being Cute and Clever
 
 The last few days I spent a bit of my spare time on making a [world time
-scheduler](http://timesched.pocoo.org/).  Some of you might recognize
+scheduler][world-time-scheduler].  Some of you might recognize
 the concept from another website.  The idea was quite simple: build a
 clone of worldtime buddy and explore working with third party AngularJS
 directives and a few JavaScript libraries and try to reuse as much as
@@ -92,7 +92,7 @@ the time is wasted.  Quite quickly I found a whole bunch of stuff in
 typeahead that was just overly weird.
 
 The slowness was relatively quickly found: an epic [misuse of data
-structures](https://github.com/twitter/typeahead.js/blob/6e641d30d9e1b75b017e9ed1127b7a882f004488/src/dataset.js#L177)
+structures][misuse-of-data-structures]
 and a weird algorithm.  The whole way of how the library finds matches is
 pretty bizarre and includes such amazing things as going over a list of
 strings and then checking for each of those strings if it's contained
@@ -437,7 +437,7 @@ group of developers rediscovered years of prior experience in very painful
 ways.  There was a group mentality where one person copied the next
 person's code and did not think much about how it works.  I remember
 how plugin systems were just crazy talk and the common way for
-extensibility for PHP applications were [mod files](https://www.phpbb.com/kb/article/how-to-install-mods/).  Some misguided
+extensibility for PHP applications were [mod files][mod-files].  Some misguided
 fool started that way and all the sudden everybody did it.  I'm pretty
 sure that's exactly how we ended up with register globals everywhere,
 weird manual SQL escaping (if there was escaping at all), the whole
@@ -477,3 +477,7 @@ instead of classes.  Now nobody talks much about that any more.
 
 I just hope it will take the JavaScript community less time to adjust than
 others before them.
+
+[world-time-scheduler]: http://timesched.pocoo.org/
+[misuse-of-data-structures]: https://github.com/twitter/typeahead.js/blob/6e641d30d9e1b75b017e9ed1127b7a882f004488/src/dataset.js#L177
+[mod-files]: https://www.phpbb.com/kb/article/how-to-install-mods/

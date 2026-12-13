@@ -110,7 +110,7 @@ different companies to build a meaningful career.  Those things can be
 hugely beneficial, don't get me wrong, but you can do more with less too.
 When you focus on taking one step at a time, choosing the best option
 available to you in that moment you can accomplish great things.  Feel
-free to look to others for inspiration, but [do not to compare](/2023/2/9/everybody-is-complex/) what they have versus what you don't.
+free to look to others for inspiration, but [do not to compare][do-not-to-compare] what they have versus what you don't.
 Nothing good will come from that.  Everyone's journey is unique, shaped by
 the opportunities they encounter and the paths they decide to follow.
 Value grows not with the breadth of options explored but with the depth of
@@ -229,3 +229,5 @@ about being present and committing to the things that matter.  This is
 also what I'm passing on to my children.  Whatever your journey may look
 like, I hope you find joy, purpose, and the courage to commit fully to it
 and that you found something useful in my writings.
+
+[do-not-to-compare]: /2023/2/9/everybody-is-complex/

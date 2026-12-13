@@ -23,7 +23,7 @@ facets:
 
 # The End of Safe Harbor and a Scary Path Forward
 
-In the Austrian internets [the news about the end of the safe harbor act](http://www.politico.eu/wp-content/uploads/2015/10/schrems-judgment.pdf)
+In the Austrian internets [the news about the end of the safe harbor act][news-about-the-end]
 has been universally welcomed it seems.  Especially from non technical
 folks that see this as a big win for their privacy.  Surprisingly many
 technical people also welcomed this ruling.  And hey, if Snowden says
@@ -249,3 +249,5 @@ really have to pick up the shards are small scale companies which are
 already overwhelmed by all the prior rules.
 
 Today does not seem to be a good day for small cloud service providers.
+
+[news-about-the-end]: http://www.politico.eu/wp-content/uploads/2015/10/schrems-judgment.pdf

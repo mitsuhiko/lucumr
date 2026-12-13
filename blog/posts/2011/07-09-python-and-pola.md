@@ -30,7 +30,7 @@ something matches the common patterns it's "pythonic" if it's not, it's
 deemed "unpythonic".  Most aspects of the language itself are designed to
 not surprise you if you use them in case there would be more than one
 possible behavior.  This is what many people refer to the [Principle of
-Least Astonishment](http://en.wikipedia.org/wiki/Principle_of_least_astonishment)).  In my
+Least Astonishment][principle-of-least-astonishment]).  In my
 mind there are only a handful exceptions to that rule in the language
 design which I will cover here as well.
 
@@ -358,3 +358,5 @@ product of an amazing language design and decision-making.
 And with Python 3 a lot of stuff that was learned was improved.  And I
 can only assume it was also learned that making backwards incompatible
 releases can be managed at least slightly better. ;-)
+
+[principle-of-least-astonishment]: http://en.wikipedia.org/wiki/Principle_of_least_astonishment

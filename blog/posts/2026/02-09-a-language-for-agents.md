@@ -264,14 +264,14 @@ generation was a good way to have less code to write.  Since that is less of a
 concern now, we should aim for languages with less dependence on macros.
 
 There's a separate question about generics and
-[comptime](https://zig.guide/language-basics/comptime/).  I think they fare
+[comptime][comptime].  I think they fare
 somewhat better because they mostly generate the same structure with different
 placeholders and it's much easier for an agent to understand that.
 
 ### Re-Exports and Barrel Files
 
 Related to greppability: agents often struggle to understand [barrel
-files](https://tkdodo.eu/blog/please-stop-using-barrel-files) and they don't
+files][barrel-files] and they don't
 like them.  Not being able to quickly figure out where a class or function comes
 from leads to imports from the wrong place, or missing things entirely and
 wasting context by reading too many files.  A one-to-one mapping from where
@@ -312,7 +312,7 @@ In an ideal world the agent has one command, that lints and compiles and it
 tells the agent if all worked out fine.  Maybe another command to run all tests
 that need running.  In practice most environments don't work like this.  For
 instance in TypeScript you can often run the code even [though it fails
-type checks](/2025/8/4/shitty-types/).  That can gaslight the agent.  Likewise
+type checks][though-it-fails-type].  That can gaslight the agent.  Likewise
 different bundler setups can cause one thing to succeed just for a slightly
 different setup in CI to fail later.  The more uniform the tooling the better.
 
@@ -342,5 +342,10 @@ pointless things instead of hard facts.
 Now though, we are slowly getting to the point where facts matter more, because
 you can actually measure what works by seeing how well agents perform with it.
 No human wants to be subject to surveys, but [agents don't
-care](/2025/6/17/measuring/).  We can see how successful they are and where they
+care][agents-don-t-care].  We can see how successful they are and where they
 are struggling.
+
+[comptime]: https://zig.guide/language-basics/comptime/
+[barrel-files]: https://tkdodo.eu/blog/please-stop-using-barrel-files
+[though-it-fails-type]: /2025/8/4/shitty-types/
+[agents-don-t-care]: /2025/6/17/measuring/

@@ -23,14 +23,14 @@ facets:
 # FSL: A License For the Bazaar, Not the Cathedral
 
 Sentry relicensed under a new license, called the [Functional Source
-License (FSL)](https://fsl.software/).  Like the BUSL it replaces,
+License (FSL)][functional-source-license-fsl].  Like the BUSL it replaces,
 It's not an Open Source license by the OSI definition, but it comes with
 an irrevocable grant: after two years it turns into an Apache 2.0 licensed
 artifact (or MIT for the alternative form).  It's the response to a lot of
-feedback we have received about our previous use of the [BUSL](https://spdx.org/licenses/BUSL-1.1.html).  You can read all about
+feedback we have received about our previous use of the [BUSL][busl].  You can read all about
 the switch to FSL
-in the [Announcement Blog Post](https://blog.sentry.io/introducing-the-functional-source-license-freedom-without-free-riding/).  (You can also find my original thoughts on [the use
-of the BUSL here](/2019/11/4/open-source-and-saas/).)
+in the [Announcement Blog Post][announcement-blog-post].  (You can also find my original thoughts on [the use
+of the BUSL here][use-of-the-busl].)
 
 I believe this license to be closer to Open Source than what we had
 before.
@@ -56,7 +56,7 @@ and approaches (aptly symbolized by the Linux archive sites, who'd take
 submissions from anyone) out of which a coherent and stable system could
 seemingly emerge only by a succession of miracles.
 >
-Eric Steven Raymond, [The Cathedral and the Bazaar](http://www.catb.org/~esr/writings/cathedral-bazaar/cathedral-bazaar/index.html).
+Eric Steven Raymond, [The Cathedral and the Bazaar][cathedral-and-the-bazaar].
 
 Today the Cathedral approach in Open Source is very uncommon.  The Linux
 project has not only promoted building in the open, Linus himself has
@@ -69,7 +69,7 @@ There is a second change that gradually happened over the last 20 years:
 SaaS.  Software licenses really regulate the distribution of source code
 and binaries, but they don't have a lever over what happens with the
 software once you have it in your hands.  That causes a new challenge
-which is commonly described as the [Free-rider problem](https://en.wikipedia.org/wiki/Free-rider_problem) in economics as an
+which is commonly described as the [Free-rider problem][free-rider-problem] in economics as an
 example of a market failure:
 
 > In the social sciences, the free-rider problem is a type of market
@@ -142,3 +142,10 @@ source.  Where forks were limited to starting with the public tarballs of
 some software that only appeared at irregular intervals.  Maybe if one
 considers that development model, the FSL doesn't look quite as foreign
 and restrictive.
+
+[functional-source-license-fsl]: https://fsl.software/
+[busl]: https://spdx.org/licenses/BUSL-1.1.html
+[announcement-blog-post]: https://blog.sentry.io/introducing-the-functional-source-license-freedom-without-free-riding/
+[use-of-the-busl]: /2019/11/4/open-source-and-saas/
+[cathedral-and-the-bazaar]: http://www.catb.org/~esr/writings/cathedral-bazaar/cathedral-bazaar/index.html
+[free-rider-problem]: https://en.wikipedia.org/wiki/Free-rider_problem

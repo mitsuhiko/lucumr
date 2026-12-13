@@ -29,7 +29,7 @@ facets:
 
 Over the last months I have watched more and more people build something on top
 of coding agents that feels meaningfully different from just using a coding
-agent.  Some of this happens on top of [Pi](https://pi.dev/) which is cool to
+agent.  Some of this happens on top of [Pi][pi] which is cool to
 see for sure!  The pattern is the same everywhere though: work is put into a
 queue of sorts, a machine picks it up, attempts it, stops, and then some harness
 decides whether that was actually the end.
@@ -46,7 +46,7 @@ tool, incorporates the result, calls another tool, reads a file, edits a file,
 runs tests, and eventually produces some answer.  That loop is one we have been
 quite familiar with for a long time.  The other loop is the harness level loop:
 the loop outside the agent loop.  That loop is also [not
-new](https://ghuntley.com/ralph/).  We have been doing versions of this since
+new][not-new].  We have been doing versions of this since
 early Claude Code days, but that loop is becoming ever more present in agentic
 engineering and in recent weeks it has started to dominate the Twitter
 discourse.
@@ -80,7 +80,7 @@ loop.
 
 Furthermore it's well understood that models tend to observe some local failure
 and add a local defense.  [Karpathy
-mentioned](https://x.com/karpathy/status/1976082963382272334) how they are
+mentioned][karpathy-mentioned] how they are
 "mortally terrified of exceptions".  In systems with important invariants,
 especially persisted data formats or core infrastructure, the right fix is not
 "handle every malformed case."  The right fix is to make the malformed case
@@ -104,9 +104,9 @@ work because it already works astonishingly well in some domains.
 Porting code one of them.  There are already impressive examples of large
 automatic porting efforts, including the reported work around moving parts of
 [Bun from Zig to
-Rust](https://ziggit.dev/t/bun-is-being-ported-from-zig-to-rust/15330).  I have
+Rust][bun-from-zig-to].  I have
 used it with success myself [to port MiniJinja to
-Go](/2026/1/14/minijinja-go-port/).  Performance explorations are another case
+Go][to-port-minijinja-to].  Performance explorations are another case
 where this works beautifully.  A machine can try experiments, benchmark them,
 discard failures, and keep searching.  Security scanning fits naturally too and
 so does almost any type of research: asking a system to explore a complex
@@ -197,7 +197,7 @@ volume that makes it almost impossible to deal with unless you yourself throw a
 machine at the problem.
 
 Daniel Stenberg's post about curl's [summer of
-bliss](https://daniel.haxx.se/blog/2026/06/15/curl-summer-of-bliss/) is a good
+bliss][summer-of-bliss] is a good
 example of the pressure maintainers are already under.  As far as I know, AI
 does not play a tremendous role in the core development of curl today.  Yet
 despite all of this, maintainers are overwhelmed by reports, most of which are
@@ -303,3 +303,10 @@ loop because clearly we will.  Maybe the question is that in a future of loops,
 how do we don't abdicate judgment, how we can retain rules of good engineering,
 how we can ensure that responsible human can continue to supervise, how we need
 to re-think how we architect code to retain sanity along the way.
+
+[pi]: https://pi.dev/
+[not-new]: https://ghuntley.com/ralph/
+[karpathy-mentioned]: https://x.com/karpathy/status/1976082963382272334
+[bun-from-zig-to]: https://ziggit.dev/t/bun-is-being-ported-from-zig-to-rust/15330
+[to-port-minijinja-to]: /2026/1/14/minijinja-go-port/
+[summer-of-bliss]: https://daniel.haxx.se/blog/2026/06/15/curl-summer-of-bliss/

@@ -33,13 +33,13 @@ Duplicate implicit target name: "fireteam".
 
 In November of 2011 Steve Gaffney from Splash Damage sent me a mail out of
 the blue if I was interested in a Skype call about their new venture.  A
-month and a half later I was working for the [Splash Damage](http://splashdamage.com/) offspring [Fireteam](http://fireteam.net/).
+month and a half later I was working for the [Splash Damage][splash-damage] offspring [Fireteam][fireteam].
 The first two months from home, then I relocated to London.  I can't
 stress how much fun that last year with Fireteam has been.
 
 It all turned out massively differently than expected but that was half
 the fun.  While we're technically a separate company but we work very
-closely together with both Splash Damage and [WarChest](http://www.warchest.com/) and share the same office space.  Without
+closely together with both Splash Damage and [WarChest][warchest] and share the same office space.  Without
 doubt I have learned more in the last year than in the last four combined
 because of that.  Splash Damage / Fireteam / WarChest is a great
 environment for that in general because there is such a diverse bunch of
@@ -49,7 +49,7 @@ professions working together which gives you a ton of insight into new
 areas.  We're certainly not flawless but so far I am tremendously enjoying
 the environment.
 
-Splash Damage's first iOS game [RAD Soldiers](http://www.warchest.com/games/radsoldiers) launched properly in
+Splash Damage's first iOS game [RAD Soldiers][rad-soldiers] launched properly in
 December and also promptly got an Apple feature.  That definitely kept us
 all busy during Christmas time since it's using our stuff for the network
 infrastructure.
@@ -70,7 +70,7 @@ learning from mistakes.  It has not gone unnoticed that I contributed less
 to my Open Source project over the course of the last year than I did
 before.  A lot of that has to do with the fact that I based all of what I
 did on Python and my own stuff and never really thought outside of the
-box.  I'm still enjoying using Python and [Flask](http://flask.pocoo.org/) tremendously but I also being more in contact
+box.  I'm still enjoying using Python and [Flask][flask] tremendously but I also being more in contact
 with other things.
 
 Fireteam has a very different approach to system architecture and I
@@ -102,3 +102,9 @@ I will improve upon that.  I definitely felt bad for being elected as PSF
 member and not having done much for public Python work last year.
 
 Thanks everybody!
+
+[splash-damage]: http://splashdamage.com/
+[fireteam]: http://fireteam.net/
+[warchest]: http://www.warchest.com/
+[rad-soldiers]: http://www.warchest.com/games/radsoldiers
+[flask]: http://flask.pocoo.org/

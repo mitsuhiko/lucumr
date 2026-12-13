@@ -36,7 +36,7 @@ and bytes.
 Since I have to maintain lots of code that deals exactly with the path
 between Unicode and bytes this regression from 2 to 3 has caused me lots
 of grief.  Especially when I see slides by core Python maintainers about
-how I should [trust them that 3.3 is better than 2.7](https://speakerdeck.com/pyconslides/python-3-dot-3-trust-me-its-better-than-python-2-dot-7-by-dr-brett-cannon) makes me more than angry.
+how I should [trust them that 3.3 is better than 2.7][trust-them-that-3] makes me more than angry.
 
 ## The Text Model
 
@@ -296,7 +296,7 @@ strings.
 
 Python's own version control system is still not on Python 3 because for
 years now because the Python team does not [bring back string
-formatting for bytes](http://bugs.python.org/issue3982).
+formatting for bytes][bring-back-string-formatting].
 
 This is getting ridiculous now though, because it turned out that the
 model chosen for Python 3 just does not work in reality.  For instance in
@@ -324,7 +324,7 @@ ParseResultBytes(scheme=b'http', netloc=b'www.google.com',
 
 Looks similar?  Not at all, because they are made of different types.  One
 is a tuple of strings, the other is more like a tuple of arrays of
-integers.  I have [written about this before](../../../../2013/7/2/the-updated-guide-to-unicode/) already and it
+integers.  I have [written about this before][written-about-this-before] already and it
 still pains me.  It makes writing code for Python incredibly frustrating
 now or hugely inefficient because you need to go through multiple encode
 and decode steps.  Aside from that, it's really hard to write fully
@@ -347,7 +347,7 @@ My favourite example now is the file streams which like before are either
 text or bytes, but there is no way to reliably figure out which one is
 which.  The trick which I helped to popularize is to read zero bytes from
 the stream to figure out of which type it is.  Unfortunately those
-workarounds [don't work reliably either](http://bugs.python.org/issue20007).  For instance passing a urllib
+workarounds [don't work reliably either][don-t-work-reliably].  For instance passing a urllib
 request object to Flask's JSON parse function breaks on Python 3 but works
 on Python 2 as a result of this:
 
@@ -380,7 +380,7 @@ are genuinely cool could just as well work on Python 2 as well.  Things
 like `yield from`, `nonlocal`, SNI SSL support etc.)
 
 In light of [only about 3% of all Python developers using Python 3
-properly](http://alexgaynor.net/2014/jan/03/pypi-download-statistics/)
+properly][only-about-3-of]
 and developers proudly declaring on Twitter that "the migration is going
 as planned" I got so incredibly frustrated that I nearly published an
 multi page rant about my experience with Python 3 and how we should kill
@@ -393,3 +393,9 @@ painful, it's also wrong in light of the many regressions.  With people
 starting to discuss Python 2.8, Stackless Python preparing a new release
 with new features and these bad usage numbers, I don't know what failure
 is, if not that.
+
+[trust-them-that-3]: https://speakerdeck.com/pyconslides/python-3-dot-3-trust-me-its-better-than-python-2-dot-7-by-dr-brett-cannon
+[bring-back-string-formatting]: http://bugs.python.org/issue3982
+[written-about-this-before]: ../../../../2013/7/2/the-updated-guide-to-unicode/
+[don-t-work-reliably]: http://bugs.python.org/issue20007
+[only-about-3-of]: http://alexgaynor.net/2014/jan/03/pypi-download-statistics/

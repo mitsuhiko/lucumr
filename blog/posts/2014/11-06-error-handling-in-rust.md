@@ -24,7 +24,7 @@ facets:
 # Improved Error Handling in Rust
 
 Rust just got a huge update: it landed multidispatch and the [FromError
-trait](https://github.com/rust-lang/rfcs/blob/master/text/0201-error-chaining.md).
+trait][fromerror-trait].
 The combination of both of those things improves error handling in Rust
 significantly.  The change is in fact so significant that you can expect
 many APIs to change greatly in the upcoming weeks.
@@ -38,7 +38,7 @@ works from this moment forward and why.
 
 ## The Problem
 
-I have [written about this problem a bit before](/2014/10/16/on-error-handling/) but in essence the core issue with
+I have [written about this problem a bit before][written-about-this-problem] but in essence the core issue with
 error handling is that possible errors become part of your API contract.
 This means that if you modify the implementation of your function, any new
 error case you introduce, modifies your contract to your caller ever so
@@ -487,9 +487,14 @@ some experimentation in external crates and with custom macros to see
 where error handling could go from here.
 
 To be a good citizen in the Rust world I changed all my example code in
-[the redis-rs documentation](http://mitsuhiko.github.io/redis-rs/redis/)
+[the redis-rs documentation][redis-rs-documentation]
 to use `try!` instead of `unwrap` and it looks pretty good.
 
-I do have some hopes that [fail! will make it into the stdlib](https://github.com/rust-lang/rfcs/issues/434) but it's so easy to write
+I do have some hopes that [fail! will make it into the stdlib][fail-will-make-it] but it's so easy to write
 yourself that I expect that macro to pop up in many places.  Not having it
 in the language will not be the end of the world.
+
+[fromerror-trait]: https://github.com/rust-lang/rfcs/blob/master/text/0201-error-chaining.md
+[written-about-this-problem]: /2014/10/16/on-error-handling/
+[redis-rs-documentation]: http://mitsuhiko.github.io/redis-rs/redis/
+[fail-will-make-it]: https://github.com/rust-lang/rfcs/issues/434

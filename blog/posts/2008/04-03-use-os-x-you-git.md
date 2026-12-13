@@ -23,9 +23,9 @@ facets:
 
 # Use OS X you Git!
 
-[So rails is ditching trac and subversion](http://weblog.rubyonrails.org/2008/4/2/rails-is-moving-from-svn-to-git)
-in favour of git and [lighthouse](http://www.lighthouseapp.com/).
-Additionally they won't host git themselves but rely on [github](http://github.com/). Keeping in mind that the preferred development
+[So rails is ditching trac and subversion][so-rails-is-ditching]
+in favour of git and [lighthouse][lighthouse].
+Additionally they won't host git themselves but rely on [github][github]. Keeping in mind that the preferred development
 environment called OS X + TextMate, rails is now kneedeep in closed
 source land. Something I could care less about as I'm thankfully not
 using rails or any rails powered application. But what hit me was the
@@ -34,7 +34,7 @@ pissed of Windows users left. Gosh, they still exist!
 
 David "Fuck You" Hansson could really care less as he stated in the past
 ["that he would have a hard time hiring a programmer who was still on
-Windows"](http://www.loudthinking.com/arc/000433.html). Skimming
+Windows"][that-he-would-have]. Skimming
 through the blog you can see enough mac users telling the windows crowd
 to switch and I think you can nowhere find as many mac users as in the
 rails community. He really did a great job converting proprietary
@@ -58,7 +58,7 @@ too.
 Yeah stupid folks. Why in god's name are you still using windows, that
 proprietary crap from redmond. DDH your Führer already told you to use
 OS X, do so and don't ask questions. Interestingly though is that Linus
-himself [is not that happy of OS X](http://kerneltrap.org/mailarchive/git/2008/1/23/592628) (the link
+himself [is not that happy of OS X][is-not-that-happy] (the link
 goes to another post, I was refering to the reply, but that one is good
 too) as their filesystem handling is beyond broken, at least for git's
 requirements.
@@ -217,7 +217,14 @@ HIG linux on the desktop is on the best way to become the most sucking
 operating system on the desktop for the regular user. But for
 developers? A good choice!
 
-So let's conclude: [every OS sucks](http://video.google.com/videoplay?docid=2514730680283477734). And OS
+So let's conclude: [every OS sucks][every-os-sucks]. And OS
 X is no exception. So don't judge users by their prefered operating
 system / desktop environment. And don't tell them to use something else
 just because you're too lazy to adapt.
+
+[so-rails-is-ditching]: http://weblog.rubyonrails.org/2008/4/2/rails-is-moving-from-svn-to-git
+[lighthouse]: http://www.lighthouseapp.com/
+[github]: http://github.com/
+[that-he-would-have]: http://www.loudthinking.com/arc/000433.html
+[is-not-that-happy]: http://kerneltrap.org/mailarchive/git/2008/1/23/592628
+[every-os-sucks]: http://video.google.com/videoplay?docid=2514730680283477734

@@ -26,7 +26,7 @@ Today I'm very happy to share that Mario Zechner is joining <a
 href="https://earendil.com/">Earendil</a>.
 
 First things first: I think you should [read Mario's
-post](https://mariozechner.at/posts/2026-04-08-ive-sold-out/).  This is his news
+post][read-mario-s-post].  This is his news
 more than it is ours, and he tells his side of it better than I could.  What I
 want to do here is add a more personal note about why this matters so much to
 me, how the last months led us here, and why I am so excited to have him on
@@ -101,6 +101,9 @@ to say soon about how we think about Pi's future and its relationship to Lefos,
 but the short version is simple: we want Pi to continue to exist as a
 high-quality, open, extensible piece of software, and we want to invest in
 making that future real.  As for our thoughts of Pi's license, [read more
-here](https://rfc.earendil.com/0015/) and our <a
+here][read-more-here] and our <a
   href="https://earendil.com/posts/announcement-reflection/">company post
  here</a>.
+
+[read-mario-s-post]: https://mariozechner.at/posts/2026-04-08-ive-sold-out/
+[read-more-here]: https://rfc.earendil.com/0015/

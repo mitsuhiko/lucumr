@@ -22,7 +22,7 @@ facets:
 
 # Rust Any Part 3: Finally we have Upcasts
 
-Three years ago I shared the [As-Any Hack](/2022/1/7/as-any-hack/) on
+Three years ago I shared the [As-Any Hack][as-any-hack] on
 this blog.  That hack is a way to get upcasting to supertraits working on
 stable Rust.  To refresh your memory, the goal was to make something like
 this work:
@@ -72,7 +72,7 @@ At the time of writing, this fix is in the beta channel, but stable
 release is just around the corner.  That means a lot of old hacks can
 finally be retired.  At least once your MSRV moves up.
 
-Thank you so much to everyone who [worked on this](https://github.com/rust-lang/rust/issues/65991) to make it work!
+Thank you so much to everyone who [worked on this][worked-on-this] to make it work!
 
 ---
 
@@ -125,3 +125,6 @@ impl Extensions {
     }
 }
 ```
+
+[as-any-hack]: /2022/1/7/as-any-hack/
+[worked-on-this]: https://github.com/rust-lang/rust/issues/65991

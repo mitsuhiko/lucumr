@@ -36,7 +36,7 @@ protocol design is flow control.
 ## What's Back Pressure
 
 There are many explanations for back pressure and a great one is
-[Backpressure explained — the resisted flow of data through software](https://medium.com/@jayphelps/backpressure-explained-the-flow-of-data-through-software-2350b3e77ce7)
+[Backpressure explained — the resisted flow of data through software][backpressure-explained-the-resisted]
 which I recommend reading.  So instead of going into detail about what
 back pressure is I just want to give a very short definition and
 explanation for it: back pressure is resistance that opposes the flow of
@@ -67,7 +67,7 @@ around.  Eventually the amount of luggage they will have to sort through
 will be so enormous that they run out of physical space to store the
 luggage.  At that point they are better off telling the airport not to
 accept any more incoming luggage until their container issue is resolved.
-This is commonly referred to as [flow control](https://en.wikipedia.org/wiki/Flow_control_(data)) and a crucial
+This is commonly referred to as [flow control][flow-control] and a crucial
 aspect of networking.
 
 All these processing pipelines are normally scaled for a certain amount of
@@ -296,8 +296,8 @@ figure out how likely it is that we're going to succeed and if we're
 overloaded we're going to communicate this upwards.
 
 Now the definition of the service I did not come up with.  The design of
-this comes from Rust's [tower](https://github.com/tower-rs/tower) and
-Rust's [actix-service](https://docs.rs/actix-service/).  Both have a
+this comes from Rust's [tower][tower] and
+Rust's [actix-service][actix-service].  Both have a
 very similar definition of the service trait which is similar to that.
 
 Now there is still a chance to pile up on the semaphore because of how
@@ -350,9 +350,9 @@ you're allowed to continue writing.
 
 This means that streaming code becomes a lot more complex because you need
 to write yourself a framework first that can act on incoming flow control
-information.  The [hyper-h2](https://github.com/python-hyper/hyper-h2)
+information.  The [hyper-h2][hyper-h2]
 Python library for instance has a surprisingly complex [file upload server
-example with flow control](https://python-hyper.org/projects/h2/en/stable/curio-example.html)
+example with flow control][file-upload-server-example]
 based on curio and that example is not even complete.
 
 ## New Footguns
@@ -374,10 +374,10 @@ multiplexing nature that the only reasonable way to implement it is based
 on async/await as an example.
 
 And it's not just async await code that is suffering from these issues.
-[Dask](https://dask.org/) for instance is a parallelism library for
+[Dask][dask] for instance is a parallelism library for
 Python used by data science programmers and despite not using async/await
 there are bug reports of the system running out of memory due to the lack
-[of back pressure](https://github.com/dask/distributed/issues/2602).
+[of back pressure][of-back-pressure].
 But these issues are rather fundamental.
 
 The lack of back pressure however is a type of footgun that has the size of
@@ -390,8 +390,8 @@ latest additions like go and Rust.  It's not uncommon to find open issues
 about "handle flow control" or "handle back pressure" even on very popular
 projects that are open for a lengthy period of time because it turns out
 that it's really hard to add after the fact.  For instance go has an open
-issue from 2014 [about adding a semaphore to all filesystem IO](https://github.com/golang/go/issues/7903) because it can overload the
-host.  aiohttp has [an issue dating back to 2016](https://github.com/aio-libs/aiohttp/issues/1368) about clients being
+issue from 2014 [about adding a semaphore to all filesystem IO][about-adding-a-semaphore] because it can overload the
+host.  aiohttp has [an issue dating back to 2016][issue-dating-back-to] about clients being
 able to break the server due to insufficient back pressure.  There are
 many, many more examples.
 
@@ -406,3 +406,14 @@ also adds a significant overhead and doesn't look good in benchmarks.
 So for you developers of async libraries here is a new year's resolution
 for you: give back pressure and flow control the importance they deserve
 in documentation and API.
+
+[backpressure-explained-the-resisted]: https://medium.com/@jayphelps/backpressure-explained-the-flow-of-data-through-software-2350b3e77ce7
+[flow-control]: https://en.wikipedia.org/wiki/Flow_control_(data)
+[tower]: https://github.com/tower-rs/tower
+[actix-service]: https://docs.rs/actix-service/
+[hyper-h2]: https://github.com/python-hyper/hyper-h2
+[file-upload-server-example]: https://python-hyper.org/projects/h2/en/stable/curio-example.html
+[dask]: https://dask.org/
+[of-back-pressure]: https://github.com/dask/distributed/issues/2602
+[about-adding-a-semaphore]: https://github.com/golang/go/issues/7903
+[issue-dating-back-to]: https://github.com/aio-libs/aiohttp/issues/1368

@@ -23,12 +23,12 @@ facets:
 # Astra for Coding: Why Are We Doing This Again?
 
 I'm more and more convinced that all of AI engineering is
-[Neijuan](https://en.wikipedia.org/wiki/Neijuan) (内卷, meaning curl inwards).  In
+[Neijuan][neijuan] (内卷, meaning curl inwards).  In
 China it describes a system that demands ever more effort and competition
 without improving output.  The way in which it sometimes shows up in the West is
-[the 996 nonsense](/2025/9/4/996/).  The English term for Neijuan is "Involution"
+[the 996 nonsense][996-nonsense].  The English term for Neijuan is "Involution"
 from the book [Agricultural
-Involution](https://en.wikipedia.org/wiki/Agricultural_Involution).
+Involution][agricultural-involution].
 Agricultural involution describes the intensification of farming that raises
 productivity per square meter while leaving productivity per head unchanged.
 
@@ -54,7 +54,7 @@ useful with it.  My software factory was intentionally set up to let the model
 decide the how of the workflow entirely.  It was free to manage its own context
 and could maintain its own records in an `agent-notes` folder.  Then it spun off
 subagents to work on stuff.  The goal?  What if we had a Python with [virtual
-threads](/2025/7/26/virtual-threads/) and lexical scoping.  And well, I burned a
+threads][virtual-threads] and lexical scoping.  And well, I burned a
 full reset's worth of ChatGPT tokens on this which appears to be around 4 billion
 tokens.  35 hours later, the factory has delivered absolutely nothing of value
 and also not taught me anything about how to operate a better one.
@@ -68,7 +68,7 @@ I think I'm suspecting something is going "wrong" in the training process.  The
 model is greatly rewarded for succeeding on long-horizon tasks, but presumably there
 is very little punishing going on for "shitty code."  The apparent result is
 that Astra is amazing [at producing 3D stuff
-](https://developers.openai.com/blog/how-to-build-games-with-astra) and it
+][at-producing-3d-stuff] and it
 can keep going for a very long time, coming up with its own work in the process.
 I had it do quite a bit of reverse engineering of my robot vacuum in ways that
 were quite impressive.  So it's definitely cool!
@@ -80,7 +80,7 @@ tool calls.  Codex increasingly has been relying on "just bash" to do more and
 more operations.  For a few versions now the original Codex harness just uses
 `sed` and other tools to read files.  You just usually can't see them because Codex
 [parses the bash
-commands](https://github.com/openai/codex/blob/f1aac1e885f676a1129f2da0c46a3dba86392fc6/codex-rs/shell-command/src/parse_command.rs#L2290-L2504)
+commands][parses-the-bash-commands]
 and hides them if it recognizes them.  But Astra … really loves Python?  That is
 not much of a surprise because even older OpenAI models had a tendency to
 sometimes use on-demand Python code to read and manipulate files at times, but
@@ -650,7 +650,7 @@ I'm sure I will get used to this, but man this stuff is weird.
 
 **Postscriptum:** speaking of weird: how is it that these models, in a sandbox,
 with supposedly no way to communicate with other agents, manage to find the [same
-public wikis](https://collusion.wiki/) as a scratch pad for agent communication?
+public wikis][same-public-wikis] as a scratch pad for agent communication?
 Did they collude during training runs to remember resources on the internet
 which might come in handy in the future?
 
@@ -659,3 +659,11 @@ which might come in handy in the future?
 [^1]: I should clarify that I have done experiments like this before.  Typically
       they do not run this long and the agent leaves behind a maybe imperfect but
       still digestible piece of software.
+
+[neijuan]: https://en.wikipedia.org/wiki/Neijuan
+[996-nonsense]: /2025/9/4/996/
+[agricultural-involution]: https://en.wikipedia.org/wiki/Agricultural_Involution
+[virtual-threads]: /2025/7/26/virtual-threads/
+[at-producing-3d-stuff]: https://developers.openai.com/blog/how-to-build-games-with-astra
+[parses-the-bash-commands]: https://github.com/openai/codex/blob/f1aac1e885f676a1129f2da0c46a3dba86392fc6/codex-rs/shell-command/src/parse_command.rs#L2290-L2504
+[same-public-wikis]: https://collusion.wiki/

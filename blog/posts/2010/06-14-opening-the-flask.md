@@ -24,8 +24,8 @@ facets:
 # Opening The Flask
 
 Howdy everybody. This is the first part of a multi-part blog post about
-creating web frameworks based on [Werkzeug](http://werkzeug.pocoo.org/) and other existing code. This is
-obviously based on my [Flask](http://flask.pocoo.org/) microframework.
+creating web frameworks based on [Werkzeug][werkzeug] and other existing code. This is
+obviously based on my [Flask][flask] microframework.
 So it probably makes sense to head over to the documentation first to
 look at some example code. But before we get started, let's discuss
 first about why you should create your own frameworks.
@@ -218,3 +218,6 @@ system is powered by thread local objects).
 and aborting requests with errors.
 
 Stay tuned :)
+
+[werkzeug]: http://werkzeug.pocoo.org/
+[flask]: http://flask.pocoo.org/

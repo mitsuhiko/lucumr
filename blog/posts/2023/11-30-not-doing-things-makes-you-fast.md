@@ -22,11 +22,11 @@ facets:
 
 # Bundleless: Not Doing Things Makes You Fast
 
-I recently [came across a tweet](https://twitter.com/rauchg/status/1729596031434698774) and one
+I recently [came across a tweet][came-across-a-tweet] and one
 statement in it really triggered me: the claim that a bundleless dev
 server does not work.  The idea here being that you cannot avoid bundling
 during development for performance reasons.  This challenges the code
-concept and premise of [vite](https://vitejs.dev/)'s design.  Its
+concept and premise of [vite][vite]'s design.  Its
 dev server primarily operates by serving individual files post-initial
 transpiling.
 
@@ -78,3 +78,6 @@ future development faster and more efficient.
 
 Future you will be happy — and bundleless as evidenced by vite, with the
 right project setup works.
+
+[came-across-a-tweet]: https://twitter.com/rauchg/status/1729596031434698774
+[vite]: https://vitejs.dev/

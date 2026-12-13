@@ -142,7 +142,7 @@ insert into counters (counter_name, seq) values ('my_counter', 1)
 ```
 
 The standard SQL way is to be super explicit about everything and very
-confusing [MERGE STATEMENT](http://en.wikipedia.org/wiki/Merge_%28SQL%29).
+confusing [MERGE STATEMENT][merge-statement].
 
 ## Why Upserts?
 
@@ -293,3 +293,5 @@ good enough given the limited functionality it needs to provide.
 I miss upserts.  A lot.  I just wish that more focus would be put on this
 topic, especially now that Postgres is being more and more used as a
 replacement for MongoDB.
+
+[merge-statement]: http://en.wikipedia.org/wiki/Merge_%28SQL%29

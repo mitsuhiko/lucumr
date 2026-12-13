@@ -32,7 +32,7 @@ entitled "Desktop on the Linux… (and BSD, of course)" and delivered by a
 raging man condemning everything about the desktop development in the last
 few years.  It's not uncommon to see talks where people try to claim that
 everybody but themselves are wrong and misguided.  The interesting thing
-this time was that [Lennart Poettering](http://0pointer.de/blog) was in
+this time was that [Lennart Poettering][lennart-poettering] was in
 the audience and at a specific point started to domination the talk.  Now
 it is seen as rude if the presenter does not get a chance to hold his
 talk, but this time this was entirely justified.  Every single point made
@@ -140,7 +140,7 @@ he seems to be that he's obsessed with the idea that simple solutions
 exist.  They certainly exist in a couple of fields — that however does not
 mean that every solution is simple or might even exist.  There are still
 people out there that are looking for the possibility of the mathematical
-problem of [squaring the circle](http://en.wikipedia.org/wiki/Squaring_the_circle).
+problem of [squaring the circle][squaring-the-circle].
 
 If things are easy to understand (the concept of prime numbers,
 constructing a square with the same area as a circle) everybody has an
@@ -303,3 +303,6 @@ easier solution and that you have it, think about if you aren't missing
 something.
 
 And with that I wish you a wonderful, successful and healthy 2011.
+
+[lennart-poettering]: http://0pointer.de/blog
+[squaring-the-circle]: http://en.wikipedia.org/wiki/Squaring_the_circle

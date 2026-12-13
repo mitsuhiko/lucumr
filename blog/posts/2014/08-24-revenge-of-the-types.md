@@ -25,7 +25,7 @@ facets:
 
 This is part two about "The Python I Would Like To See" and it explores a
 bit the type system of Python in light of recent discussions.  Some of
-this references the [earlier post about slots](/2014/8/16/the-python-i-would-like-to-see/).  Like the earlier post
+this references the [earlier post about slots][earlier-post-about-slots].  Like the earlier post
 this is a bit of a diving into the CPython interpreter, the Python
 language with some food for thoughts for future language designers.
 
@@ -42,7 +42,7 @@ unrestricted in what you can do, which allows you to implement very nice
 APIs.  Especially the common things are super simple in Python.
 
 Almost all the APIs I designed for Python do not work in other languages.
-Even such simple things such as [click](http://click.pocoo.org/)'s
+Even such simple things such as [click][click]'s
 general interface just does not work in other languages.  The largest
 reason for that is that you constantly fight against types.
 
@@ -434,3 +434,6 @@ up being "whatever the interpreter does".
 I think for Python this is very unlikely to ever change at this point,
 because the time and work required to clean up language and interpreter
 outweighs the benefits.
+
+[earlier-post-about-slots]: /2014/8/16/the-python-i-would-like-to-see/
+[click]: http://click.pocoo.org/

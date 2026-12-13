@@ -32,16 +32,16 @@ Pythons almost NEVER look like this:
 
 ![python logo](http://dev.pocoo.org/~mitsuhiko/python-logo.gif)The frog shown here is what the Python Foundation refers to as a "snake"
 (though it looks more like a frog), more specifically a blue/yellow one.
-The name "Python" however refers to a [group of six British Gentleman](http://en.wikipedia.org/wiki/Monty_Python) and something like 86.43%
+The name "Python" however refers to a [group of six British Gentleman][group-of-six-british] and something like 86.43%
 people know that. The name was chosen because snakes just suck. Get it?
 It's not a snake, they are British.
 
-Pythons however are better represented by a [16-ton weight](http://www.jumpstation.ca/recroom/comedy/python/banana.html) or a
-[dead parrot](http://youtube.com/watch?v=-XUTBJIV93w). But they are
+Pythons however are better represented by a [16-ton weight][16-ton-weight] or a
+[dead parrot][dead-parrot]. But they are
 NOT represented by snakes.
 
 ![scipy logo](http://dev.pocoo.org/~mitsuhiko/scipylogo.gif)See that one in the scipy logo? That's a public domain circle someone
-added a white snake to. A SNAKE. Look at the [wikipedia article](http://en.wikipedia.org/wiki/Python_Programming_Language) and search
+added a white snake to. A SNAKE. Look at the [wikipedia article][wikipedia-article] and search
 for "snake". Yeah, no match.
 
 ![pycon08 logo](http://dev.pocoo.org/~mitsuhiko/pycon08.png)Even the Pycon (where Guido van Rossum himself spoke) has made the
@@ -53,11 +53,18 @@ And probably your favourite Python module too. So keep in mind: *Pythons
 are not Snakes!*. And I think that proves once and for all that there
 are tons of projects with the wrong logo out there.
 
-Sorry [headius for taking advantage of your blog post](http://headius.blogspot.com/2008/04/rubyists-are-wrong.html) but I
+Sorry [headius for taking advantage of your blog post][headius-for-taking-advantage] but I
 wanted to blog about that for quite some time anyways ;-)
 
 **Update**: fixed my mistake about all Pythons being British. Thanks
 Joe Pantuso.
 
 **Update 2**: apparently they are all British now. [Terry Gilliam
-renounced his American citizenship](http://en.wikipedia.org/wiki/Terry_Gilliam#Later_life).
+renounced his American citizenship][terry-gilliam-renounced-his].
+
+[group-of-six-british]: http://en.wikipedia.org/wiki/Monty_Python
+[16-ton-weight]: http://www.jumpstation.ca/recroom/comedy/python/banana.html
+[dead-parrot]: http://youtube.com/watch?v=-XUTBJIV93w
+[wikipedia-article]: http://en.wikipedia.org/wiki/Python_Programming_Language
+[headius-for-taking-advantage]: http://headius.blogspot.com/2008/04/rubyists-are-wrong.html
+[terry-gilliam-renounced-his]: http://en.wikipedia.org/wiki/Terry_Gilliam#Later_life

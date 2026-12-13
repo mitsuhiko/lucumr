@@ -23,7 +23,7 @@ facets:
 
 # Rust Any Part 2: As-Any Hack
 
-[Yesterday I wrote](/2022/1/6/rust-extension-map/) about how to use the
+[Yesterday I wrote][yesterday-i-wrote] about how to use the
 `Any` type in Rust to implement extension maps.  One thing that was
 brought up as a response is that it's hard to implement `Debug` for the
 extension map as `Any` does not implement Debug.  The challenge is that
@@ -159,7 +159,7 @@ And now we get what we expect:
 
 These learnings we can now take back to building an extension map which
 can be debug printed.  Let's take the non sync [extension map from last
-time](/2022/1/6/rust-extension-map/) and modify it so we can debug
+time][yesterday-i-wrote] and modify it so we can debug
 print it:
 
 ```rust
@@ -295,3 +295,5 @@ and our debug output looks like this instead:
 
 Note that i additionally inserted a `Vec<i32>` into the map to get some
 more extra output.
+
+[yesterday-i-wrote]: /2022/1/6/rust-extension-map/

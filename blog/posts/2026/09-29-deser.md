@@ -22,7 +22,7 @@ facets:
 
 # Deser: Rethinking Rust Serialization
 
-[Serde](https://serde.rs/) is an amazing serialization library for Rust and it
+[Serde][serde] is an amazing serialization library for Rust and it
 has been a huge reason why I felt productive with it for years.  However already
 while at Sentry I got quite frustrated with some of the limitations with it but
 actually replacing Serde is tricky because of the might that it has in the
@@ -117,10 +117,10 @@ None of these are bugs that are easy to fix in Serde.  They fall out of its
 design, and that design is protected by Serde's stability guarantees.
 
 Back in 2022 I started an experiment called
-[Deser](https://github.com/mitsuhiko/deser).  It's a serialization library for
-Rust that takes the user experience of [Serde](https://serde.rs/) and puts it on
+[Deser][deser].  It's a serialization library for
+Rust that takes the user experience of [Serde][serde] and puts it on
 top of a completely different architecture inspired by
-[miniserde](https://github.com/dtolnay/miniserde).  I never really finished it
+[miniserde][miniserde].  I never really finished it
 and it sat around for a few years.  I picked it back up, and it has now reached
 a point where I think it's worth looking at.  Even just to inspire others to
 see if they want to explore the space.
@@ -145,7 +145,7 @@ entirely.  Which is one way to say: if you want to "fix" Serde, you need to
 make some other compromises.
 
 Most of the reasons for Deser's ideas go back to [Sentry
-Relay](https://github.com/getsentry/relay), which processes enormous amounts of
+Relay][sentry-relay], which processes enormous amounts of
 untrusted JSON.  Over the years when I was at Sentry we ran into the same set of
 problems again and again, and many of them are not really bugs in Serde but
 consequences of its design.  Serde's stability guarantees mean that a lot of
@@ -172,21 +172,21 @@ implementation.  Most of these problems come from three decisions:
    deserialization cannot be paused while you wait for more input.
 
 Many of the corresponding Serde issues have been open for years, and I wrote
-about [abusing Serde](/2021/11/14/abusing-serde/) before.  People have tried
+about [abusing Serde][abusing-serde] before.  People have tried
 different angles on this over the years.  Some went minimal and dropped most
 features to get fast compiles and no recursion.  dtolnay's own
-[miniserde](https://github.com/dtolnay/miniserde) is the best example of that,
+[miniserde][miniserde] is the best example of that,
 and deser's trait design was originally modelled after it.  Other recent
 attempts went for runtime reflection, or for a new data model with a focus on
 binary formats.
 
 If you want to read up on all of the collected challenges with Serde's design,
-I maintain [a lengthy list here](https://github.com/mitsuhiko/deser/blob/main/SERDE.md).
+I maintain [a lengthy list here][lengthy-list-here].
 
 ## Dethroning Serde
 
 First of all I don't think it's likely that one can replace Serde.  [The orphan
-rule](https://smallcultfollowing.com/babysteps/blog/2022/04/17/coherence-and-crate-level-where-clauses/)
+rule][orphan-rule]
 entrenches Serde incredibly well in the ecosystem.  But some things are within
 the reach of a crate author's control.  In case of Deser it's completeness.
 
@@ -470,41 +470,75 @@ And well, the biggest cost is that it's just not Serde.
 ## How Much Is There?
 
 Quite a lot actually which might be surprising.  In addition to the core
-there is support for [derive](https://github.com/mitsuhiko/deser/tree/main/deser-derive).
+there is support for [derive][derive].
 
 It supports all flavorts of JSON you can think of:
-[JSON](https://github.com/mitsuhiko/deser/tree/main/deser-json),
-[JSONC](https://github.com/mitsuhiko/deser/tree/main/deser-jsonc),
-[JSON5](https://github.com/mitsuhiko/deser/tree/main/deser-json5) and 
-[HJSON](https://github.com/mitsuhiko/deser/tree/main/deser-hj).  (Fun fact here:
-they are all generated out of [one shared parser template](https://github.com/mitsuhiko/deser/tree/main/deser-template-json))
+[JSON][json],
+[JSONC][jsonc],
+[JSON5][json5] and 
+[HJSON][hjson].  (Fun fact here:
+they are all generated out of [one shared parser template][one-shared-parser-template])
 For binary handling it supports
-[CBOR](https://github.com/mitsuhiko/deser/tree/main/deser-cbor) and
-[MessagePack](https://github.com/mitsuhiko/deser/tree/main/deser-msgpack).
+[CBOR][cbor] and
+[MessagePack][messagepack].
 Additionally it does
-[YAML](https://github.com/mitsuhiko/deser/tree/main/deser-yaml) 1.1 and 1.2,
-[TOML](https://github.com/mitsuhiko/deser/tree/main/deser-toml),
-[XML](https://github.com/mitsuhiko/deser/tree/main/deser-xml) and all three
-flavors of Apple's [plist](https://github.com/mitsuhiko/deser/tree/main/deser-plist)
-as well as [CSV/TSV](https://github.com/mitsuhiko/deser/tree/main/deser-csv),
-[urlencoded data](https://github.com/mitsuhiko/deser/tree/main/deser-urlencoded) and
-[environment variables](https://github.com/mitsuhiko/deser/tree/main/deser-env).
+[YAML][yaml] 1.1 and 1.2,
+[TOML][toml],
+[XML][xml] and all three
+flavors of Apple's [plist][plist]
+as well as [CSV/TSV][csv-tsv],
+[urlencoded data][urlencoded-data] and
+[environment variables][environment-variables].
 For more crazy contraptions you can
-[attach path info](https://github.com/mitsuhiko/deser/tree/main/deser-path) or
-[capture location data](https://github.com/mitsuhiko/deser/tree/main/deser-location)
+[attach path info][attach-path-info] or
+[capture location data][capture-location-data]
 as well as support for
-[debug printing](https://github.com/mitsuhiko/deser/tree/main/deser-debug).
-You can perform [validation](https://github.com/mitsuhiko/deser/tree/main/deser-validate)
+[debug printing][debug-printing].
+You can perform [validation][validation]
 as you parse, opt into different
-[binary encodings](https://github.com/mitsuhiko/deser/tree/main/deser-encoding)
+[binary encodings][binary-encodings]
 in addition to base64, you can
-[bridge to serde](https://github.com/mitsuhiko/deser/tree/main/deser-serde) or
+[bridge to serde][bridge-to-serde] or
 capture
-[dynamic values](https://github.com/mitsuhiko/deser/tree/main/deser-value),
-[transcode](https://github.com/mitsuhiko/deser/tree/main/deser-transcode)
+[dynamic values][dynamic-values],
+[transcode][transcode]
 between formats or hook it up with
-[tokio](https://github.com/mitsuhiko/deser/tree/main/deser-tokio).
+[tokio][tokio].
 
-For documentation see [docs.rs/deser](https://docs.rs/deser/latest/deser/)
-and the code itself is [on GitHub](https://github.com/mitsuhiko/deser) alongside
-[many examples](https://github.com/mitsuhiko/deser/tree/main/examples).
+For documentation see [docs.rs/deser][docs-rs-deser]
+and the code itself is [on GitHub][deser] alongside
+[many examples][many-examples].
+
+[serde]: https://serde.rs/
+[deser]: https://github.com/mitsuhiko/deser
+[miniserde]: https://github.com/dtolnay/miniserde
+[sentry-relay]: https://github.com/getsentry/relay
+[abusing-serde]: /2021/11/14/abusing-serde/
+[lengthy-list-here]: https://github.com/mitsuhiko/deser/blob/main/SERDE.md
+[orphan-rule]: https://smallcultfollowing.com/babysteps/blog/2022/04/17/coherence-and-crate-level-where-clauses/
+[derive]: https://github.com/mitsuhiko/deser/tree/main/deser-derive
+[json]: https://github.com/mitsuhiko/deser/tree/main/deser-json
+[jsonc]: https://github.com/mitsuhiko/deser/tree/main/deser-jsonc
+[json5]: https://github.com/mitsuhiko/deser/tree/main/deser-json5
+[hjson]: https://github.com/mitsuhiko/deser/tree/main/deser-hj
+[one-shared-parser-template]: https://github.com/mitsuhiko/deser/tree/main/deser-template-json
+[cbor]: https://github.com/mitsuhiko/deser/tree/main/deser-cbor
+[messagepack]: https://github.com/mitsuhiko/deser/tree/main/deser-msgpack
+[yaml]: https://github.com/mitsuhiko/deser/tree/main/deser-yaml
+[toml]: https://github.com/mitsuhiko/deser/tree/main/deser-toml
+[xml]: https://github.com/mitsuhiko/deser/tree/main/deser-xml
+[plist]: https://github.com/mitsuhiko/deser/tree/main/deser-plist
+[csv-tsv]: https://github.com/mitsuhiko/deser/tree/main/deser-csv
+[urlencoded-data]: https://github.com/mitsuhiko/deser/tree/main/deser-urlencoded
+[environment-variables]: https://github.com/mitsuhiko/deser/tree/main/deser-env
+[attach-path-info]: https://github.com/mitsuhiko/deser/tree/main/deser-path
+[capture-location-data]: https://github.com/mitsuhiko/deser/tree/main/deser-location
+[debug-printing]: https://github.com/mitsuhiko/deser/tree/main/deser-debug
+[validation]: https://github.com/mitsuhiko/deser/tree/main/deser-validate
+[binary-encodings]: https://github.com/mitsuhiko/deser/tree/main/deser-encoding
+[bridge-to-serde]: https://github.com/mitsuhiko/deser/tree/main/deser-serde
+[dynamic-values]: https://github.com/mitsuhiko/deser/tree/main/deser-value
+[transcode]: https://github.com/mitsuhiko/deser/tree/main/deser-transcode
+[tokio]: https://github.com/mitsuhiko/deser/tree/main/deser-tokio
+[docs-rs-deser]: https://docs.rs/deser/latest/deser/
+[many-examples]: https://github.com/mitsuhiko/deser/tree/main/examples

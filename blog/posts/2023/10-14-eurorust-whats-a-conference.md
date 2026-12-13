@@ -26,7 +26,7 @@ I very rarely write recaps of conferences but this time around I could not
 resist.  This is for a lot of reasons. To kick things off, quite a bit of
 what was on my mind relates quite directly to a perception of a general
 negativity in the Rust community that I share.  Most specifically [this quote
-by Adam Chalmer](https://blog.adamchalmers.com/rustconf-2023-recap/):
+by Adam Chalmer][quote-by-adam-chalmer]:
 
 > Rustconf definitely felt sadder and downbeat than my previous visit. […]
 I felt like this year's conference was *defensive* and maybe somewhat
@@ -34,9 +34,9 @@ I felt like this year's conference was *defensive* and maybe somewhat
 "hey, I know you've had a tough year".
 >
 
-Not only did this get me thinking, I also [had a lot of reflection to do](https://twitter.com/mitsuhiko/status/1663559716180758537) about myself
+Not only did this get me thinking, I also [had a lot of reflection to do][had-a-lot-of] about myself
 and Rust this year.  In case you are not familar, I posted a regretful
-tweet in response to the [keynote fiasco](https://fasterthanli.me/articles/the-rustconf-keynote-fiasco-explained).
+tweet in response to the [keynote fiasco][keynote-fiasco].
 
 Those reflections let me come to the conclusion for myself that
 the following three things would be good for us as a Rust community:
@@ -102,7 +102,7 @@ appealing to me.
 
 My fondest memories of Python conferences are the sprints, are the
 "Birds of a Feather" sessions, the hallway track, connecting to people
-eye-to-eye.  The latter being particularly important.  [Łukasz Langa](https://lukasz.langa.pl/) described me this year as "more nuanced in
+eye-to-eye.  The latter being particularly important.  [Łukasz Langa][ukasz-langa] described me this year as "more nuanced in
 person [than online]".  I believe this to be true to all of us.  I don't
 even remeber having a bad experience with someone in person, even if I had
 massive disagreements on Twitter or an issue tracker.
@@ -181,3 +181,8 @@ looking up to the developer experience that we enjoy.
 
 The conference was great, I had a good time.  It's a really good starting
 point for even better conferences going forward.
+
+[quote-by-adam-chalmer]: https://blog.adamchalmers.com/rustconf-2023-recap/
+[had-a-lot-of]: https://twitter.com/mitsuhiko/status/1663559716180758537
+[keynote-fiasco]: https://fasterthanli.me/articles/the-rustconf-keynote-fiasco-explained
+[ukasz-langa]: https://lukasz.langa.pl/

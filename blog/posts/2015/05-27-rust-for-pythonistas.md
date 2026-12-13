@@ -409,7 +409,7 @@ a bit.  Python (both 2 and 3) have a very similar Unicode model which is
 to map Unicode data against arrays of characters.  In Rust however Unicode
 strings are always stored as UTF-8.  I have covered this in the past about
 why this is a much better solution than what Python or C# are doing (see
-also [UCS vs UTF-8 as Internal String Encoding](/2014/1/9/ucs-vs-utf8/)).  What's however very interesting about Rust
+also [UCS vs UTF-8 as Internal String Encoding][ucs-vs-utf-8]).  What's however very interesting about Rust
 is how it deals with the ugly reality of our encoding world.
 
 The first thing is that Rust is perfectly aware that operating system APIs
@@ -423,7 +423,7 @@ For the vast majority of programs there is no encoding/decoding necessary
 because they accept UTF-8, just need to run a cheap validation check,
 process on UTF-8 strings and then don't need an encode on the way out.  If
 they need to integrate with Windows Unicode APIs they internally use the
-[WTF-8 encoding](https://simonsapin.github.io/wtf-8/) which quite
+[WTF-8 encoding][wtf-8-encoding] which quite
 cheaply can convert to UCS2 like UTF-16 and back.
 
 At any point can you convert between Unicode and bytes and munch with the
@@ -435,7 +435,7 @@ string indexing.
 
 Aside from a really good storage model for Unicode it also has lots of
 APIs for dealing with Unicode.  Either as part of the language or [on the
-excellent crates.io index](https://crates.io/search?q=unicode).  This
+excellent crates.io index][on-the-excellent-crates].  This
 includes case folding, categorization, Unicode regular expressions,
 Unicode normalization, well conforming URI/IRI/URL APIs, segmentation or
 just simple things as name mappings.
@@ -505,3 +505,7 @@ via ctypes and CFFI with Python.  I could very well envision a future
 where there is a Python package that would allow the distribution of a
 binary module written in Rust and callable from Python without any extra
 work from the developer needed.
+
+[ucs-vs-utf-8]: /2014/1/9/ucs-vs-utf8/
+[wtf-8-encoding]: https://simonsapin.github.io/wtf-8/
+[on-the-excellent-crates]: https://crates.io/search?q=unicode

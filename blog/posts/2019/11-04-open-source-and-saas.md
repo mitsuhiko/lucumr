@@ -23,13 +23,13 @@ facets:
 
 # Open Source, SaaS and Monetization
 
-When you're reading this blog post [Sentry](https://sentry.io/) which I
+When you're reading this blog post [Sentry][sentry] which I
 have been working on for the last few years has undergone a license
 change.  Making money with Open Source has always been a complex topic and
 over the years my own ideas of how this should be done have become less and
 less clear.  The following text is an attempt to summarize my thoughts on
 it an to put some more clarification on how we ended up picking the [BSL
-license](https://mariadb.com/bsl11/) for Sentry.
+license][bsl-license] for Sentry.
 
 ## Making Money with Open Source
 
@@ -83,7 +83,7 @@ However as Open Source is defined — and also how I see it — Open Source
 comes with no strings attached.  The moment we restrict what you can do
 with it — like not compete — it becomes something else.
 
-[The license of choice is the BSL](https://blog.sentry.io/2019/11/06/relicensing-sentry).  We looked at
+[The license of choice is the BSL][license-of-choice-is].  We looked at
 many opens and the idea of putting a form of natural delay into our
 releases looked the most appealing.  The BSL does that.  We make sure that
 if time passes all we have, becomes Open Source again but until that point
@@ -116,7 +116,7 @@ would be a problem for libraries.
 At Sentry we very purposefully selected what falls under the license.
 For instance we chose not to BSL license for components where we believe
 that pulling efforts together is particularly important.  For instance our
-native symbolication libraries and underlying service ([symbolicator](https://blog.sentry.io/2019/11/06/relicensing-sentry)) will not get
+native symbolication libraries and underlying service ([symbolicator][license-of-choice-is]) will not get
 the BSL because we want to encourage others to contribute to it and bundle
 efforts.  Symbolicator like symbolic are components that are very similar
 to libraries.  They are not products by themselves.  I could not monetize
@@ -144,3 +144,7 @@ should do more of that.
 
 I would however love to hear how others feel about money and Open Source.
 Reach out to me in person, by mail, twitter or whatever else.
+
+[sentry]: https://sentry.io/
+[bsl-license]: https://mariadb.com/bsl11/
+[license-of-choice-is]: https://blog.sentry.io/2019/11/06/relicensing-sentry

@@ -289,5 +289,7 @@ be wrong.  This would require a bit of extra engineering with a class that
 wraps the SRE match object with a custom one that adjusts the indexes and
 group names.  If you are curious about that I made a more complex version
 of the above solution that implements a proper match wrapper [in a github
-repository](https://github.com/mitsuhiko/python-regex-scanner) together
+repository][in-a-github-repository] together
 with some samples of what you can do with it.
+
+[in-a-github-repository]: https://github.com/mitsuhiko/python-regex-scanner

@@ -23,12 +23,12 @@ facets:
 # Interpreting Pangram
 
 Yesterday David Sacks [wrote a
-tweet](https://x.com/DavidSacks/status/2098973625252708460) and within a few
+tweet][wrote-a-tweet] and within a few
 minutes people did, what they usually do, and they asked Pangram if it was AI.
 And Pangram said it's [entirely AI
-generated](https://www.pangram.com/history/a6f16402-f194-4cc7-8315-ae8caeffbb67?ucc=c1me1lFm6Pf).
+generated][entirely-ai-generated].
 To which David replied that these AI detectors [are
-bogus](https://x.com/DavidSacks/status/2099040321351106807?s=20).
+bogus][are-bogus].
 
 Now Pangram has a pretty low false positive rate, but if you have ever used an
 LLM as a writing assitant, you will have probably noticed that it claims your
@@ -36,7 +36,7 @@ posts 100% AI, even though you don't *feel* like they are.
 
 Pangram itself is a trained model, that attempts to detect segments of text as
 being definitely human, definitely AI and a mixture of the two.  If you want to
-know how it works, [they published a paper](https://arxiv.org/abs/2607.27183).
+know how it works, [they published a paper][they-published-a-paper].
 The short summary is that they are manufacturing its own training data by
 starting from collections of known human authored text.  An LLM is then tasked
 to understand the text and write a fresh new text on the same topic.  They also
@@ -118,7 +118,7 @@ The text that Opus 5 then wrote, was this one:
 > expensive ticket price.
 
 And well, Pangram agrees [that this is 100%
-AI](https://www.pangram.com/history/6c189841-c4e3-4dfe-b3e7-0db39a183ef1).  So
+AI][that-this-is-100].  So
 far, so uninteresting.  It does read *somewhat* like David's tweet, but obviously
 not entirely.  Given that the original prompt does not have enough information to
 re-create the tweet entirely you would expect some divergences.
@@ -168,7 +168,7 @@ detector.
 > the world is watching.
 
 So what does it say?  Well this text too comes back as [100%
-slop](https://www.pangram.com/history/9106f398-e1c3-406b-bea5-127f230dfc03).
+slop][100-slop].
 And it does not surprise me all that much.  I have generally noticed that if you
 rely on an LLM to give your text structure, it will score badly on Pangram even
 if you do plenty of edits over it.  In fact, it's quite unlikely you're going to
@@ -178,10 +178,18 @@ that it's not.
 I came to quite appreciate the existance of Pangram because at the very least it
 has made me quite aware of some of the effects that using LLMs for writing blog
 posts has.  This blog has been AI supported for about two years (as you can see
-from the [AI transparency](/ai-transparency/) link on the bottom but I did
+from the [AI transparency][ai-transparency] link on the bottom but I did
 notice that I became both more reliant on those tools and that they have become
 much more aggressive editors and it gave me pause.
 
 Yet, I also think that plenty of people will find a "100% AI" rating misleading
 when in fact the author has done plenty of editing.  But maybe it's fair to have
 this to show up as entirely AI?
+
+[wrote-a-tweet]: https://x.com/DavidSacks/status/2098973625252708460
+[entirely-ai-generated]: https://www.pangram.com/history/a6f16402-f194-4cc7-8315-ae8caeffbb67?ucc=c1me1lFm6Pf
+[are-bogus]: https://x.com/DavidSacks/status/2099040321351106807?s=20
+[they-published-a-paper]: https://arxiv.org/abs/2607.27183
+[that-this-is-100]: https://www.pangram.com/history/6c189841-c4e3-4dfe-b3e7-0db39a183ef1
+[100-slop]: https://www.pangram.com/history/9106f398-e1c3-406b-bea5-127f230dfc03
+[ai-transparency]: /ai-transparency/

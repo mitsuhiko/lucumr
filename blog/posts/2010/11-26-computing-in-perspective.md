@@ -28,7 +28,7 @@ estimation, even without having an actual picture in your hand.
 
 I find this an especially interesting thought when it comes to comparing
 things of computing with things you have a rough idea of.  A while ago I
-saw a recording of an interview with [Grace Hopper](http://en.wikipedia.org/wiki/Grace_Hopper) where she compared a
+saw a recording of an interview with [Grace Hopper][grace-hopper] where she compared a
 nanosecond with a 30 centimeter strip of copper wire.  That would be the
 distance light can travel in one nanosecond.  But keep in mind that this
 was in 1990 when computers were a lot slower and generally less
@@ -172,8 +172,8 @@ restaurant you don't know yet.  But besides getting a better feel for what
 to pay (or what data structure to use in what situation) it also gives you
 a good idea of the complexity of certain things in general.
 
-[Jeff Dean](http://research.google.com/people/jeff/index.html) added a
-slide to one of his presentations which [did the rounds afterwards](http://axisofeval.blogspot.com/2010/11/numbers-everybody-should-know.html).
+[Jeff Dean][jeff-dean] added a
+slide to one of his presentations which [did the rounds afterwards][did-the-rounds-afterwards].
 It shows the "numbers everybody should know".  I guess there is no point
 in learning the exat numbers but some of these stem from a basic
 understanding of how computers and our world works:
@@ -242,3 +242,7 @@ I come back to that every once in a while now with my recent adventures
 into the world of voxels and blocks for my Minecraft inspired engine where
 naive approaches for infinite or at least very large worlds will instantly
 hit all kinds of technology and physical problems.
+
+[grace-hopper]: http://en.wikipedia.org/wiki/Grace_Hopper
+[jeff-dean]: http://research.google.com/people/jeff/index.html
+[did-the-rounds-afterwards]: http://axisofeval.blogspot.com/2010/11/numbers-everybody-should-know.html

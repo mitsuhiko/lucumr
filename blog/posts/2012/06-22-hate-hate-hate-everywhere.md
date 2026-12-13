@@ -257,7 +257,7 @@ me most troubles is lxml because it takes a minute or two to compile.  Now
 a while ago I ignored that like many other people by just keeping the
 virtualenv around and I obviously just installed stuff once.
 
-However when [we](http://fireteam.net/) started doing our new server
+However when [we][we] started doing our new server
 deployment we wanted to have each build revision self contained with its
 own virtualenv.  Now to accomplish our deployment we have two options.  We
 can either go the easy_install + setuptools route or we can go the
@@ -360,3 +360,5 @@ library for Python 3.
 
 *TL;DR: setuptools wrongly got so much hate that tools tried to replace
 it which did not help much.*
+
+[we]: http://fireteam.net/

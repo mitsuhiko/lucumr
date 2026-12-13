@@ -23,9 +23,9 @@ facets:
 
 # Flask at PyCon 2011
 
-What a week this was.  Though overshadowed by the [recent events in Japan](http://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami)
+What a week this was.  Though overshadowed by the [recent events in Japan][recent-events-in-japan]
 PyCon was an interesting and fun experience for everybody involved.  I had
-[a talk about Flask](/talks/) there and overall I was quite happy with
+[a talk about Flask][talk-about-flask] there and overall I was quite happy with
 it.  It was announced as a 45 minute talks by the session runner however
 it was registered as a 30 minute talk so I had to keep it short in order
 to get a few questions through.
@@ -56,3 +56,6 @@ then attach these blueprints to applications (even multiple times if you
 like).  They can either extend the application itself or are registered
 with their own name.  I will soon have a working implementation of them in
 a branch on github, so stay tuned.
+
+[recent-events-in-japan]: http://en.wikipedia.org/wiki/2011_T%C5%8Dhoku_earthquake_and_tsunami
+[talk-about-flask]: /talks/

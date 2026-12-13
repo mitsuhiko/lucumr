@@ -49,7 +49,7 @@ ended up Googling for that in conjunction with different devices I have on
 the network.  I was wondering if one of the devices I added to my network
 lately would do this.  Eventually I ran out of ideas and just tried to
 figure out if and how you can configure the spanning tree protocol on my
-Orbi.  This surfaced [a thread from earlier in the year](https://community.netgear.com/t5/Orbi/Spanning-Tree-problem-with-Orbi-RBR50/m-p/1941325/highlight/false)
+Orbi.  This surfaced [a thread from earlier in the year][thread-from-earlier-in]
 where someone was explaining that their USB-C hub from AUKEY would cause
 the network to drop out when the laptop was disconnected.
 
@@ -90,7 +90,7 @@ the hub is powered but disconnected from the laptop at high intervals.
 
 This frame apparently is not too common and there are other people
 reporting that sending pause frames from any device on the network can
-kill it ([Obscure Ethernet for $200 please](http://jeffq.com/blog/the-ethernet-pause-frame/)).
+kill it ([Obscure Ethernet for $200 please][obscure-ethernet-for-200]).
 
 To quote that particular blog post:
 
@@ -108,8 +108,8 @@ of information on the internet about related issues.  There is all kinds
 of consumer equipment which emits some funky PAUSE frames which wrecks
 havoc in some networks in some setups.  You can find reports of people
 having UniFi equipment that with certain setups [caused Netgear switches
-to fall over](https://community.netgear.com/t5/Smart-Plus-and-Smart-Pro-Managed/STP-Leak-using-Broadcast-packet-01-80-c2-00-00-1c/m-p/1235031)
-or reports of TVs causing [TP-Link routers to break](http://jeffq.com/blog/the-ethernet-pause-frame/).
+to fall over][caused-netgear-switches-to]
+or reports of TVs causing [TP-Link routers to break][obscure-ethernet-for-200].
 
 So where is the fault?  I'm not sure.  It sounds a lot like the issue is
 probably shared between the router (a Netgear Orbi) or one of the switches
@@ -120,3 +120,7 @@ hubs for networking and instead use an Apple USB-C network adapter which
 does not seem to show this problem.  Not particularly satisfying but I
 only have so much time dealing with this.  If anyone has better ideas,
 please reach out to me.  Would be curious to learn more about it.
+
+[thread-from-earlier-in]: https://community.netgear.com/t5/Orbi/Spanning-Tree-problem-with-Orbi-RBR50/m-p/1941325/highlight/false
+[obscure-ethernet-for-200]: http://jeffq.com/blog/the-ethernet-pause-frame/
+[caused-netgear-switches-to]: https://community.netgear.com/t5/Smart-Plus-and-Smart-Pro-Managed/STP-Leak-using-Broadcast-packet-01-80-c2-00-00-1c/m-p/1235031

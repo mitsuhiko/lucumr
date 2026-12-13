@@ -41,7 +41,7 @@ the `exec` keyword (or builtin function in Python 3) and why you have to
 be careful with using it.
 
 This post was inspired by a discussion on reddit about the use of the
-`execfile` function in the [web2py](http://web2py.com/) web framework
+`execfile` function in the [web2py][web2py] web framework
 but also applies to other projects.  Some of this here might actually not
 affect web2py at all and is just a general suggestion of how to deal with
 `exec`.  There are some very good reasons for using `exec` when that's the
@@ -64,7 +64,7 @@ does if you import a module (`import foo`):
 1. it locates the module (surprise).  That happens by traversing the
 `sys.path` info in various ways.  There is builtin import logic, there
 are import hooks and all in all there is a lot of magic involved I
-don't want to go into.  If you are curious, check [this](http://svn.python.org/view/sandbox/trunk/import_in_py/) and [this](http://www.python.org/dev/peps/pep-0302/).
+don't want to go into.  If you are curious, check [this][python-importinpy] and [this][python-pep-0302].
 
 1. Now depending on the import hook responsible it might load bytecode
 (`.pyc`) or sourcecode (`.py`):
@@ -284,7 +284,7 @@ engines like Mako, Jinja2 or Genshi work internally in one way or another.
 However most people are using the `exec` statement for something else:
 executing actual Python code from different locations.  A very popular use
 case is executing config files as Python code.  That's for example what
-[Flask](http://flask.pocoo.org/) does if you tell it to.  That's usually
+[Flask][flask] does if you tell it to.  That's usually
 okay because you don't expect your config file to be a place where you
 implement actual code.  However there are also people that use `exec` to
 load actual Python code that declares functions and classes.  This is a
@@ -387,7 +387,7 @@ None
 So if we want to replicate that with `exec` or friends, we have to
 apply the same logic, but Python will not do that for us.  If we are
 not careful this could lead to hard to spot memory leaks.  And this is
-something many people rely on, because it's [documented behaviour](http://docs.python.org/reference/datamodel.html#object.__del__).
+something many people rely on, because it's [documented behaviour][documented-behaviour].
 
 1. Lifetime of objects.  A global namespace sticks around from when it
 was imported to the point where the interpreter shuts down.  With
@@ -415,7 +415,7 @@ empty with the exception of a few internal variables such as `__name__`,
 that module by a dotted name, on the fact that modules shut down in a
 specific way, that they are cached in `sys.modules` etc.
 
-Jacob Kaplan-Moss [wrote a comment on Reddit](http://www.reddit.com/r/Python/comments/ex54j/seeking_clarification_on_pylonsturbogearspyramid/c1bo1v5)
+Jacob Kaplan-Moss [wrote a comment on Reddit][wrote-a-comment-on]
 about the use of `exec` in web2py a while ago which I would recommend
 reading.  He brings up some very good points why changing the semantics of
 a language is a bad idea.
@@ -458,6 +458,14 @@ I have no idea who came up with that idea, but it's an incredible slow
 operation if a lot of modules are loaded.
 
 [^1]: I actually made a mistake in this benchmark.  As correctly
-pointed out by [@thp4](http://twitter.com/thp4) the benchmark was
+pointed out by [@thp4][thp4] the benchmark was
 flawed because it was comparing different iterations.  This has since
 been fixed.
+
+[web2py]: http://web2py.com/
+[python-importinpy]: http://svn.python.org/view/sandbox/trunk/import_in_py/
+[python-pep-0302]: http://www.python.org/dev/peps/pep-0302/
+[flask]: http://flask.pocoo.org/
+[documented-behaviour]: http://docs.python.org/reference/datamodel.html#object.__del__
+[wrote-a-comment-on]: http://www.reddit.com/r/Python/comments/ex54j/seeking_clarification_on_pylonsturbogearspyramid/c1bo1v5
+[thp4]: http://twitter.com/thp4

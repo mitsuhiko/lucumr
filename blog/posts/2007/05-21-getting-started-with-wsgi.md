@@ -39,7 +39,7 @@ your web application and the webserver layer which can be CGI,
 mod_python, FastCGI or a webserver that implements WSGI in the core like
 the python stdlib standalone WSGI server called wsgiref.
 
-WSGI is specified in the [PEP 333](http://www.python.org/dev/peps/pep-0333/) and adapted by various
+WSGI is specified in the [PEP 333][pep-333] and adapted by various
 frameworks including the well known frameworks django and pylons.
 
 If you are too lazy to read the pep 333 here's a short summary:
@@ -204,7 +204,7 @@ dispatching works. Basically if you now visit
 with a nicer URL and a error 404 page if you enter the wrong url. Now
 you could improve that further by encapsulating `environ` in a request
 object and replacing the `start_response` call and the return iterator
-with a response objects. This is also what WSGI libraries like [Werkzeug](http://werkzeug.pocoo.org/) and [Paste](http://www.pythonpaste.org/) do.
+with a response objects. This is also what WSGI libraries like [Werkzeug][werkzeug] and [Paste][paste] do.
 
 By adding something to the environment we did something normally
 middlewares do. So let's try to write one that catches exceptions and
@@ -273,7 +273,7 @@ Now where the application is "finished" it must be installed on the
 production server somehow. You can of course use wsgiref behind
 mod_proxy but there are also more sophisticated solutions available.
 Many people for example prefer using WSGI applications on top of
-FastCGI. If you have [flup](http://trac.saddi.com/flup) installed all
+FastCGI. If you have [flup][flup] installed all
 you have to do is to defined a `myapplication.fcgi` with this code in:
 
 ```python
@@ -308,8 +308,8 @@ Which one to use? Here my suggestions:
 
 Since Ruby on Rails appeared on the web everybody is talking about
 frameworks. Python has two major ones too. One that abstracts stuff very
-much and is called [Django](http://www.djangoproject.com/) and the other
-that is much nearer to WSGI and called [pylons](http://www.pylonshq.com/). Django is an awesome framework but only as
+much and is called [Django][django] and the other
+that is much nearer to WSGI and called [pylons][pylons]. Django is an awesome framework but only as
 long as you don't want to distribute your application. It's if you have to
 create a webpage in no time.  Pylons on the other hand requires more
 developer interaction and your applications are a lot easier to deploy.
@@ -327,31 +327,31 @@ complex than without the "help" of the framework)
 
 For that some utility libraries exist:
 
-- [Paste](http://www.pythonpaste.org/) — used by pylons behind the scenes.
+- [Paste][paste] — used by pylons behind the scenes.
 Implements request and response objects. Ships many middlewares.
 
-- [Werkzeug](http://werkzeug.pocoo.org/) — minimal WSGI library we wrote
+- [Werkzeug][werkzeug] — minimal WSGI library we wrote
 for pocoo. Ships unicode away request and response objects as well as an
 advanced URL mapper and a interactive debugger.
 
-- [Luke Arno's WSGI helpers](http://lukearno.com/projects/) —
+- [Luke Arno's WSGI helpers][luke-arno-s-wsgi] —
 various WSGI helpers in independent modules by Luke Arno.
 
 There are also many middlewares out there. Just look for them at
-the [Cheeseshop](http://cheeseshop.python.org/pypi?:action=search&term=wsgi).
+the [Cheeseshop][cheeseshop].
 
 ### Template Engines
 
 Here a list of template engines I often use and recommend:
 
-- [Genshi](http://genshi.edgewall.org/) — the world's best XML template
+- [Genshi][genshi] — the world's best XML template
 engine. But quite slow, so if you need a really good performance you have
 to go with something else.
 
-- [Mako](http://www.makotemplates.org/) — stupidely fast text based
+- [Mako][mako] — stupidely fast text based
 template engine. It's a mix of ERB, Mason and django templates.
 
-- [Jinja2](http://jinja.pocoo.org/) — sandboxed, designer friendly and
+- [Jinja2][jinja2] — sandboxed, designer friendly and
 quite fast, text based template engine. Of course my personal choice :D
 
 ## Conclusion
@@ -361,3 +361,15 @@ it's too complicated have a look at werkzeug and paste, they make things a
 lot easier without limiting you.
 
 I hope this article was useful.
+
+[pep-333]: http://www.python.org/dev/peps/pep-0333/
+[werkzeug]: http://werkzeug.pocoo.org/
+[paste]: http://www.pythonpaste.org/
+[flup]: http://trac.saddi.com/flup
+[django]: http://www.djangoproject.com/
+[pylons]: http://www.pylonshq.com/
+[luke-arno-s-wsgi]: http://lukearno.com/projects/
+[cheeseshop]: http://cheeseshop.python.org/pypi?:action=search&term=wsgi
+[genshi]: http://genshi.edgewall.org/
+[mako]: http://www.makotemplates.org/
+[jinja2]: http://jinja.pocoo.org/

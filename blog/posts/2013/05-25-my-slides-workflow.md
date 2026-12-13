@@ -64,7 +64,7 @@ point and picked black/white + one or two colors.  When I do presentations
 with strong background colors however this might take me multiple hours to
 feel happy with the end result.
 
-I generally use [Colourlovers](http://www.colourlovers.com/palettes) for
+I generally use [Colourlovers][colourlovers] for
 a basic inspiration for colors that work together.  The initial color I
 generally pick from the topic of the presentation.  For instance for my
 MongoDB presentation I decided on an earthy brown due to the official
@@ -89,8 +89,8 @@ instead I get inspired by my surroundings.
 Once I have the colors I try to find fonts that go with it.  Unlike
 colors, fonts are usually not free.  Because my only use for fonts are
 presentations I typically try to stay within the choices provided by
-[Google Webfonts](http://www.google.com/webfonts) and
-[Font Squirrel](http://www.fontsquirrel.com/).
+[Google Webfonts][google-webfonts] and
+[Font Squirrel][font-squirrel].
 
 Before I pick fonts I go through my notes and decide on how many I want
 and of which category.  At the bare minimum I pick one for headlines and
@@ -126,17 +126,17 @@ like sticking to that.
 
 Some fonts I used on recent presentations:
 
-- [Dosis](http://www.google.com/fonts/specimen/Dosis) as a general
+- [Dosis][dosis] as a general
 sans-serif headline and body font.  Comes in different weights from
 very light to very heavy.
 
-- [Monofur](http://www.dafont.com/monofur.font) as a monospace font.
+- [Monofur][monofur] as a monospace font.
 It's very light but also only comes in one weight.
 
-- [Nanum Pen Script](http://www.whatfontis.com/Nanum-Pen-Script-OTF.font) as a font for
+- [Nanum Pen Script][nanum-pen-script] as a font for
 notes.  It looks like nice but messy handwriting.
 
-- [Overlook](http://www.fontsquirrel.com/fonts/overlock) as a sans
+- [Overlook][overlook] as a sans
 serif font for headlines.
 
 ## Applications
@@ -188,10 +188,19 @@ something you can copy/paste into keynote and it will show up correctly.
 ## Artwork
 
 Where to get artwork?  Images are simple as flickr has a [Creative Commons
-Search](http://www.flickr.com/search/?l=cc&mt=all&adv=1&w=all&q=searchword+here&m=text).
+Search][creative-commons-search].
 Vector art is harder.  One of the reasons I stick to lineart for many
 presentations and websites is that that one is easy to create.  Inkscape
 has awesome vectorization support.  Just draw something and make a
 photograph or prepare a picture with gimp, then vectorize it and fix up
 some issues.  Sometimes I just trace photos, gets the job done just as
 well.
+
+[colourlovers]: http://www.colourlovers.com/palettes
+[google-webfonts]: http://www.google.com/webfonts
+[font-squirrel]: http://www.fontsquirrel.com/
+[dosis]: http://www.google.com/fonts/specimen/Dosis
+[monofur]: http://www.dafont.com/monofur.font
+[nanum-pen-script]: http://www.whatfontis.com/Nanum-Pen-Script-OTF.font
+[overlook]: http://www.fontsquirrel.com/fonts/overlock
+[creative-commons-search]: http://www.flickr.com/search/?l=cc&mt=all&adv=1&w=all&q=searchword+here&m=text

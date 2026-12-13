@@ -60,7 +60,7 @@ the website of my parents.  I knew that I did not want that to be
 WordPress or something that needs security updates so about two years ago
 I started to investigate that options there are.
 
-After a ton of toying around I ended up using [Frozen-Flask](http://pythonhosted.org/Frozen-Flask/) for that project.  It was neat
+After a ton of toying around I ended up using [Frozen-Flask][frozen-flask] for that project.  It was neat
 because it allowed me to structure the website exactly like I wanted.
 However it also meant that whenever text started to change I needed to
 spend time on it.  Thus I had to investigate CMS solutions again.
@@ -139,19 +139,19 @@ programming something with Flask or Django.
 If you want to learn more about it, there are quite a few resources at
 this point:
 
-- [The Lektor Website](https://www.getlektor.com/), with documentation
+- [The Lektor Website][lektor-website], with documentation
 and all that cool stuff.
 
-- [Introduction Blog Post](https://www.getlektor.com/blog/2015/12/hello-lektor/),
+- [Introduction Blog Post][introduction-blog-post],
 with some more back story and explanations of how it works.
 
-- [A Few Guides](https://www.getlektor.com/docs/guides/) on how to
+- [A Few Guides][few-guides] on how to
 build blogs, portfolio websites, etc.
 
-- [A Quickstart](https://www.getlektor.com/docs/quickstart/) with a
+- [A Quickstart][quickstart] with a
 screencast to show the basics.
 
-- [A Deployment Guide for Lektor + GitHub Pages](https://www.getlektor.com/docs/deployment/travisci/) that shows how
+- [A Deployment Guide for Lektor + GitHub Pages][deployment-guide-for-lektor] that shows how
 to put something up with the help of Travis-CI (which also includes a
 short screencast).
 
@@ -171,3 +171,10 @@ projects and alter the bus factor of them.
 There is far too much in Lektor to be able to cover it in a single blog
 post so I will probably write a bit more about some of the really cool
 things about in in the next few weeks.  Enjoy!
+
+[frozen-flask]: http://pythonhosted.org/Frozen-Flask/
+[lektor-website]: https://www.getlektor.com/
+[introduction-blog-post]: https://www.getlektor.com/blog/2015/12/hello-lektor/
+[few-guides]: https://www.getlektor.com/docs/guides/
+[quickstart]: https://www.getlektor.com/docs/quickstart/
+[deployment-guide-for-lektor]: https://www.getlektor.com/docs/deployment/travisci/

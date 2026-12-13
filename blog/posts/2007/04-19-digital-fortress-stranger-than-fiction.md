@@ -22,7 +22,7 @@ facets:
 
 # Digital Fortress — Stranger Than Fiction
 
-I don't rant that often about books. But when I read [that](http://www.danbrown.com/novels/digital_fortress/reviews.html) book I
+I don't rant that often about books. But when I read [that][danbrown-reviews] book I
 nearly had to vomit. I seldom read such a piece of crap.
 
 ## Synopsis
@@ -217,3 +217,5 @@ this rant since there are enough inconsistencies and other wrong things
 in the book, but I'm out of time.
 
 The book is boring and the plot childish. Not worth the money.
+
+[danbrown-reviews]: http://www.danbrown.com/novels/digital_fortress/reviews.html

@@ -23,13 +23,13 @@ facets:
 # Agentic Coding Recommendations
 
 There is currently an explosion of people sharing their experiences with
-agentic coding.  After my last [two](/2025/6/4/changes/) [posts](/2025/6/10/genai-criticism/) on the topic, I received quite a few
+agentic coding.  After my last [two][two] [posts][posts] on the topic, I received quite a few
 questions about my own practices.  So, here goes nothing.
 
 ## Preface
 
 For all intents and purposes, here's what I do: I predominently use
-[Claude Code](https://www.anthropic.com/claude-code) with the cheaper
+[Claude Code][claude-code] with the cheaper
 Max subscription for $100 a month [^1].  That works well for several
 reasons:
 
@@ -52,7 +52,7 @@ innovation here is insane; what was true a month ago barely holds true
 today.  That's why I'm sticking to concepts I believe have staying power.
 
 If you want to a small session of me working on an Open Source library
-with it, I have [a recording you can watch](https://www.youtube.com/watch?v=sQYXZCUvpIc).
+with it, I have [a recording you can watch][recording-you-can-watch].
 
 ## The Basics
 
@@ -70,7 +70,7 @@ barely use it, but I do use it.  The reason I barely use it is because
 Claude Code is very capable of just running regular tools.  So MCP for me
 is really only needed if I need to give Claude access to something that
 finds too hard to use otherwise.  A good example for this is the
-[playwright-mcp](https://github.com/microsoft/playwright-mcp) for
+[playwright-mcp][playwright-mcp] for
 browser automation.  I use it because I haven't found anything better yet.
 But for instance when I want my agent to poke around in my database, I
 just uses whatever it finds to be available.  In my case it loves to use
@@ -160,7 +160,7 @@ starts my services via a process manager. I made two key changes to what I
 normally do:
 
 1. I had to protect the process manager against being spawend a second
-time when it's already running.  I use a [fork of shoreman](https://gist.github.com/mitsuhiko/8ca80fda0bf48045d54bcd34d76ad887)
+time when it's already running.  I use a [fork of shoreman][fork-of-shoreman]
 which writes a pidfile.  When spanwed a second time it errors and logs
 "services already running".  Why does that matter?  Because the agent
 sometimes does not know if the server is already running and otherwise
@@ -259,13 +259,13 @@ successful path at all.  Be even more conservative about upgrades than
 before.
 
 Likewise with AI I strongly prefer more code generation over using more
-dependencies.  I wrote about why you [should write your own code](/2025/1/24/build-it-yourself/) before, but the more I work with
+dependencies.  I wrote about why you [should write your own code][should-write-your-own] before, but the more I work with
 agentic coding, the more I am convinced of this.
 
 ## Write Simple Code
 
 Simple code significantly outperforms complex code in agentic contexts.  I
-just recently wrote about [ugly code](https://lucumr.pocoo.org/2025/2/20/ugly-code/) and I think in the
+just recently wrote about [ugly code][ugly-code] and I think in the
 context of agents this is worth re-reading.  Have the agent do "the
 dumbest possible thing that will work".
 
@@ -295,7 +295,7 @@ Avoid them, or find a way to quickly segment stuff out.
 Your initial shared state is just the file system and a second check-out
 will do.  But really I don't have an amazing solution yet.  There are some
 good initial attempts.  For instance one of the tools to watch is
-[container-use](https://github.com/dagger/container-use).  It's an MCP
+[container-use][container-use].  It's an MCP
 server that instructs Claude or other agents to run their experiments
 entirely in Docker.
 
@@ -334,6 +334,21 @@ adaptable, and happy coding!
 
 [^1]: This is not an advertisment for Claude Code.  It's just the agent I
 use at the moment.  What else is there?  Alternatives that are similar
-in their user experiences are [OpenCode](https://github.com/sst/opencode), [goose](https://block.github.io/goose/), [Codex](https://github.com/openai/codex) and many others.  There is also
-[Devin](https://devin.ai/) and Cursor's [background agents](https://docs.cursor.com/background-agent) but they work a bit
+in their user experiences are [OpenCode][opencode], [goose][goose], [Codex][codex] and many others.  There is also
+[Devin][devin] and Cursor's [background agents][background-agents] but they work a bit
 different in that they run in the cloud.
+
+[two]: /2025/6/4/changes/
+[posts]: /2025/6/10/genai-criticism/
+[claude-code]: https://www.anthropic.com/claude-code
+[recording-you-can-watch]: https://www.youtube.com/watch?v=sQYXZCUvpIc
+[playwright-mcp]: https://github.com/microsoft/playwright-mcp
+[fork-of-shoreman]: https://gist.github.com/mitsuhiko/8ca80fda0bf48045d54bcd34d76ad887
+[should-write-your-own]: /2025/1/24/build-it-yourself/
+[ugly-code]: https://lucumr.pocoo.org/2025/2/20/ugly-code/
+[container-use]: https://github.com/dagger/container-use
+[opencode]: https://github.com/sst/opencode
+[goose]: https://block.github.io/goose/
+[codex]: https://github.com/openai/codex
+[devin]: https://devin.ai/
+[background-agents]: https://docs.cursor.com/background-agent

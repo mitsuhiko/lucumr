@@ -56,7 +56,7 @@ Fast forward a few years later.  The removal of binary distributions has
 become noticed very painfully as people started more and more cloud
 deployment and having to recompile C libraries on every single machine is
 no fun.  Because eggs at that point were poorly understood I assume, they
-were reimplemented on top of newer PEPs and called [wheels](http://www.python.org/dev/peps/pep-0427/).
+were reimplemented on top of newer PEPs and called [wheels][wheels].
 
 As a general information before we dive in: I'm assuming that you are in
 all cases operating out of a virtualenv.
@@ -230,7 +230,7 @@ simple situations, but what do you do if you have multiple in-house Python
 packages that depend on each other?  It quickly falls apart.
 
 Thankfully Holker Krekel sat down last year and build a solution for this
-problem called [devpi](http://doc.devpi.net/).  DevPI is essentially a
+problem called [devpi][devpi].  DevPI is essentially a
 practical hack around how pip interacts with PyPI.  Once you have DevPI
 installed on your own computer it acts as a transparent proxy in front of
 PyPI and you can point pip to install from your local DevPI server instead
@@ -342,3 +342,6 @@ virtualenv and will automatically include the correct paths.
 
 So there you have it.  Python on wheels.  It's there, it kinda works, and
 it's probably worth your time.
+
+[wheels]: http://www.python.org/dev/peps/pep-0427/
+[devpi]: http://doc.devpi.net/

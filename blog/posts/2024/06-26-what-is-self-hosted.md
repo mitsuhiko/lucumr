@@ -22,8 +22,8 @@ facets:
 
 # What is Self Hosted? What is a Stack?
 
-My colleague [Ben Vingar](https://x.com/bentlegen/) wrote a tool called
-[Counterscale](https://counterscale.dev/) which I would describe as
+My colleague [Ben Vingar][ben-vingar] wrote a tool called
+[Counterscale][counterscale] which I would describe as
 "deploy your own analytics".  Except there is a catch: it needs Cloudflare
 to run.  Is it really self hosted if your only way to deploy it is some
 proprietary cloud vendor?
@@ -131,3 +131,6 @@ Yet maybe over time we can see more of a "SaaS in a box" kind of
 experience.  A thing you run, that you can plug your newfangled,
 serverless mini tools in, that can leverage auth and all the needs of a
 modern web application like queues, column stores, caches etc.
+
+[ben-vingar]: https://x.com/bentlegen/
+[counterscale]: https://counterscale.dev/

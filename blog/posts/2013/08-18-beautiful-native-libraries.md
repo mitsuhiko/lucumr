@@ -630,7 +630,7 @@ sitting around.
 
 What if you don't want to deal with Visual Studio because it's not your
 toolchain of choice?  What if you want to keep solutions and makefiles in
-sync?  The answer to that question is [premake](http://industriousone.com/premake) or [cmake](http://www.cmake.org/).  Which of the two you use depends largely on
+sync?  The answer to that question is [premake][premake] or [cmake][cmake].  Which of the two you use depends largely on
 you.  Both can generate Makefiles, XCode or Visual Studio solutions out of
 a simple definition script.
 
@@ -653,7 +653,7 @@ to enjoy, you can use them in a variety of languages.  What better way is
 there to test your API by using it from a language that is not C++?
 
 In my case I am using Python to test my libraries.  More to the point: I'm
-using [py.test](http://pytest.org/) and [CFFI](http://cffi.readthedocs.org/) to test my library.  This has a couple
+using [py.test][py-test] and [CFFI][cffi] to test my library.  This has a couple
 of big advantages over directly doing it in C/C++.
 
 The biggest advantage is the increased iteration speed.  I do not have to
@@ -663,7 +663,7 @@ py.test's good assert statement.  I write myself helpers to print out
 information and to convert data between my library and Python and I get
 all the benefit of good error reporting.
 
-The second advantage is good isolation.  [pytest-xdist](https://pypi.python.org/pypi/pytest-xdist) is a plugin for py.test
+The second advantage is good isolation.  [pytest-xdist][pytest-xdist] is a plugin for py.test
 that adds the `--boxed` flag to py.test which runs each test in a
 separate process.  That's amazingly useful if you have tests that might
 crash due to a segfault.  If you enable coredumps on your system you can
@@ -799,3 +799,9 @@ sure that the user of a library finds a Visual Studio solution and
 makefile in place.
 
 That's it!  Happy library building!
+
+[premake]: http://industriousone.com/premake
+[cmake]: http://www.cmake.org/
+[py-test]: http://pytest.org/
+[cffi]: http://cffi.readthedocs.org/
+[pytest-xdist]: https://pypi.python.org/pypi/pytest-xdist

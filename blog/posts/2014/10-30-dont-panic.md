@@ -154,7 +154,7 @@ that it's not exactly an operation that comes natural to program
 execution, at least not on modern processors.  When you want to fly
 through some stack frames you need to figure out what was the previous
 stack frame.  On AMD64 for instance there is no guaranteed way to get a
-stacktrace at all without implementing [DWARF](http://www.dwarfstd.org/).  However stack unwinding does have the
+stacktrace at all without implementing [DWARF][dwarf].  However stack unwinding does have the
 assumed benefit that because you are generally not going down the error
 path, there are less branches to take when a function returns as the
 calling frame does not have to check for an error result.  If an error
@@ -287,3 +287,5 @@ Until we arrive there, I don't think disabling of stack unwinding would be
 a good idea.  On the long run however I hope it's a goal because it would
 make Rust both more portable and interesting as a language to write
 reusable libraries in.
+
+[dwarf]: http://www.dwarfstd.org/

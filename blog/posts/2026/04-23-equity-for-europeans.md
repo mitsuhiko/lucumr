@@ -28,7 +28,7 @@ showing up: **equity**.
 Coming from a German-speaking, central European background, I found it
 surprisingly hard to fully internalize what that word means.  More than that, I
 find it very [hard to talk with other
-Europeans](https://x.com/mitsuhiko/status/2047321138104045974) about it.  Worst
+Europeans][hard-to-talk-with] about it.  Worst
 of all it's almost impossible to explain it in German without either sounding
 overly technical or losing an important part of the meaning.
 
@@ -61,9 +61,9 @@ things.
 In the English language, "equity" often carries multiple things at once.  I
 believe the following ones to be the most important ones:
 
-1. A legal-fairness dimension: historically tied to [equity in law](https://en.wikipedia.org/wiki/Equity_(law))
-2. A financial-accounting dimension: residual [value after debt](https://en.wikipedia.org/wiki/Equity_(finance))
-3. A cultural dimension: ownership as a [path to wealth and agency](https://en.wikipedia.org/wiki/Intergenerational_equity)
+1. A legal-fairness dimension: historically tied to [equity in law][equity-in-law]
+2. A financial-accounting dimension: residual [value after debt][value-after-debt]
+3. A cultural dimension: ownership as a [path to wealth and agency][path-to-wealth-and]
 
 If you open Wikipedia, you will find many more distinct meanings of equity, but
 they all relate to much the same concept, just from different angles.
@@ -86,12 +86,12 @@ French and Latin (*equité* / *aequitas*).
 
 Historically, English law had separate traditions: common law courts and courts
 of equity (especially the
-[Court of Chancery](https://en.wikipedia.org/wiki/Court_of_Chancery)).  Equity in law was
+[Court of Chancery][court-of-chancery]).  Equity in law was
 about fairness, conscience, and remedies where strict common law rules were too
 rigid.  Take mortgages for instance: in older English practice, a mortgage could
 transfer title as security.  Under strict common law, missing a deadline could
 mean losing the property entirely.  Courts of equity developed the "[equity of
-redemption](https://en.wikipedia.org/wiki/Equity_of_redemption)": a borrower
+redemption][equity-of-redemption]": a borrower
 could still redeem by paying what was owed.
 
 That equitable interest became foundational for how ownership and claims were
@@ -179,4 +179,12 @@ risk, and their future.
 Not because we should imitate America, but because this mental model helps
 people make clearer decisions about ownership, incentives, and long-term agency.
 For Europe, [that shift feels long
-overdue](https://lucumr.pocoo.org/2025/10/21/eu-resigation/).
+overdue][that-shift-feels-long].
+
+[hard-to-talk-with]: https://x.com/mitsuhiko/status/2047321138104045974
+[equity-in-law]: https://en.wikipedia.org/wiki/Equity_(law)
+[value-after-debt]: https://en.wikipedia.org/wiki/Equity_(finance)
+[path-to-wealth-and]: https://en.wikipedia.org/wiki/Intergenerational_equity
+[court-of-chancery]: https://en.wikipedia.org/wiki/Court_of_Chancery
+[equity-of-redemption]: https://en.wikipedia.org/wiki/Equity_of_redemption
+[that-shift-feels-long]: https://lucumr.pocoo.org/2025/10/21/eu-resigation/

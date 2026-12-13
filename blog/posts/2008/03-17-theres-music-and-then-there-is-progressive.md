@@ -25,7 +25,7 @@ facets:
 Many of you probably already know that I'm one of those metalheads. But
 mainly because the number of concept albums is a lot higher compared to
 other genres and that most of the songs are very technical and tell a
-story. There is one metal subgenre I like most: [progressive metal](http://en.wikipedia.org/wiki/Progressive_metal). There are tons of
+story. There is one metal subgenre I like most: [progressive metal][progressive-metal]. There are tons of
 bands in said genre and some of them go into the direction of
 progressive rock (or the other way round of course). I would compare
 progressive metal more with Jazz and classical music than with thrash
@@ -52,7 +52,7 @@ is my all time favorite collection of progressive metal albums.
 a stranger that works in the weapon industry who begins to have doubts
 about the morality of his profession. He realizes that he's just a part
 of a big "machine". The album then follows him on his voyage around the
-work that finally ends at [Lake Karachay](http://en.wikipedia.org/wiki/Lake_Karachay), the concrete lake, a
+work that finally ends at [Lake Karachay][lake-karachay], the concrete lake, a
 lake in the former USSR where so much nuclear waste was dumped over the
 past fifty years that if one stood by the shore for one hour the
 radiation would be lethal.
@@ -69,7 +69,7 @@ continues with ascending keys in the eight songs. The first song is in
 F, the negative time of the second one F#, the second one G, the
 negative of the third is G# and so on, all the way up to the next F
 which finishes the octave and the album. You can read a detailed
-analysis of the album [at spatang.com](http://dt.spatang.com/octavarium.php).
+analysis of the album [at spatang.com][at-spatang-com].
 
 It's hard for me to select *the* Dream Theater album as all of them are
 incredible pieces of music but Octavarium is one of my personal
@@ -123,3 +123,7 @@ There are tons of good conceptual albums and progressive metal bands but
 time is rare and I could only pick a few of them. As I said earlier: if
 you like metal but never "tasted" progressive metal so far, give it a
 try :-)
+
+[progressive-metal]: http://en.wikipedia.org/wiki/Progressive_metal
+[lake-karachay]: http://en.wikipedia.org/wiki/Lake_Karachay
+[at-spatang-com]: http://dt.spatang.com/octavarium.php

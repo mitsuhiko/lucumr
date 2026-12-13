@@ -117,7 +117,8 @@ def facet_definitions():
 _FENCE_RE = re.compile(r"^\s*(```|~~~)")
 _HEADING_RE = re.compile(r"^(#{1,6})\s")
 _LIST_RE = re.compile(r"^\s*([-*+]|\d+[.)])\s")
-_LINK_RE = re.compile(r"\]\(")
+_LINK_RE = re.compile(r"\]\(|\]\[[^\]]+\]")
+_LINK_DEF_RE = re.compile(r"^ {0,3}\[[^\]^][^\]]*\]:\s")
 MAX_SHAPE_BLOCKS = 400
 
 
@@ -165,6 +166,8 @@ def post_shape(markdown):
         if not stripped:
             flush()
             continue
+        if _LINK_DEF_RE.match(line):
+            continue  # reference link definitions are not content
         heading = _HEADING_RE.match(stripped)
         if heading:
             flush()

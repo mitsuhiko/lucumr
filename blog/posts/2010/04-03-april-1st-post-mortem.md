@@ -24,10 +24,10 @@ facets:
 # April 1st Post Mortem
 
 This year I decided to finally do what I planned for quite some time: an
-April's fool joke. (I did contribute a bit to [PEP 3117](http://www.python.org/dev/peps/pep-3117/), but that does not count).
+April's fool joke. (I did contribute a bit to [PEP 3117][pep-3117], but that does not count).
 This year I decided to make a little joke about Python microframeworks
 (micro-web-frameworks?) and wrote a little thing, and created a website
-and screencast for it: [denied.immersedcode.org](http://denied.immersedcode.org/).
+and screencast for it: [denied.immersedcode.org][denied-immersedcode-org].
 
 I did expect some responses to that, but I was a little bit surprised by
 some of them though. So here my full disclosure of the april's fool
@@ -51,7 +51,7 @@ Denied consists of 160 lines of code that implements a very basic WSGI
 application based on Werkzeug and Jinja2 that incorporates really stupid
 ideas into the code:
 
-- it [stores state in the module](http://lucumr.pocoo.org/2009/7/24/singletons-and-their-problems-in-python)
+- it [stores state in the module][stores-state-in-the]
 and uses implicitly defined data structures
 
 - there is a function that accepts both a template filename or a
@@ -196,3 +196,7 @@ standard library which I think is a terrible idea. One dependency might
 not be as good as no dependency, but with Tarek Ziade's tremendous work
 on packaging with Python that should not be a problem in the near
 future.
+
+[pep-3117]: http://www.python.org/dev/peps/pep-3117/
+[denied-immersedcode-org]: http://denied.immersedcode.org/
+[stores-state-in-the]: http://lucumr.pocoo.org/2009/7/24/singletons-and-their-problems-in-python

@@ -40,7 +40,7 @@ Fireteam many of my projects would be in a worse state now.
 Which is why I'm very excited to be able to join a company that makes
 money while combining my passion (which is building tools and libraries
 that make developer's lifes better) with my favourite development model
-(which is Open Source) by joining [Sentry](https://getsentry.com/) as a
+(which is Open Source) by joining [Sentry][sentry] as a
 partner.
 
 Sentry is one of the tools that have stuck with me since shortly after its
@@ -59,3 +59,5 @@ decided to join them in their endeavours.
 Initially we're going to focus on making Sentry the best that it can be,
 but you can probably expect some cool Open Source technology coming from
 us in the near future.
+
+[sentry]: https://getsentry.com/

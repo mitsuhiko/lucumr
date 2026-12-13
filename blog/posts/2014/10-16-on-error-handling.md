@@ -78,7 +78,7 @@ fn load_document() -> Result<Document, DatabaseError> {
 As you can see, the `try!` macro makes things quite straightforward.
 There is however quite a big problem with it, and that is that all the
 errors from the function have to be the same.  In many cases that is just
-wrong.  A good example is my [redis-rs](http://github.com/mitsuhiko/redis-rs) library.  Since all operations
+wrong.  A good example is my [redis-rs][redis-rs] library.  Since all operations
 are happening over sockets you can either get an `IOError` or you might be
 presented with a redis specific error.
 
@@ -123,7 +123,7 @@ interpreter state to figure out what exactly happened.
 
 ## What Rust has in Mind
 
-[One of the proposals](https://github.com/aturon/rfcs/blob/error-chaining/active/0000-error-chaining.md)
+[One of the proposals][one-of-the-proposals]
 for Rust currently introduce a new concept which combines various
 different approaches by changing how errors would propagate.  It sticks
 with the general idea that your functions return your errors but it
@@ -184,7 +184,7 @@ introspection.
 
 ## From try! To Navigation
 
-But this is not where Rust wants to stop.  There is [another RFC](https://github.com/rust-lang/rfcs/pull/243) which proposes an operator
+But this is not where Rust wants to stop.  There is [another RFC][another-rfc] which proposes an operator
 to replace the `try!` macro with an operator and it's actually really
 neat.
 
@@ -199,7 +199,7 @@ fn load_document() -> Result<Document, DatabaseError> {
 
 This is quite a dramatic improvement over the initial version.  There are
 even more things proposed that would go quite far in emulating exceptions
-without exceptions.  For more information [read the RFC](https://github.com/rust-lang/rfcs/pull/243).
+without exceptions.  For more information [read the RFC][another-rfc].
 
 ## And in Python?
 
@@ -216,3 +216,7 @@ correctly there really is no reason for not catching down and rethrowing
 internal exceptions through one exception type of the library.  Having to
 only deal with a `RequestFailed` exception is much more convenient and
 future proof.
+
+[redis-rs]: http://github.com/mitsuhiko/redis-rs
+[one-of-the-proposals]: https://github.com/aturon/rfcs/blob/error-chaining/active/0000-error-chaining.md
+[another-rfc]: https://github.com/rust-lang/rfcs/pull/243

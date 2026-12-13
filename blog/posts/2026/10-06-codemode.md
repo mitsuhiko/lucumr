@@ -24,10 +24,10 @@ facets:
 
 More than a year ago I wrote a few posts here that recommended people not to
 load custom tools into their context (or
-[MCP](https://en.wikipedia.org/wiki/Model_Context_Protocol) servers) but to just
+[MCP][mcp] servers) but to just
 use more scripts.  Most importantly I wrote that [Code Is All You
-Need](/2025/7/3/tools/) and I wrote about that [MCP needs
-code](/2025/8/18/code-mcps/).  With Pi 1.0 we now added MCP support via Codemode
+Need][code-is-all-you] and I wrote about that [MCP needs
+code][mcp-needs-code].  With Pi 1.0 we now added MCP support via Codemode
 which in some ways is a long time coming, but then also maybe somewhat
 surprising to some.  So I want to share some updated thoughts on this blog on
 what this all means.
@@ -38,7 +38,7 @@ When a harness like Pi provides tools for an LLM to call, it does so by
 supplying some tool definitions which then translate into some token structure
 on the server side.  Whether a model is encouraged to call a tool is the result
 of the reinforcement learning process.  Something [I wrote about
-before](/2026/7/4/better-models-worse-tools/) if you want to learn more.
+before][i-wrote-about-before] if you want to learn more.
 
 One of the reasons we strongly lean towards CLI and bash is because it allows
 easy composition of calls, and because the model also learns how the file system
@@ -75,7 +75,7 @@ harness brain and the target environment that runs bash and executes the tools.
 And splitting this in half has some really important consequences.  For a start
 it means that they are running on different file systems and they have different
 levels of trust.  If you for instance use a sandboxing solution [like
-Gondolin](https://earendil-works.github.io/gondolin/) your bash stuff will be
+Gondolin][like-gondolin] your bash stuff will be
 sandboxed just fine, but the harness itself will not be.
 
 ## Orchestrating The Harness
@@ -92,7 +92,7 @@ If you are not familiar with Codemode, it's basically just a way to issue
 tool calls from within some language, in our case JavaScript.  That allows you
 to compose those calls without necessarily going through the LLM's context.
 Credit for naming goes to our friends at Cloudflare [who coined
-it](https://blog.cloudflare.com/code-mode/).
+it][who-coined-it].
 
 For instance if you issue a bash call as a regular tool call in the LLM, then
 we only throw the trailing 2000 lines into the context and if the agent wants
@@ -159,7 +159,7 @@ that image back to bash.
 
 ### Classifying Things
 
-Similar things apply to classifier models such as [Jev](https://typesafe.ai/).
+Similar things apply to classifier models such as [Jev][jev].
 They also do not fit well into the workflows of an agent through the typical
 tools.  But rather than making a bespoke tool available, Codemode just allows
 the agent to reach into the AI SDK and invoke those directly.  Here you can see
@@ -427,3 +427,10 @@ models is also something that needs to be fleshed out.  So it's for sure not a
 perfect solution yet, but it's quite a useful pattern that I expect us to
 leverage more.
 
+[mcp]: https://en.wikipedia.org/wiki/Model_Context_Protocol
+[code-is-all-you]: /2025/7/3/tools/
+[mcp-needs-code]: /2025/8/18/code-mcps/
+[i-wrote-about-before]: /2026/7/4/better-models-worse-tools/
+[like-gondolin]: https://earendil-works.github.io/gondolin/
+[who-coined-it]: https://blog.cloudflare.com/code-mode/
+[jev]: https://typesafe.ai/

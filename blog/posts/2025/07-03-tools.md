@@ -23,7 +23,7 @@ facets:
 # Tools: Code Is All You Need
 
 If you've been following me on Twitter, you know I'm not a big fan of MCP
-([Model Context Protocol](https://en.wikipedia.org/wiki/Model_Context_Protocol))
+([Model Context Protocol][model-context-protocol])
 right now.  It's not that I dislike the idea; I just haven't found it to work as
 advertised.  In my view, MCP suffers from two major flaws:
 
@@ -223,11 +223,16 @@ is possible.  LLMs can do so much more if you give them the power to write code.
 Here are some more posts you might want to read or videos you might want to
 watch:
 
-* My [Agentic Coding Talk](https://www.youtube.com/watch?v=nfOVgz_omlU) where
+* My [Agentic Coding Talk][agentic-coding-talk] where
   I go into this topic a bit.
-* Drew Breunig's post "[How to fix your context](https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html)"
+* Drew Breunig's post "[How to fix your context][how-to-fix-your]"
   which covers some attempts to improve MCP tool selection if you cannot avoid
   it.
-* Manuel Odendahl's excellent "[MCPs are Boring](https://www.youtube.com/watch?v=J3oJqan2Gv8)"
+* Manuel Odendahl's excellent "[MCPs are Boring][mcps-are-boring]"
   talk from AI Engineer that was one of the first to point to the challenges
   with MCP.
+
+[model-context-protocol]: https://en.wikipedia.org/wiki/Model_Context_Protocol
+[agentic-coding-talk]: https://www.youtube.com/watch?v=nfOVgz_omlU
+[how-to-fix-your]: https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html
+[mcps-are-boring]: https://www.youtube.com/watch?v=J3oJqan2Gv8

@@ -22,11 +22,11 @@ facets:
 
 # Congratulations: We Now Have Opinions on Your Open Source Contributions
 
-I wrote plenty [about](/2022/1/10/dependency-risk-and-funding/)
-[supply-chain](/2019/7/29/dependency-scaling/) [issues](/2016/3/24/open-source-trust-scaling/) and I'm afraid I
+I wrote plenty [about][about]
+[supply-chain][supply-chain] [issues][issues] and I'm afraid I
 have more opinions I would like to share.  On Friday I along many others
 in the Python community "congratulated" me on having created
-[a critical package](https://pypi.org/security-key-giveaway/).
+[a critical package][critical-package].
 Once packages are within a certain level of adoption compared to the
 global downloads, they are considered critical.  Currently if you
 maintain a "critical" package it means that you need to enroll a multi factor
@@ -88,7 +88,7 @@ immutability of assets, and instead we use an independent layer of the index to
 enforce policies.
 
 In the Rust world Mozilla started a project that looks quite promising called
-[cargo-vet](https://github.com/mozilla/cargo-vet).  It's based on the idea
+[cargo-vet][cargo-vet].  It's based on the idea
 that the users of packages can vet dependencies and most importantly individual
 versions of them.  You can share your vettings with others or at least within
 your organization.  There is an interactive tool that assists you in the
@@ -124,3 +124,9 @@ already accepted.
 Maybe we can find a future for package indexes where maintainers of packages are
 not burdened further because the internet started depending on it.  It's not the
 fault of the creator that their creation became popular.
+
+[about]: /2022/1/10/dependency-risk-and-funding/
+[supply-chain]: /2019/7/29/dependency-scaling/
+[issues]: /2016/3/24/open-source-trust-scaling/
+[critical-package]: https://pypi.org/security-key-giveaway/
+[cargo-vet]: https://github.com/mozilla/cargo-vet

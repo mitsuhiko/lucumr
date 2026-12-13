@@ -23,8 +23,8 @@ facets:
 
 # Nameko for Microservices
 
-In December some of the tech guys at [onefinestay](http://www.onefinestay.com/) invited me over to London to do some
-general improvements on their [nameko](http://nameko.readthedocs.org/en/latest/) library.  This collaboration
+In December some of the tech guys at [onefinestay][onefinestay] invited me over to London to do some
+general improvements on their [nameko][nameko] library.  This collaboration
 came together because nameko was pretty similar to how I generally like to
 build certain infrastructure and I had some experience with very similar
 systems.
@@ -282,3 +282,6 @@ Python3.
 
 If you haven't tried this sort of service setup yet, you might want to
 give Nameko a try.
+
+[onefinestay]: http://www.onefinestay.com/
+[nameko]: http://nameko.readthedocs.org/en/latest/

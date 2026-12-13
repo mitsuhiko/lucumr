@@ -53,10 +53,12 @@ Lastly that way I don't waste valuable CPU time on our already overloaded
 pocoo box and can move the blog around as necessary.
 
 In case you are interested in the script that generates this website, head
-over to [it's github page](http://github.com/mitsuhiko/rstblog).
+over to [it's github page][it-s-github-page].
 
 But where did the existing content go?  I am currently in the process of
 sorting out useful blog posts and useless stuff I posted here.  The former
 will come back, nicely formatted and updated as necessary, the rest will
 move to a different URL with the original site design and comments
 preserved.
+
+[it-s-github-page]: http://github.com/mitsuhiko/rstblog

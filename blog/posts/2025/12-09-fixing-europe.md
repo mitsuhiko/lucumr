@@ -23,7 +23,7 @@ facets:
 # Let's Destroy The European Union!
 
 Elon Musk [is not
-happy](https://www.politico.eu/article/elon-musk-threatens-response-against-individuals-who-imposed-e120m-x-penalty/)
+happy][is-not-happy]
 with the EU fining his X platform and is currently on a tweet rampage
 complaining about it.  Among other things, he wants the whole EU to be
 abolished.  He sadly is hardly the first wealthy American to share their
@@ -35,7 +35,7 @@ the US; it's popular over here too.  Something that greatly concerns me.
 ## We Have Genuine Problems
 
 There is definitely a bunch of stuff we might want to fix over here.  [I have
-complained about our culture](/2025/10/21/eu-resigation/) before. Unfortunately,
+complained about our culture][i-have-complained-about] before. Unfortunately,
 I happen to think that our challenges are not coming from politicians or civil
 servants, but from us, the people.  Europeans don't like to take risks and are
 quite pessimistic about the future compared to their US counterparts.
@@ -71,7 +71,7 @@ and a massive dependency on both the United States and China.  If the US were to
 cut us off from their cloud providers, we would not be able to operate anything
 over here.  If China were to stop shipping us chips, we would be in deep trouble
 too ([we have seen
-this](https://www.cnbc.com/2025/11/28/nexperia-crisis-dutch-chipmaker-issues-urgent-plea-to-its-china-unit.html)).
+this][we-have-seen-this]).
 
 This is painful because the US is historically a great example when it comes to
 freedom of information, direct democracy at the state level, and rather low
@@ -95,7 +95,7 @@ opening.
 ## Europe is Europe's Biggest Problem
 
 If you read my blog here, you might remember my musings about [the lack of
-clarity of what a foreigner is](/2025/9/14/whats-an-foreigner/) in Europe.  The
+clarity of what a foreigner is][lack-of-clarity-of] in Europe.  The
 reality is that Europe has been deeply integrated for a long time now as a
 result of how the EU works — but still not at the same level as the US.  I think
 this is still the biggest problem.  People point to languages as the challenge,
@@ -152,7 +152,7 @@ regulations but fragmented enforcement.  27 labor laws, 27 different legal
 systems, tax codes, complex VAT rules and so on.
 
 [The Draghi
-report](https://commission.europa.eu/topics/competitiveness/draghi-report_en)
+report][draghi-report]
 from last year laid out many of these issues quite clearly: Europe needs massive
 investment in technology and infrastructure.  It needs a genuine single market
 for services, not just goods.  It needs capital markets that can actually fund
@@ -236,3 +236,9 @@ dealing with their own crises.  That shouldn't serve as an excuse, but it does
 offer context.  As bleak as things can feel, we're not alone in having
 challenges, but ours are uniquely ours and we will face them.  One way or
 another.
+
+[is-not-happy]: https://www.politico.eu/article/elon-musk-threatens-response-against-individuals-who-imposed-e120m-x-penalty/
+[i-have-complained-about]: /2025/10/21/eu-resigation/
+[we-have-seen-this]: https://www.cnbc.com/2025/11/28/nexperia-crisis-dutch-chipmaker-issues-urgent-plea-to-its-china-unit.html
+[lack-of-clarity-of]: /2025/9/14/whats-an-foreigner/
+[draghi-report]: https://commission.europa.eu/topics/competitiveness/draghi-report_en

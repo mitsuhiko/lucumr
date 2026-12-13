@@ -23,7 +23,7 @@ facets:
 
 # Python Template Engine Comparison
 
-I was small-talking with [zzzeek](http://techspot.zzzeek.org/) about
+I was small-talking with [zzzeek][zzzeek] about
 some things when I told him that I'm using Jinja, Genshi and Mako
 depending on what I'm doing. He told me that it's unusual to switch
 tools like that but I don't think it's that unusual.
@@ -121,3 +121,5 @@ Cheetah or SimpleTAL? Mostly because I looked at them, tried them out
 and never used them for something big. Mostly because Mako looks a lot
 nicer than Cheetah to me and SimpleTAL is far too much away from Python
 for me.
+
+[zzzeek]: http://techspot.zzzeek.org/

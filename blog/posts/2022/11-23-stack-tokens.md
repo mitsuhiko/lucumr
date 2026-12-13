@@ -77,7 +77,7 @@ but it's not possible.  But why is that?  And is there a better way?
 
 ## The Leakage Problem
 
-I maintain a crate called [fragile](https://github.com/mitsuhiko/fragile).  The purpose of this crate is
+I maintain a crate called [fragile][fragile].  The purpose of this crate is
 allow you to do something that Rust doesn't want you to do: to send a
 non `Send`-able type safely to other threads.  That sounds like a terrible
 idea, but there are legitimate reasons for doing this and there are
@@ -149,7 +149,7 @@ dbg!(rx.recv().unwrap());
 ```
 
 This *obviously* is a problem and embarassingly that [was missed entirely
-when the API was first created](https://github.com/mitsuhiko/fragile/issues/26).
+when the API was first created][was-missed-entirely-when].
 
 This is the same reason why thread locals won't let you deref something.
 Because you could put something in there which gets leaked to `'static`
@@ -159,7 +159,7 @@ lifetime and then the thread comes in and cleans up.
 
 The reason `with()` gets around this is that it can guarantee that a
 reference that it passes to the closure, cannot escape it.  This works,
-but it's incredibly inconvenient.  Here an [example from MiniJinja](https://github.com/mitsuhiko/minijinja/blob/202fc880df5d90bcbb3f8276a48bfa408ebc78c3/minijinja/src/key/mod.rs#L228)
+but it's incredibly inconvenient.  Here an [example from MiniJinja][example-from-minijinja]
 about how annoying this API really can be:
 
 ```rust
@@ -277,7 +277,7 @@ However even without syntax support maybe it would be conceivable to have
 a standardized way to restrict lifetimes without having to use closures by
 having something like an explicit `StackToken` as part of the standard
 library.  Then also the build-in thread locals could provide access
-through such an API.  [Here is what this could look like](https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=3aed707c4f8d8b985cc0766d3409d672).
+through such an API.  [Here is what this could look like][here-is-what-this].
 
 ## Soundness
 
@@ -313,3 +313,8 @@ would have to be declared invalid for the other to work.
 On a personal level I find the possibilities that stack tokens provide to be
 more valuable than `mk_static` but there are probably reasons to decide either
 way.
+
+[fragile]: https://github.com/mitsuhiko/fragile
+[was-missed-entirely-when]: https://github.com/mitsuhiko/fragile/issues/26
+[example-from-minijinja]: https://github.com/mitsuhiko/minijinja/blob/202fc880df5d90bcbb3f8276a48bfa408ebc78c3/minijinja/src/key/mod.rs#L228
+[here-is-what-this]: https://play.rust-lang.org/?version=stable&mode=debug&edition=2021&gist=3aed707c4f8d8b985cc0766d3409d672

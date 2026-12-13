@@ -23,9 +23,9 @@ facets:
 
 # Singletons and their Problems in Python
 
-The infamous Singleton design pattern is now widely seen as [stupid](http://steve.yegge.googlepages.com/singleton-considered-stupid) and
-[evil](http://blogs.msdn.com/scottdensmore/archive/2004/05/25/140827.aspx)
-and also causes some [hatred](http://tech.puredanger.com/2007/07/03/pattern-hate-singleton/).
+The infamous Singleton design pattern is now widely seen as [stupid][stupid] and
+[evil][evil]
+and also causes some [hatred][hatred].
 Fortunately singletons in Python are not that common and few people use
 it. It seems to be a natural thing not to create a singleton class.
 
@@ -98,8 +98,8 @@ The second step, the execution of code to create the module attributes
 is the second "problem" here. It's what creates the shared state or what
 can create the shared state. In order to not talk about irrelevant
 things, let's have a look at one of the modules from the [standard
-library](http://lucumr.pocoo.org/2009/3/2/std-stands-for-sleazy-tattered-and-dead),
-the [mimetypes](http://lucumr.pocoo.org/2009/3/1/the-1000-speedup-or-the-stdlib-sucks)
+library][standard-library],
+the [mimetypes][mimetypes]
 module.
 
 Have a look:
@@ -139,7 +139,7 @@ is the problem that freaks me out the most. I'm mainly doing Python
 webdevelopment and that means I have some long running processes that
 are managed by some external server I don't really control. Not only do
 I work with Python, I also obsessed by the idea to have extensible
-systems. Which is why [a project of mine](http://zine.pocoo.org/) has
+systems. Which is why [a project of mine][project-of-mine] has
 a plugin interface. Users can upload new plugins in the web interface
 and activate and deactivate them.
 
@@ -253,8 +253,15 @@ What if no tag is provided? No idea man.
 ## What's your Point?
 
 I guess … there is none. It shows a problem I have with Python and
-provides the first part of a solution. It explains why [Zine](http://zine.pocoo.org/) is doing funny things and why there can only
+provides the first part of a solution. It explains why [Zine][project-of-mine] is doing funny things and why there can only
 be one Zine instance per interpreter. It's some brainstorming I wanted
 to share with the world and maybe someone can use that to implement a
 new dynamic language that fixes that problem. It's not like that's a
 problem only Python has …
+
+[stupid]: http://steve.yegge.googlepages.com/singleton-considered-stupid
+[evil]: http://blogs.msdn.com/scottdensmore/archive/2004/05/25/140827.aspx
+[hatred]: http://tech.puredanger.com/2007/07/03/pattern-hate-singleton/
+[standard-library]: http://lucumr.pocoo.org/2009/3/2/std-stands-for-sleazy-tattered-and-dead
+[mimetypes]: http://lucumr.pocoo.org/2009/3/1/the-1000-speedup-or-the-stdlib-sucks
+[project-of-mine]: http://zine.pocoo.org/

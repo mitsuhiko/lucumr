@@ -36,7 +36,7 @@ if I wanted to do my own thing there.  I figured it might be quite fun to run my
 own code while still allowing regular CarPlay to pass through.
 
 Through working with the LLM I learned about
-[CatPlay](https://github.com/catplay-labs/catplay), which is a Rust
+[CatPlay][catplay], which is a Rust
 reimplementation of the CarPlay protocol that can run on Carlinkit devices.  In
 particular, it can run on the Carlinkit Mini Ultra, which I figured would be
 easy enough to buy.  I do have a few CarPlay adapters around, but I did not have
@@ -48,7 +48,7 @@ something else.
 This is normally where the story would stop.  However, it's 2026.  Armed with a
 bit of knowledge about how these systems work, I managed to have some fruitful
 discussions with Kimi K3 and Sol and figure out how [flash the
-device](https://github.com/catplay-labs/catplay-firmware/issues/4) and in turn,
+device][flash-the-device] and in turn,
 how to make CatPlay compile for that SoC.
 
 I guess that hacking these USB devices is not necessarily hard, but it's
@@ -80,7 +80,7 @@ now that we're all working on the same things, and in many ways it feels like we
 are.  That might be because those things are obvious, or it might be partly
 because we all use the same models with the same capabilities.
 
-A few months ago, I first saw [Lucas Meijer](https://x.com/lucasmeijer) share the
+A few months ago, I first saw [Lucas Meijer][lucas-meijer] share the
 idea to make a model in Pi produce HTML reports rather than Markdown.  I thought
 that was pretty unique.  Except, well turns out the models are probably trained
 more and more for that (e.g. Claude Artifacts), and now it has become for many
@@ -94,3 +94,7 @@ unrelated?
 There is something powerful and strange about how LLMs diffuse knowledge and
 capabilities, while perhaps also nudging us all simultaniously and independently
 toward building the same things.
+
+[catplay]: https://github.com/catplay-labs/catplay
+[flash-the-device]: https://github.com/catplay-labs/catplay-firmware/issues/4
+[lucas-meijer]: https://x.com/lucasmeijer

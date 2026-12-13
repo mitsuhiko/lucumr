@@ -132,7 +132,7 @@ the intended server.
 SSL scales really badly *intentionally*.  Until fairly recently there was
 no real way to scale SSL without handing over your private keys to a your
 frontend SSL machines.  (Cloudflare outline their [Keyless SSL method
-here](https://blog.cloudflare.com/keyless-ssl-the-nitty-gritty-technical-details/)).
+here][keyless-ssl-method-here]).
 The cost of deploying SSL should not be underestimated, and forcing SSL on
 people out of principle should consider that.  Not everything needs
 encryption.  Especially in cases of big emergencies, being able to access
@@ -256,3 +256,5 @@ serious discussion what effects the widespread deployment of cryptography
 can have and how we deal with it.  Working encryption is pretty much an
 absolute: there is no way around it.  This is something that our countries
 previously did not have to deal with.
+
+[keyless-ssl-method-here]: https://blog.cloudflare.com/keyless-ssl-the-nitty-gritty-technical-details/

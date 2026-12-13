@@ -127,7 +127,7 @@ This is true even for static metadata today!
 clear when you should automatically re-install a package.  It's not
 enough to just track `pyproject.toml` for changes when dynamic metadata
 is used.  `uv` for instance has a really complex, explicit [cache
-management system](https://docs.astral.sh/uv/concepts/cache/#dynamic-metadata) so one
+management system][cache-management-system] so one
 can help uv detect outdated metadata.  This obviously is
 non-standardized, requires uv to understand version control systems and
 is also not shared with other tools.  For instance if you know that the
@@ -215,7 +215,7 @@ have to rely on a tool to tell you what's going on.
 The challenge with dynamic metadata in Python is vast, but unless you are
 writing a resolver or packaging tool, you're not going to experience the
 pain as much.  You might in fact quite enjoy the power of dynamic
-metadata.  Unsurprisingly bringing up the [idea to remove it](https://discuss.python.org/t/brainstorming-eliminating-dynamic-metadata/71405)
+metadata.  Unsurprisingly bringing up the [idea to remove it][idea-to-remove-it]
 is very badly received.  There are so many workflows seemingly relying on it.
 
 At this point fixing this problem might be really hard because it's a
@@ -250,21 +250,21 @@ structured approach early on, avoiding many of these pitfalls entirely.
 
 [^1]: You can see how this works in action for `sentry-cli` for instance.
 The `@sentry/cli` package declares all its platform specific
-dependencies as `optionalDependencies` (relevant [package.json](https://github.com/getsentry/sentry-cli/blob/e08b23ac693e8c6f24517973ca4936643b70ccd7/package.json#L33C7-L39)).
+dependencies as `optionalDependencies` (relevant [package.json][package-json]).
 Each platform build has a filter in its `package.json` for `os` and
 `cpu`.  For instance this is what the arm64 linux binary dependency
-looks like: [package.json](https://github.com/getsentry/sentry-cli/blob/e08b23ac693e8c6f24517973ca4936643b70ccd7/npm-binary-distributions/linux-arm64/package.json#L13-L19).
+looks like: [package.json][package-json-2].
 npm will attempt to install all optional dependencies, but it will skip
 over the ones that are not compatible with the current platform.
 
 [^2]: For `@sentry/cli` at version 2.39.0 for instance this means that
 this singular URL will return all the information that a resolver
-needs: [registry.npmjs.org/@sentry/cli/2.39.0](https://registry.npmjs.org/@sentry/cli)
+needs: [registry.npmjs.org/@sentry/cli/2.39.0][registry-npmjs-org-sentry]
 
 [^3]: A common error in the past was to receive a `pkg_resources.DistributionNotFound`
 exception when trying to run a script in local development
 
-[^4]: I got some [flak on Bluesky](https://bsky.app/profile/hynek.me/post/3lbvwswpfwc2y)
+[^4]: I got some [flak on Bluesky][flak-on-bluesky]
 for throwing readme generators under the bus.  While they do not
 present the same problem when it comes to metadata like dependencies
 and versions do, they do still increase the complexity.  In an ideal
@@ -276,3 +276,10 @@ readme file, and placing it in a RFC 5322 header encoded file in a dist
 info.  So instead of "command clicking" on a dependency and finding the
 readme, we need special tools or arcane knowledge if we want to read
 the readme files locally.
+
+[cache-management-system]: https://docs.astral.sh/uv/concepts/cache/#dynamic-metadata
+[idea-to-remove-it]: https://discuss.python.org/t/brainstorming-eliminating-dynamic-metadata/71405
+[package-json]: https://github.com/getsentry/sentry-cli/blob/e08b23ac693e8c6f24517973ca4936643b70ccd7/package.json#L33C7-L39
+[package-json-2]: https://github.com/getsentry/sentry-cli/blob/e08b23ac693e8c6f24517973ca4936643b70ccd7/npm-binary-distributions/linux-arm64/package.json#L13-L19
+[registry-npmjs-org-sentry]: https://registry.npmjs.org/@sentry/cli
+[flak-on-bluesky]: https://bsky.app/profile/hynek.me/post/3lbvwswpfwc2y

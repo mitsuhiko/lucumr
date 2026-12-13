@@ -55,7 +55,7 @@ account at once is not a trivial thing to do.  The low hanging fruits are
 that successful Kickstarter campaigns come with rewards and you have to
 either pay for them or invest time into them which ultimately is an
 expense again.  I did some scraping on Kickstarter projects a while ago
-and the most successful [have many individual and high priced rewards](https://github.com/mitsuhiko/kickstarter-scraper/blob/master/results.txt).
+and the most successful [have many individual and high priced rewards][have-many-individual-and].
 
 However there is more to that.  A one time payment of a lot of money
 involves a lot of paperwork and knowledge about the tax system as well.
@@ -63,7 +63,7 @@ If I would be handed 250.000 euro the first thing I would do was getting a
 good tax lawyer / accountant to ensure the money is handled properly and
 in the most efficient way possible.
 
-Another project that I learned about a few months ago is [gittip](https://www.gittip.com/) which I believe has a much higher chance on
+Another project that I learned about a few months ago is [gittip][gittip] which I believe has a much higher chance on
 being a viable platform for Open Source financing.  Now if you look at the
 numbers it's not doing super amazing currently but I believe that's
 because not enough people back it at the moment and for a while that was
@@ -99,3 +99,6 @@ of it.
 Out of the currently existing options gittip looks like the most
 interesting one, but it will need support from both developers and users
 to be successful.
+
+[have-many-individual-and]: https://github.com/mitsuhiko/kickstarter-scraper/blob/master/results.txt
+[gittip]: https://www.gittip.com/

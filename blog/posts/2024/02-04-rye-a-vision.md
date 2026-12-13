@@ -22,7 +22,7 @@ facets:
 
 # Rye: A Vision Continued
 
-In April of last year I released [Rye](https://rye-up.com/) to the public.
+In April of last year I released [Rye][rye] to the public.
 Rye, both then and now, represents my very personal vision of what an improved
 Python packaging and project management solution can look like.
 Essentially, it's a comprehensive user experience, designed so that the
@@ -34,8 +34,8 @@ formats.  Initially developed for my own use, I decided to release it to
 the public, and the feedback has been overwhelmingly positive.
 
 When I introduced it, I initiated a discussion thread titled ["Should Rye
-Exist"](https://github.com/mitsuhiko/rye/discussions/6) referencing the
-well known [XKCD #929](https://xkcd.com/927/) which humorously comments
+Exist"][should-rye-exist] referencing the
+well known [XKCD #929][xkcd-929] which humorously comments
 on the proliferation of competing standards.  I did not feel well throwing
 yet another Python packaging tool into the ring.
 
@@ -44,21 +44,21 @@ helped a bit by the fact that Rye doesn't actually do any of these things
 itself.  It wraps established tools:
 
 - **Downloading Python**: it provides an automated way to get access to
-the amazing [Indygreg Python Builds](https://github.com/indygreg/python-build-standalone/)
+the amazing [Indygreg Python Builds][indygreg-python-builds]
 as well as the PyPy binary distributions.
 
-- **Linting and Formatting**: it bundles [ruff](https://github.com/astral-sh/ruff)
+- **Linting and Formatting**: it bundles [ruff][ruff]
 and makes it available with `rye lint` and `rye fmt`.
 
-- **Managing Virtualenvs**: it uses the well established [virtualenv](https://virtualenv.pypa.io/en/latest/) library under the hood.
+- **Managing Virtualenvs**: it uses the well established [virtualenv][virtualenv] library under the hood.
 
-- **Building Wheels**: it delegates that work largely to [build](https://pypi.org/project/build/).
+- **Building Wheels**: it delegates that work largely to [build][build].
 
-- **Publishing**: its publish command uses [twine](https://pypi.org/project/twine/) to accomplish this task.
+- **Publishing**: its publish command uses [twine][twine] to accomplish this task.
 
 - **Locking and Dependency Installation:** is today implemented by
-using [unearth](https://pypi.org/project/unearth/) and
-[pip-tools](https://github.com/jazzband/pip-tools/).
+using [unearth][unearth] and
+[pip-tools][pip-tools].
 
 As you can see, Rye is not revolutionary and it's not intended to be.  Rye
 itself doesn't do all that much as it delegates all the core functionality
@@ -114,7 +114,7 @@ ideas.
 
 ## What's Next?
 
-[Chris Warrick](https://github.com/Kwpolska) recently [wrote a blog post](https://chriswarrick.com/blog/2024/01/15/python-packaging-one-year-later/)
+[Chris Warrick][chris-warrick] recently [wrote a blog post][wrote-a-blog-post]
 where he looked back at the last year of Python packaging that made the
 rounds on Twitter.  It laments a bit that we did not make much of a
 progress in packaging and it also talks a bit about Rye and correctly
@@ -139,12 +139,29 @@ try and give feedback:
 
 <iframe width="782" height="441" style="display: block; margin: 0 auto;" src="https://www.youtube.com/embed/q99TYA7LnuA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
-- [Project Website](https://rye-up.com/)
+- [Project Website][rye]
 
-- [User Guide and Documentation](https://rye-up.com/guide/)
+- [User Guide and Documentation][user-guide-and-documentation]
 
-- [GitHub Project](https://github.com/mitsuhiko/rye)
+- [GitHub Project][github-project]
 
-- [Discussion Forums](https://github.com/mitsuhiko/rye/discussions)
+- [Discussion Forums][discussion-forums]
 
-- [Discord](https://discord.gg/drbkcdtSbg)
+- [Discord][discord]
+
+[rye]: https://rye-up.com/
+[should-rye-exist]: https://github.com/mitsuhiko/rye/discussions/6
+[xkcd-929]: https://xkcd.com/927/
+[indygreg-python-builds]: https://github.com/indygreg/python-build-standalone/
+[ruff]: https://github.com/astral-sh/ruff
+[virtualenv]: https://virtualenv.pypa.io/en/latest/
+[build]: https://pypi.org/project/build/
+[twine]: https://pypi.org/project/twine/
+[unearth]: https://pypi.org/project/unearth/
+[pip-tools]: https://github.com/jazzband/pip-tools/
+[chris-warrick]: https://github.com/Kwpolska
+[wrote-a-blog-post]: https://chriswarrick.com/blog/2024/01/15/python-packaging-one-year-later/
+[user-guide-and-documentation]: https://rye-up.com/guide/
+[github-project]: https://github.com/mitsuhiko/rye
+[discussion-forums]: https://github.com/mitsuhiko/rye/discussions
+[discord]: https://discord.gg/drbkcdtSbg

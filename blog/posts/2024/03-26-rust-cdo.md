@@ -27,8 +27,8 @@ tech debt, surely there must be derivatives to work with that debt?  I'm
 happy to say that the Rust ecosystem has created an environment where it
 looks like one solution for tech debt is collateralization.
 
-Here is how this miracle works.  Say you have a library [stuff](https://github.com/mitsuhiko/insta) which depends on some other
-library [learned-rust-this-way](https://github.com/chyh1990/yaml-rust).
+Here is how this miracle works.  Say you have a library [stuff][stuff] which depends on some other
+library [learned-rust-this-way][learned-rust-this-way].
 The author of `learned-rust-this-way` at one point lost interest in this
 thing and issues keep piling up.  Some of those issues are feature
 requests, others are legitimate bugs.  However you as the person that
@@ -41,7 +41,7 @@ One of the ways in which this happens is because the name is great.
 Clearly that's not the only person that learned Rust this way and someone
 else also wants that name.  Except the original author is unreachable.  So
 now there is one more reason for that package [to get added to the RUSTSEC
-database](https://github.com/rustsec/advisory-db/issues/1921) and all
+database][to-get-added-to] and all
 the sudden all hell breaks lose.  Within minutes CI will start failing for
 a lot of people that directly or indirectly use `learned-rust-this-way`
 notifying them that something happened.  That's because `RUSTSEC` is
@@ -59,7 +59,7 @@ debt).  In this particular case for whatever reason all the alternatives
 to `learned-rust-this-way` are not looking very appealing either.  One is
 a fork of that thing which also only has a single maintainer, but all the
 sudden pulls in 3 more dependencies, one of which already have a "B-"
-rating.  Another option in the ecosystem just decided [to default](https://github.com/dtolnay/serde-yaml/commit/3ba8462f7d3b603d832e0daeb6cfc7168a673d7a)
+rating.  Another option in the ecosystem just decided [to default][to-default]
 before they are called out.
 
 Remember you never touched `learned-rust-this-way` actively.  It worked
@@ -88,3 +88,8 @@ crisis of 2007.  An entertaining explanation of that can be found in
 "[The Big Short](https://en.wikipedia.org/wiki/The_Big_Short_(film))".
 
 </small>
+
+[stuff]: https://github.com/mitsuhiko/insta
+[learned-rust-this-way]: https://github.com/chyh1990/yaml-rust
+[to-get-added-to]: https://github.com/rustsec/advisory-db/issues/1921
+[to-default]: https://github.com/dtolnay/serde-yaml/commit/3ba8462f7d3b603d832e0daeb6cfc7168a673d7a

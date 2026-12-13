@@ -61,7 +61,7 @@ context.
 This gets really bad when the types themselves are incredibly complicated and
 non-obvious.  TypeScript has arcane expression functionality, and some
 libraries go overboard with complex constructs (e.g., [conditional
-types](https://www.typescriptlang.org/docs/handbook/2/conditional-types.html)).
+types][conditional-types]).
 LLMs have little clue how to read any of this.  For instance, if you give it
 access to the .d.ts files from TanStack Router and the forward declaration
 stuff it uses for the router system to work properly, it doesn't understand any
@@ -102,3 +102,5 @@ approaches to problems and having a design that maybe doesn't hold developers
 in a particularly high regard, I now think that they actually are measurably in
 a very good spot.  There is more elegance to their design than I gave it
 credit for.
+
+[conditional-types]: https://www.typescriptlang.org/docs/handbook/2/conditional-types.html

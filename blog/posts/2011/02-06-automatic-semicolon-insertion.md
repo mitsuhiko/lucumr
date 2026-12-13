@@ -254,7 +254,7 @@ comment (`/* ... */`) it counts as a `LineTerminator`.  At least one
 JavaScript engine is ignoring that.  Also JavaScript engines are actively
 breaking ECMA compatibility to cover some real world cases and are
 introducing virtual semicolons in places where they should not be allowed
-([Mozilla Bug #238945](https://bugzilla.mozilla.org/show_bug.cgi?id=238945)).
+([Mozilla Bug #238945][mozilla-bug-238945]).
 
 Why would this be relevant?  Because there are a lot of tools that are
 operating on JavaScript source:
@@ -279,13 +279,13 @@ expression between a property operator (`foo[(expression here)]`)
 when the programmer was writing an array literal.
 
 - Many i18n libraries are parsing JavaScript code to find strings marked
-as translatable.  The "parser" I wrote for  [Babel](http://babel.edgewall.org/) for instance is basically just trying
+as translatable.  The "parser" I wrote for  [Babel][babel] for instance is basically just trying
 to infer all that from the tokens instead of properly parsing the
 code.  This does give some wrong matches from time to time but I was
 too lazy to write a proper JavaScript parser from scratch for that.
 
 - Compression libraries have to parse JavaScript to figure out what is
-a local identifier, what is a global one etc.  [Packer](http://dean.edwards.name/packer/) for instance destroys code that
+a local identifier, what is a global one etc.  [Packer][packer] for instance destroys code that
 does not have semicolons after function expressions:
 
 ```javascript
@@ -303,7 +303,7 @@ Will be compressed into invalid JavaScript:
 var x=function(){}var y=function(){}
 ```
 
-[Are Semicolons Necessary in Javascript?](http://aresemicolonsnecessaryinjavascript.com/)  Despite popular
+[Are Semicolons Necessary in Javascript?][are-semicolons-necessary-in]  Despite popular
 belief the answer is "sometimes" and not "no".  But to save yourself time
 and troubles, just place them all the time.  Not only will it save
 yourself some headaches, your code will also look more consistent.
@@ -312,5 +312,11 @@ resolve ambiguities.
 
 [^1]: This example was incorrect earlier.  I since fixed it and
 updated the section about function calls to also cover the mistake I
-made.  This was pointed out via mail and Twitter by [Chris Leary](http://twitter.com/cdleary).  Another reason to explicitly set
+made.  This was pointed out via mail and Twitter by [Chris Leary][chris-leary].  Another reason to explicitly set
 semicolons :-)
+
+[mozilla-bug-238945]: https://bugzilla.mozilla.org/show_bug.cgi?id=238945
+[babel]: http://babel.edgewall.org/
+[packer]: http://dean.edwards.name/packer/
+[are-semicolons-necessary-in]: http://aresemicolonsnecessaryinjavascript.com/
+[chris-leary]: http://twitter.com/cdleary

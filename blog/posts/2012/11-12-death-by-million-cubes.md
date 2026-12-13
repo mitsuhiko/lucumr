@@ -24,7 +24,7 @@ facets:
 # Death by Million Cubes
 
 The year is not completely over yet but I already found my biggest
-disappointment in games of 2012: Peter Molyneux' [Curiosity](http://en.wikipedia.org/wiki/Curiosity_%E2%80%93_What%27s_Inside_the_Cube%3F).
+disappointment in games of 2012: Peter Molyneux' [Curiosity][curiosity].
 In the unlikely case that you missed what the game is about: it's
 basically a huge cube floating in space that is made of millions of little
 cubelets that disappear when tapped upon.  Everyone that downloaded the
@@ -260,3 +260,5 @@ experience.
 
 *Update 15/11/2012*: corrected the incorrect mention of exponential growth
 when this is in fact quadratic.
+
+[curiosity]: http://en.wikipedia.org/wiki/Curiosity_%E2%80%93_What%27s_Inside_the_Cube%3F

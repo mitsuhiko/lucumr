@@ -25,10 +25,10 @@ facets:
 Sometimes in Rust, you need to convert a string into a value of a specific
 type (for example, converting a string to an integer).
 
-For this, the standard library provides the rather useful [FromStr](https://doc.rust-lang.org/std/str/trait.FromStr.html) trait.  In
+For this, the standard library provides the rather useful [FromStr][fromstr] trait.  In
 short, `FromStr` can convert from a `&str` into a value of any compatible
 type.  If the conversion fails, an error value is returned.  It's
-unfortunately not guaranteed that this value is an actual [Error](https://doc.rust-lang.org/std/error/trait.Error.html) type, but
+unfortunately not guaranteed that this value is an actual [Error][error] type, but
 overall, the trait is pretty useful.
 
 It has however a drawback: it takes a `&str` and not a
@@ -98,12 +98,12 @@ where
 }
 ```
 
-Why [transmute_copy](https://doc.rust-lang.org/std/mem/fn.transmute_copy.html)?  We use it
-instead of the regular [transmute](https://doc.rust-lang.org/std/mem/fn.transmute.html)?  because Rust
+Why [transmute_copy][transmutecopy]?  We use it
+instead of the regular [transmute][transmute]?  because Rust
 requires both types to have a known size at compile time for transmute to
 work.  Due to limitations a generic `T` has an unknown size which would
 cause a hypothetical `transmute` call to fail with a compile time error.
-There is nightly-only [transmute_unchecked](https://doc.rust-lang.org/std/intrinsics/fn.transmute_unchecked.html)
+There is nightly-only [transmute_unchecked][transmuteunchecked]
 which does not have that issue, but sadly we cannot use it.  Another, even
 nicer solution, would be to have specialization, but sadly that is not
 stable either.  It would avoid the use of `unsafe` though.
@@ -134,16 +134,25 @@ Hopefully, this utility is useful in your own codebase when wanting to
 abstract over string conversions.
 
 If you need it exactly as implemented, I also published it as a [simple
-crate](https://crates.io/crates/from-string).
+crate][simple-crate].
 
 ---
 
 **Postscriptum:**
 
-A big thank-you goes to David Tolnay and a few others who [pointed out](https://x.com/davidtolnay/status/1903888625802322195) that this can be
+A big thank-you goes to David Tolnay and a few others who [pointed out][x-1903888625802322195] that this can be
 done with `transmute_copy`.
 
 Another note: `TypeId::of` call requires `V` to be `'static`.  This is
 okay for this use, but there are some hypothetical cases where this is not
-helpful.  In that case there is the excellent [typeid](https://crates.io/crates/typeid) crate which provides a `ConstTypeId`,
+helpful.  In that case there is the excellent [typeid][typeid] crate which provides a `ConstTypeId`,
 which is like `TypeId` but is constructible in const in stable Rust.
+
+[fromstr]: https://doc.rust-lang.org/std/str/trait.FromStr.html
+[error]: https://doc.rust-lang.org/std/error/trait.Error.html
+[transmutecopy]: https://doc.rust-lang.org/std/mem/fn.transmute_copy.html
+[transmute]: https://doc.rust-lang.org/std/mem/fn.transmute.html
+[transmuteunchecked]: https://doc.rust-lang.org/std/intrinsics/fn.transmute_unchecked.html
+[simple-crate]: https://crates.io/crates/from-string
+[x-1903888625802322195]: https://x.com/davidtolnay/status/1903888625802322195
+[typeid]: https://crates.io/crates/typeid

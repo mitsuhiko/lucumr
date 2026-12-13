@@ -150,7 +150,7 @@ requires contact.
 That creates a strange effect because the people with the most grounded
 criticism are often also adopters.  I would argue some of the best criticism of
 coding agents right now comes from people who use them extensively.  Take
-[Mario](https://mariozechner.at/): he created a coding agent, yet is also one of
+[Mario][mario]: he created a coding agent, yet is also one of
 the most vocal voices of criticism in the space.  These folks can tell you in
 detail how they fail and they can tell you where they waste time, where they
 regress code quality, where they need carefully designed tooling, where they
@@ -180,3 +180,5 @@ informed view requires exploration.
 If you want to criticize a new thing well, you first have to get close enough to
 dislike it for the right reasons.  And for some technologies, you also have to
 hang around long enough to understand what, exactly, deserves criticism.
+
+[mario]: https://mariozechner.at/

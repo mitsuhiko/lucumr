@@ -23,8 +23,8 @@ facets:
 
 # "STD" stands for Sleazy, Tattered and Dead
 
-[My latest discovery](http://lucumr.pocoo.org/2009/3/1/the-1000-speedup-or-the-stdlib-sucks)
-of a [behavior bug in Python](http://bugs.python.org/issue5401) earned
+[My latest discovery][latest-discovery]
+of a [behavior bug in Python][behavior-bug-in-python] earned
 me some negative comments. I have to admit that the way I blogged about
 it and how I reported the bug was not that fair. It was just one bug in
 a million and I was surprised how late it was discovered. I was *really*
@@ -33,8 +33,8 @@ puzzled because of that.
 Anyhow. That's not what I want to blog about here; more about my bad
 experiences with the standard library in general. Everybody who knows me
 know that I hate things quickly and that I'm crazy about beautiful code.
-Especially in the Python land there are some guys like [Christopher Lenz](http://www.cmlenz.net/) and the [trac](http://trac.edgewall.org/)
-team or [Georg Brandl](http://pyside.blogspot.com/) who write
+Especially in the Python land there are some guys like [Christopher Lenz][christopher-lenz] and the [trac][trac]
+team or [Georg Brandl][georg-brandl] who write
 beautiful code just as I like it :)
 
 ## The Python Standard Library
@@ -75,7 +75,7 @@ on a monthly basis.
 
 To savely use `FieldStorage` you have to un-magicify it by walking it
 and unpacking the data into something you can trust. Moving all files
-into one dict, all strings into another one etc. So in older [Werkzeug](http://werkzeug.pocoo.org/) versions and in current [Paste](http://pythonpaste.org/)/Webob versions the field storage is
+into one dict, all strings into another one etc. So in older [Werkzeug][werkzeug] versions and in current [Paste][paste]/Webob versions the field storage is
 traversed and preprocessed before the data is handled to the developer.
 
 And the `cgi` module is one of those I had the least problems with.
@@ -180,7 +180,7 @@ nice API and that reads through tons of RFCs, blog posts to similar
 topics etc. to deliver a nearly-perfect library in the end. Of course I
 fail in delivering perfect libraries. Far from it. However I try to
 improve the stuff I write over time, learning of my mistakes and
-improving them. From nearly two years of [Jinja](http://jinja.pocoo.org/) developing, the feedback I've got, studying
+improving them. From nearly two years of [Jinja][jinja] developing, the feedback I've got, studying
 of similar code and more I was able to collect some knowledge to know
 how template engines in Python may work and what can be changed in the
 language to improve the experience. I just recently started diving into
@@ -210,7 +210,7 @@ a standard library has on code.
 So far I have just contributed two modules to the standard library. One
 is the ast module which provides `compiler.ast` like access to the new
 Python AST, incorporating experiences I've got when working on Jinja and
-Genshi. The other one is the [ordered dict](http://www.python.org/dev/peps/pep-0372/) which isn't yet there, but
+Genshi. The other one is the [ordered dict][ordered-dict] which isn't yet there, but
 where I suppose it will be accepted in one way or another. The
 experience for those two libraries was interesting.
 
@@ -292,3 +292,13 @@ we should take advantage of that!
 As always read this post with a grain of salt. The fact that I'm still a
 Python Lover, with all the mistakes and limitations it has strongly
 speaks for it.
+
+[latest-discovery]: http://lucumr.pocoo.org/2009/3/1/the-1000-speedup-or-the-stdlib-sucks
+[behavior-bug-in-python]: http://bugs.python.org/issue5401
+[christopher-lenz]: http://www.cmlenz.net/
+[trac]: http://trac.edgewall.org/
+[georg-brandl]: http://pyside.blogspot.com/
+[werkzeug]: http://werkzeug.pocoo.org/
+[paste]: http://pythonpaste.org/
+[jinja]: http://jinja.pocoo.org/
+[ordered-dict]: http://www.python.org/dev/peps/pep-0372/

@@ -24,7 +24,7 @@ facets:
 
 Every ending marks a new beginning, and today, is the beginning of a new
 chapter for me.  Ten years ago I took a leap into the unknown, today I
-take another.  After a decade of working on [Sentry](https://sentry.io/) I move on to start something new.
+take another.  After a decade of working on [Sentry][sentry] I move on to start something new.
 
 Sentry has been more than just a job, it has been a defining part of my
 life.  A place where I've poured my energy, my ideas, my heart.  It has
@@ -35,7 +35,7 @@ immense gratitude, a deep sense of pride, and a heart full of memories.
 
 I've known David, Sentry's co-founder (alongside Chris), long before I was
 ever officially part of the team as our paths first crossed on IRC in the
-Django community.  Even [my first commit](https://github.com/getsentry/sentry/commit/7b82413ce9a011ffca14aa8e98721211aabad77e)
+Django community.  Even [my first commit][first-commit]
 to Sentry predates me officially working there by a few years.  Back in
 2013, over conversations in the middle of Russia — at a conference that,
 incidentally, also led to me meeting my wife — we toyed with the idea of
@@ -85,7 +85,7 @@ discussing absurd and ridiculous trivia became part of my identity.
 There are so many bright individuals at Sentry, and I'm incredibly proud
 of what we have built together.  Not just from an engineering point of
 view, but also product, marketing and upholding our core values.  We
-developed SDKs that support a wide array of platforms from [Python](https://github.com/getsentry/sentry-python) to [JavaScript](https://github.com/getsentry/sentry-javascript) to [Swift](https://github.com/getsentry/sentry-cocoa) to [C++](https://github.com/getsentry/sentry-native), lately expanding to game
+developed SDKs that support a wide array of platforms from [Python][python] to [JavaScript][javascript] to [Swift][swift] to [C++][github-sentry-native], lately expanding to game
 consoles.  We stayed true to our Open Source principles, even when other
 options were available.  For example, when we needed an Open Source PDB
 implementation for analyzing Windows crashes but couldn't find a suitable
@@ -103,21 +103,21 @@ later, is a multi-product company.  What started with just crashes, now
 you can send traces, profiles, sessions, replays and more.
 
 We also stuck to our values.  I'm pleased that we ran [experiments with
-licensing](/2023/11/19/cathedral-and-bazaaar-licensing/) despite all
+licensing][experiments-with-licensing] despite all
 the push back we got over the years.  We might not have found the right
 solution yet, but we pushed the conversation.  The same goes for our
-commitment to [funding of dependencies](https://fair.io/).
+commitment to [funding of dependencies][funding-of-dependencies].
 
 ## And Heartfelt Thank You
 
 I feel an enormous amount of gratitude for those last ten years.  There
-are so many people I owe thanks to.  I owe eternal thanks to [David Cramer](https://cra.mr/) and [Chris Jennings](http://chriskjennings.com/)
-for the opportunity and trust they placed in me. To [Ben Vinegar](https://benv.ca/) for his unwavering guidance and support.  To [Dan
-Levine](https://www.accel.com/people/daniel-levine), for investing in
-us and believing in our vision.  To [Daniel Griesser](https://www.linkedin.com/in/daniel-griesser-a8407b3b/), for being an
+are so many people I owe thanks to.  I owe eternal thanks to [David Cramer][david-cramer] and [Chris Jennings][chris-jennings]
+for the opportunity and trust they placed in me. To [Ben Vinegar][ben-vinegar] for his unwavering guidance and support.  To [Dan
+Levine][dan-levine], for investing in
+us and believing in our vision.  To [Daniel Griesser][daniel-griesser], for being an
 exceptional first hire in Vienna, and shepherding our office there and
-growing it to 50 people.  To [Vlad Cretu](https://www.linkedin.com/in/vlad-cretu-139a0244/), for bringing
-structure to our chaos over the years.  To [Milin Desai](https://x.com/virtualmilin) for taking the helm and growing us.
+growing it to 50 people.  To [Vlad Cretu][vlad-cretu], for bringing
+structure to our chaos over the years.  To [Milin Desai][milin-desai] for taking the helm and growing us.
 
 And most of all, to my wonderful wife, Maria — who has stood beside me
 through every challenge, who has supported me when the road was uncertain,
@@ -152,3 +152,19 @@ build something that speaks to more people, something that, hopefully,
 even my children will find meaningful.
 
 Watch this space, as they say.
+
+[sentry]: https://sentry.io/
+[first-commit]: https://github.com/getsentry/sentry/commit/7b82413ce9a011ffca14aa8e98721211aabad77e
+[python]: https://github.com/getsentry/sentry-python
+[javascript]: https://github.com/getsentry/sentry-javascript
+[swift]: https://github.com/getsentry/sentry-cocoa
+[github-sentry-native]: https://github.com/getsentry/sentry-native
+[experiments-with-licensing]: /2023/11/19/cathedral-and-bazaaar-licensing/
+[funding-of-dependencies]: https://fair.io/
+[david-cramer]: https://cra.mr/
+[chris-jennings]: http://chriskjennings.com/
+[ben-vinegar]: https://benv.ca/
+[dan-levine]: https://www.accel.com/people/daniel-levine
+[daniel-griesser]: https://www.linkedin.com/in/daniel-griesser-a8407b3b/
+[vlad-cretu]: https://www.linkedin.com/in/vlad-cretu-139a0244/
+[milin-desai]: https://x.com/virtualmilin

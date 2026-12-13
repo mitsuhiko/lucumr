@@ -27,7 +27,7 @@ When I started using Linux I was totally sold to the concept of Open
 Source. I still am, but my view changed. The first code I released under
 an Open Source license was GPL licensed and I continued to do so for
 some time. The last code under the GPL license I actively developed was
-[Zine](http://zine.pocoo.org/) until a few days before the release
+[Zine][zine] until a few days before the release
 when I relicensed it under the modified BSD license.
 
 The reason why I changed the license is a rather complex one and I want
@@ -45,7 +45,7 @@ GPLv3 on the other hand has 600 lines of text. BSD restricts the rights,
 GPL permits. Restricting rights sounds bad, but it just means that you
 can do everything with it, except the stuff listed in the license. The
 GPL starts by explaining what you can do with it. The GPL is following
-the [Copyleft](http://en.wikipedia.org/wiki/Copyleft) principle,
+the [Copyleft][copyleft] principle,
 something the BSD license is not doing.
 
 This has some very complex implications many GPL / BSD users don't know
@@ -121,7 +121,7 @@ is also the main problem of it.
 
 BSD is GPL compatible, but GPL does not permit the use of GPL licensed
 code in non-GPL code. This is especially annoying if important libraries
-users expect are GPL. For example the very popular [readline](http://en.wikipedia.org/wiki/GNU_readline) library is GPL licensed.
+users expect are GPL. For example the very popular [readline][readline] library is GPL licensed.
 Users of OS X will know that, because interactive shells of Python and
 other non GPL applications sucks there. People tried to rewrite readline
 to get rid of the GPL problem but the alternatives are not as well
@@ -131,7 +131,7 @@ Duplicate explicit target name: "zine".
 
 I guess this is also what Steve Ballmer referred to as "cancer".
 Unfortunately he's not entirely wrong there. For example I tried to
-develop an interactive administration shell for [Zine](http://zine.pocoo.org/) but without readline (which I cannot use as
+develop an interactive administration shell for [Zine][zine] but without readline (which I cannot use as
 Zine is BSD licensed) the user experience is just meh. I would have to
 relicense the entire application to GPL just so that I can have an
 interactive shell with readline support.
@@ -163,7 +163,7 @@ really good so that you can make money out of it.
 
 Many developers don't really care about that, have their fun developing
 it and BSD license it for others to start where they stopped. A good
-example of successful BSD / MIT code are [Django](http://www.djangoproject.com/) and [Ruby on Rails](http://rubyonrails.org/). Both projects developed by strong
+example of successful BSD / MIT code are [Django][django] and [Ruby on Rails][ruby-on-rails]. Both projects developed by strong
 communities with supporting companies behind it. The company behind
 Rails creates very successful closed source applications based on Rails;
 Many of the developers working on Django are paid by individual
@@ -176,3 +176,9 @@ the license! Both types of licenses have their advantages and
 disadvantages and it would be stupid to use the GPL without thinking
 just because "everybody does". Many just do because they haven't read
 the license either.
+
+[zine]: http://zine.pocoo.org/
+[copyleft]: http://en.wikipedia.org/wiki/Copyleft
+[readline]: http://en.wikipedia.org/wiki/GNU_readline
+[django]: http://www.djangoproject.com/
+[ruby-on-rails]: http://rubyonrails.org/

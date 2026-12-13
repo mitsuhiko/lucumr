@@ -23,7 +23,7 @@ facets:
 
 # Porting to Python 3 — A Guide
 
-The latest [Jinja 2](http://jinja.pocoo.org/2/) release came with
+The latest [Jinja 2][jinja-2] release came with
 basic support for Python 3. It was surprisingly painless to port the
 application over but it did require a substantial amount of tweaks and
 code changes in order to get it running. For everyone else out there who
@@ -169,7 +169,7 @@ class MyObject(object):
 ```
 
 But where to put those fixers? Edit 2to3 directly? And do I have to
-provide two source packages for 2.x and 3.x? This is where [distribute](http://pypi.python.org/pypi/distribute) comes in.
+provide two source packages for 2.x and 3.x? This is where [distribute][distribute] comes in.
 
 ## 2to3 through distribute
 
@@ -297,3 +297,6 @@ Hope that helps you porting your libraries to Python 3. Would love to
 hear about your experiences, because even if Python 3 did not work out
 as some of us hoped, it is very important that we continue to port
 libraries over to 3.x.
+
+[jinja-2]: http://jinja.pocoo.org/2/
+[distribute]: http://pypi.python.org/pypi/distribute

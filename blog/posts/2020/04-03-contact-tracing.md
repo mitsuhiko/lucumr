@@ -28,7 +28,7 @@ It's about three weeks now that I and my family are spending at home in
 Austria instead of going to work or having the kids at daycare, two of
 those weeks were under mandatory social distancing because of SARS-CoV-2.
 
-And as cute as [social distancing](https://en.wikipedia.org/wiki/Social_distancing)
+And as cute as [social distancing][social-distancing]
 and "flattening the curve" sounds at first, the consequences to our daily
 lives are beyond anything I could have imagined would happen in my
 lifetime.
@@ -144,3 +144,5 @@ best chance to return to a largely normal life without giving up all our
 civil liberties.  I really hope that we're going to have informed and
 reasonable technical discussions about how to do contact tracing right and
 give this a fair chance.
+
+[social-distancing]: https://en.wikipedia.org/wiki/Social_distancing

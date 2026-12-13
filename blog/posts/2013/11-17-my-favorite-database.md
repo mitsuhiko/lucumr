@@ -58,13 +58,13 @@ This is commonly called a signature (though I understand that people don't
 like that word much).
 
 This concept has been used for many, many years and is the basis
-of session storage in many web frameworks.  For instance [Flask](http://flask.pocoo.org/) uses the Python [itsdangerous](http://pythonhosted.org/itsdangerous/) library to store signed data in
+of session storage in many web frameworks.  For instance [Flask][flask] uses the Python [itsdangerous][itsdangerous] library to store signed data in
 Cookies.  When further requests come in, the browser will send the data
 back to the server through a cookie.  To prevent a client from tampering
 with the data, a HMAC based signature is added around the payload.
 
 A system very similar to that is specified in the [JSON Web Signature
-(JSW)](http://tools.ietf.org/html/draft-jones-json-web-signature-04)
+(JSW)][json-web-signature-jsw]
 specification.  It's a little bit more involved than what itsdangerous
 out of the box but it does have higher flexibility.  The basic concept
 however remains the same.
@@ -94,7 +94,7 @@ appending a secret key to a payload and then taking the hash is not the
 most secure way to implement this.  There are clever cryptographers that
 came up with better ways to accomplish that, which are hard (essentially
 impossible) to tamper with.  The algorithm for this is called [Hash-based
-message authentication code (HMAC)](http://en.wikipedia.org/wiki/HMAC)
+message authentication code (HMAC)][hash-based-message-authentication]
 and implementations for this are available for most programming languages.
 
 HMAC is available for various hash functions, not just MD5 like above.
@@ -104,7 +104,7 @@ be broken, this does not mean that HMAC-MD5 is.  The attacks against MD5
 do not work against HMAC-MD5 [^1].
 
 [^1]: [Updated Security Considerations for the MD5 Message-Digest
-and the HMAC-MD5 Algorithms](http://tools.ietf.org/html/rfc6151)
+and the HMAC-MD5 Algorithms][updated-security-considerations-for]
 
 ## Signature Anchoring
 
@@ -182,7 +182,7 @@ other users.  Just put the ID of the user into the message!
 For most web applications the most annoying resource to deal with is the
 user database because most things need access control.  This is exactly
 the kind of thing for which signed messages are the perfect solution.  One
-of the examples where we're doing that in the [Fireteam](http://fireteam.net/) online services codebase is the matchmaking
+of the examples where we're doing that in the [Fireteam][fireteam] online services codebase is the matchmaking
 system.  For efficiency reasons all our matchmaking operates very
 differently than the rest of the system.  We structured it in a way that
 nothing in it needs to connect to any database.  It operates entirely out
@@ -241,3 +241,10 @@ It's nothing new, people have been doing this for ages, but I think not
 enough developers are doing it.  Even though I have been using signed
 messages for quite a few years now there are still situations where it
 took me a while to realize that I can avoid having a database in place.
+
+[flask]: http://flask.pocoo.org/
+[itsdangerous]: http://pythonhosted.org/itsdangerous/
+[json-web-signature-jsw]: http://tools.ietf.org/html/draft-jones-json-web-signature-04
+[hash-based-message-authentication]: http://en.wikipedia.org/wiki/HMAC
+[updated-security-considerations-for]: http://tools.ietf.org/html/rfc6151
+[fireteam]: http://fireteam.net/

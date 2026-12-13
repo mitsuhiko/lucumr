@@ -22,11 +22,11 @@ facets:
 
 # The 1000% Speedup, or, the stdlib sucks
 
-I hate the [stdlib](http://docs.python.org/dev/library). There! I said
+I hate the [stdlib][stdlib]. There! I said
 it. Why do I hate it? `Cookie`, `cgi`, `urllib`, n'uff said. Today I can
 add another module to the "I hate you" list.
 
-I noticed that [Werkzeug](http://werkzeug.pocoo.org/)'s
+I noticed that [Werkzeug][werkzeug]'s
 `SharedDataMiddleware` was just delivering 50 requests a second. I tried
 around a bit but nothing changed. Until I removed the call to
 `mimetypes.guess_type`. Suddenly I got 500 requests the second instead
@@ -52,11 +52,16 @@ from mimetypes import guess_type
 ```
 
 So on every call the database was reloaded.  GNAAAaa.  So check out [If
-you're doing the same mistake](http://www.google.com/codesearch?hl=en&sa=N&q=%22from+mimetypes+import+guess_type%22).
+you're doing the same mistake][if-you-re-doing].
 If yes, change it to the following import:
 
 ```python
 import mimetypes
 ```
 
-And now I file a ticket in the Python bug tracker [ticket filed](http://bugs.python.org/issue5401). -.-
+And now I file a ticket in the Python bug tracker [ticket filed][ticket-filed]. -.-
+
+[stdlib]: http://docs.python.org/dev/library
+[werkzeug]: http://werkzeug.pocoo.org/
+[if-you-re-doing]: http://www.google.com/codesearch?hl=en&sa=N&q=%22from+mimetypes+import+guess_type%22
+[ticket-filed]: http://bugs.python.org/issue5401

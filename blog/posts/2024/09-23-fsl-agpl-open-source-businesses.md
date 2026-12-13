@@ -26,32 +26,32 @@ facets:
 good balance between protecting their core business with Open Source
 ideals.*
 
-Following up to my thoughts on the [case for funding Open Source](/2024/9/19/open-source-tax/), there is a second topic I want to
+Following up to my thoughts on the [case for funding Open Source][case-for-funding-open], there is a second topic I want to
 discuss in more detail: Open Source and commercialization.  As our
-founder likes to say: [Open Source is not a business model](https://cra.mr/open-source-is-not-a-business-model/).  And indeed it
+founder likes to say: [Open Source is not a business model][open-source-is-not].  And indeed it
 really isn't.  However, this does not mean that Open Source and Open
 Source licenses aren't a critical consideration for a technology company
 and a fascinating interconnection between the business model and license
 texts.
 
 As some of you might know I'm a strong proponent of the concept now
-branded as "[Fair Source](https://fair.io/about/)" which we support at
+branded as "[Fair Source][fair-source]" which we support at
 Sentry.  Fair Source is defined by a family of springing licenses that
 give you the right to read and modify code, while also providing an
 exclusivity period for the original creator to protect their core
 business.  After a designated time frame, the code transitions into Open
-Source via a process called DOSP: [Delayed Open Source Publication](https://opensource.org/delayed-open-source-publication).  This is not
+Source via a process called DOSP: [Delayed Open Source Publication][delayed-open-source-publication].  This is not
 an entirely new idea, and I have been writing about it a few times before
 [^1] [^2].
 
 A recurring conversation I have in this context is the AGPL (Affero
 General Public License) as an alternative vehicle for balancing business
 goals and Open Source ideals.  This topic also has resurfaced recently
-because of Elasticsearch'es [Open Source, Again](https://www.elastic.co/blog/elasticsearch-is-open-source-again) post
+because of Elasticsearch'es [Open Source, Again][open-source-again] post
 where they announced that they will license Elasticsearch under the AGPL.
 
 In my view, while AGPL is a true Open Source license, it is an inferior
-choice compared to the [FSL](https://fsl.software/) (the Functional
+choice compared to the [FSL][fsl] (the Functional
 Source License, a Fair Source license) for many projects.  Let me explain
 my reasoning.
 
@@ -67,11 +67,11 @@ Sentry today is no longer Open Source, it's Fair Source (FSL licensed).
 Elastic on the other hand is indeed unquestionable Open Source (AGPL among
 others).  What both projects have in common is that they value brand
 (including trademarks), that they have strong opinions on how that project
-should be run, and they use a [CLA](https://en.wikipedia.org/wiki/Contributor_License_Agreement) to give
+should be run, and they use a [CLA][cla] to give
 themselves the right to re-licenses it under other terms.
 
 In a "single vendor" setup, the company behind the project holds
-significant power ([for ~150 years](https://en.wikipedia.org/wiki/List_of_copyright_terms_of_countries)
+significant power ([for ~150 years][for-150-years]
 give or take).
 
 ## The Illusion of Equality
@@ -82,7 +82,7 @@ license assumptions of the AGPL and acts accordingly.  However, in
 practice, things are more complicated — especially when it comes to
 commercial usage.  Many legal departments are wary of the AGPL and the
 broader GPL family of licenses.  Some challenges are also inherent to the
-licenses such as not being able to [publish *GPL code to the app store](https://www.fsf.org/blogs/licensing/more-about-the-app-store-gpl-enforcement).
+licenses such as not being able to [publish *GPL code to the app store][publish-gpl-code-to].
 
 You can see this also with Elasticsearch.  The code is not just AGPL
 licensed, you can also retrieve it under the ELv2 and SSPL licensing
@@ -106,7 +106,7 @@ The FSL is much more aggressive in that aspect.  If we run Sentry into the
 ground and the business fails, within two years, anyone can pick up the
 pieces and revive it like a Phoenix from the ashes.  This isn't just
 hypothetical.  Bryan Cantrill recently mentioned the desire of [Oxide
-forking CockroachDB](https://news.ycombinator.com/item?id=41258843)
+forking CockroachDB][oxide-forking-cockroachdb]
 once its BUSL change date kicks in.  While that day hasn't come yet, it's
 a real possibility.
 
@@ -114,24 +114,24 @@ a real possibility.
 
 Let's face it: companies fail.  I have no intentions for Sentry to be one
 of them, but you never know.  Companies also don't just die just once,
-they can do so repeatedly.  [Xapian](https://xapian.org/) is an example
+they can do so repeatedly.  [Xapian][xapian] is an example
 I like to quote here.  It started out as a GPL v2+ licensed search project
 called Muscat which was built at Cambridge.  After several commercial
 acquisitions and transitions, the project eventually became closed source
 (which was possible because the creators held the copyright).  Some of the
 original creators together with the community forked the last GPLv2
-version into a project that eventually [became known as Xapian](https://xapian.org/history).
+version into a project that eventually [became known as Xapian][became-known-as-xapian].
 
 What's the catch?  The catch is that the only people who could license it
 more liberally than GPLv2 are long gone from the project.  Xapian
-refers to its current license "[a historical accident](https://trac.xapian.org/wiki/Licensing)".  The license choice causes
+refers to its current license "[a historical accident][historical-accident]".  The license choice causes
 some challenges specifically to how Xapian is embedded.  There are three
 remaining entities that would need to agree to the relicensing.  From my
 understanding none of those entities commercially use Xapian's original
 code today but also have no interest in actually supporting a potential
 relicensing.
 
-Unlike trademark law which has [a concept of abandonment](https://www.law.cornell.edu/uscode/text/15/1127), the copyright
+Unlike trademark law which has [a concept of abandonment][concept-of-abandonment], the copyright
 situation is stricter.  It would take two lifetimes for Xapian to enter the
 public domain and at that point it will be probably be mostly for archival
 purposes.
@@ -167,7 +167,24 @@ transitions to full, unshackled openness.  And that transition to Open
 Source is a promise that can't be taken from you.
 
 [^1]: Originally about the BUSL license which introduced the idea
-([Open Source, SaaS and Monetization](/2019/11/4/open-source-and-saas/))
+([Open Source, SaaS and Monetization][open-source-saas-and])
 
-[^2]: Later about our own DOSP based license, the [FSL](https://fsl.software/)
-([FSL: A License For the Bazaar, Not the Cathedral](https://lucumr.pocoo.org/2023/11/19/cathedral-and-bazaaar-licensing/)).
+[^2]: Later about our own DOSP based license, the [FSL][fsl]
+([FSL: A License For the Bazaar, Not the Cathedral][fsl-a-license-for]).
+
+[case-for-funding-open]: /2024/9/19/open-source-tax/
+[open-source-is-not]: https://cra.mr/open-source-is-not-a-business-model/
+[fair-source]: https://fair.io/about/
+[delayed-open-source-publication]: https://opensource.org/delayed-open-source-publication
+[open-source-again]: https://www.elastic.co/blog/elasticsearch-is-open-source-again
+[fsl]: https://fsl.software/
+[cla]: https://en.wikipedia.org/wiki/Contributor_License_Agreement
+[for-150-years]: https://en.wikipedia.org/wiki/List_of_copyright_terms_of_countries
+[publish-gpl-code-to]: https://www.fsf.org/blogs/licensing/more-about-the-app-store-gpl-enforcement
+[oxide-forking-cockroachdb]: https://news.ycombinator.com/item?id=41258843
+[xapian]: https://xapian.org/
+[became-known-as-xapian]: https://xapian.org/history
+[historical-accident]: https://trac.xapian.org/wiki/Licensing
+[concept-of-abandonment]: https://www.law.cornell.edu/uscode/text/15/1127
+[open-source-saas-and]: /2019/11/4/open-source-and-saas/
+[fsl-a-license-for]: https://lucumr.pocoo.org/2023/11/19/cathedral-and-bazaaar-licensing/

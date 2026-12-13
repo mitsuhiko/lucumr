@@ -80,7 +80,7 @@ File IO changed greatly in Python 3.  Thankfully if you are designing new
 APIs for new projects you can save yourself a lot of hassle by deciding
 explicitly for unicode.
 
-If you are dealing with text data, use the [codecs.open](http://docs.python.org/library/codecs.html) function for opening the
+If you are dealing with text data, use the [codecs.open][codecs-open] function for opening the
 files.  Assume utf-8 encoding unless explicitly differently defined and
 operate on unicode strings only.  For binary IO make sure to open the file
 with `'rb'` instead of `'r'` and you are set.  That was required for
@@ -207,7 +207,7 @@ False
 What's worse here is that Python 2 does not emit a warning on comparisons
 (neither with or without Python-3-warnings flag) and neither will Python
 3.  So how can you spot these cases?  I wrote a small helper module called
-[unicode-nazi](http://pypi.python.org/pypi/unicode-nazi) which once
+[unicode-nazi][unicode-nazi] which once
 imported will warn automatically if you do something that is not purely
 a unicode or bytestring operation:
 
@@ -307,3 +307,6 @@ and that header was unreliable anyways.
 The only other place in WSGI where this will become an issue is the
 `PATH_INFO` / `SCRIPT_NAME` tuple, but your framework should figure that
 out for you when it's working on Python 3.
+
+[codecs-open]: http://docs.python.org/library/codecs.html
+[unicode-nazi]: http://pypi.python.org/pypi/unicode-nazi

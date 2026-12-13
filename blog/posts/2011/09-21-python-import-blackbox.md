@@ -33,7 +33,7 @@ very core a black box.  You could hook into some parts of it but others
 were hidden from you.  On top of that the only signalling that the import
 system has is "here is your module, be happy" or "oh look, an import
 error".  Unfortunately Python's exceptions are an example of a [stringly
-typed API](http://stackoverflow.com/questions/2349378/new-programming-jargon-you-coined/2444303#2444303),
+typed API][stringly-typed-api],
 and one of the worst.
 
 But one step after another.  What's the actual problem of that black box.
@@ -176,7 +176,7 @@ where we get callbacks when things are inserted we have no chance there.
 ## Sidechannels
 
 I had to solve this problem again yesterday when I worked on a way to get
-rid of namespace packages in [Flask](http://flask.pocoo.org/) without
+rid of namespace packages in [Flask][flask] without
 pissing existing users off.  I think I found something that works reliable
 enough where I don't want to shoot myself for writing the code.
 
@@ -286,3 +286,6 @@ an import error occurs since the loader would be gone.
 
 And with that, the above hack suddenly looks quite reasonable and
 supported again.
+
+[stringly-typed-api]: http://stackoverflow.com/questions/2349378/new-programming-jargon-you-coined/2444303#2444303
+[flask]: http://flask.pocoo.org/

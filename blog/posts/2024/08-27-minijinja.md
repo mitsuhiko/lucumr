@@ -23,7 +23,7 @@ facets:
 # MiniJinja: Learnings from Building a Template Engine in Rust
 
 Given that I can't stop creating template engines, I figured I might write
-a bit about my learnings of creating [MiniJinja](https://github.com/mitsuhiko/minijinja/) which is an implementation of
+a bit about my learnings of creating [MiniJinja][minijinja] which is an implementation of
 my Jinja2 template engine for Rust.  Disclaimer: this post might be a bit
 more technical.
 
@@ -40,24 +40,24 @@ look a bit like this:
 
 If you want to play around it yourself, here are some links:
 
-- The [MiniJinja playground](https://mitsuhiko.github.io/minijinja-playground/)
+- The [MiniJinja playground][minijinja-playground]
 lets you play with a WASM compiled version of MiniJinja.
 
-- The [API Documentation](https://docs.rs/minijinja/) documents all
+- The [API Documentation][api-documentation] documents all
 APIs, functionality and syntax.
 
-- The [GitHub Project](https://github.com/mitsuhiko/minijinja/) for all
+- The [GitHub Project][minijinja] for all
 the code including lots of examples.
 
-- [minijinja](https://crates.io/crates/minijinja) and
-[minijinja-cli](https://crates.io/crates/minijinja-cli) on crates.io
+- [minijinja][minijinja-2] and
+[minijinja-cli][minijinja-cli] on crates.io
 
 ## Why MiniJinja?
 
 Maybe we start with the initial question of why I wrote MiniJinja.  It's
 the year 2024 and people don't create a ton of HTML with server side
 rendered template engines any more.  While there is some resurgence of
-that model thanks to HTMX, hotwire and livewire, I personally use [SolidJS](https://www.solidjs.com/) for my internal UI needs.  There is however
+that model thanks to HTMX, hotwire and livewire, I personally use [SolidJS][solidjs] for my internal UI needs.  There is however
 always a need to generate some form of text and so somehow Jinja2's need
 never really went away.  When I originally created it, it was clearly
 meant for generating HTML with some JavaScript sprinkled on top, but in
@@ -125,7 +125,7 @@ such as strings, numbers etc. or objects.
 For objects MiniJinja provides a tait called `Object` which can be
 implemented by most Rust types.  The engine provides a `DynObject` wrapper
 is a fancy `Arc<dyn Object>` which supports borrowing and object safety.
-[I wrote about this before](/2024/5/16/macro-vtable-magic/).  What you
+[I wrote about this before][i-wrote-about-this].  What you
 will notice is that quite a few of the types involved have an `Arc`.
 That's because these values are for the most part reference counted.
 Since values here are really fat (they are 24 bytes in memory) a
@@ -139,7 +139,7 @@ down to 16 bytes trivially or even 8 bytes with NaN tagging.  However I
 did not want to walk into the world of unsafe code more than feels
 appropriate.
 
-MiniJinjia is also [plenty fast](https://github.com/mitsuhiko/minijinja/tree/main/benchmarks).
+MiniJinjia is also [plenty fast][plenty-fast].
 
 One variant that is worth calling out is `Invalid`.  That's a value that
 can exist in the system but it carries an error.  When you're trying to
@@ -399,7 +399,7 @@ pub struct Spanned<T> {
 
 It implements `Deref` like a smart pointer so you can poke right through
 it to interact with the node.  The code generator just walks the AST and
-[emits instructions](https://github.com/mitsuhiko/minijinja/blob/main/minijinja/src/compiler/codegen.rs)
+[emits instructions][emits-instructions]
 for it.
 
 The instructions themselves are a large enum but the number of arguments
@@ -427,7 +427,7 @@ signature further up.  The state for instance holds the loaded
 instructions or the template context.  The VM itself maintains a stack of
 values and then just steps through a list of instructions on the state in
 a loop.  Since there are a lot of instructions you can [have a look on
-GitHub to see it](https://github.com/mitsuhiko/minijinja/blob/b327a8c41ae869bb71452e7b645126ff6966e2ef/minijinja/src/vm/mod.rs#L216)
+GitHub to see it][have-a-look-on]
 in its entirety.  Here however is a small part that shows roughly how this
 works:
 
@@ -632,7 +632,7 @@ reference counted object that is held in the environment.
 
 I think a lot of the patterns in MiniJinja are useful for projects
 outside of MiniJinja.  Quite is quite a bit more hidden in it that I have
-talked about before such as how [MiniJinja is abusing serde](/2021/11/14/abusing-serde/).  If you have a need for a Jinja2
+talked about before such as how [MiniJinja is abusing serde][minijinja-is-abusing-serde].  If you have a need for a Jinja2
 compatible template engine I would love if you get some use out of it.  If
 you're curious about how to build a runtime and object system in Rust, you
 might also find some utility in the codebase.
@@ -641,4 +641,17 @@ I myself learned quite a bit about what creative API design can look like
 in Rust by building it.  At this point I am incredibly happy with how the
 public API of the engine shaped out to be.  The engine is extensively
 documented both internally and publicly and you can [read all about it in
-the API docs](https://docs.rs/minijinja/latest/minijinja/).
+the API docs][read-all-about-it].
+
+[minijinja]: https://github.com/mitsuhiko/minijinja/
+[minijinja-playground]: https://mitsuhiko.github.io/minijinja-playground/
+[api-documentation]: https://docs.rs/minijinja/
+[minijinja-2]: https://crates.io/crates/minijinja
+[minijinja-cli]: https://crates.io/crates/minijinja-cli
+[solidjs]: https://www.solidjs.com/
+[i-wrote-about-this]: /2024/5/16/macro-vtable-magic/
+[plenty-fast]: https://github.com/mitsuhiko/minijinja/tree/main/benchmarks
+[emits-instructions]: https://github.com/mitsuhiko/minijinja/blob/main/minijinja/src/compiler/codegen.rs
+[have-a-look-on]: https://github.com/mitsuhiko/minijinja/blob/b327a8c41ae869bb71452e7b645126ff6966e2ef/minijinja/src/vm/mod.rs#L216
+[minijinja-is-abusing-serde]: /2021/11/14/abusing-serde/
+[read-all-about-it]: https://docs.rs/minijinja/latest/minijinja/

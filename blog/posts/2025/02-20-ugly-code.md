@@ -24,7 +24,7 @@ facets:
 
 This week I had a conversation with one of our engineers about "shitty
 code" which lead me to sharing with him one of my more unusual
-inspirations: [Flamework](https://github.com/exflickr/flamework/), a
+inspirations: [Flamework][flamework], a
 pseudo framework created at Flickr.
 
 ## Two Passions, Two Approaches
@@ -43,18 +43,18 @@ former.
 Early on, I realized that creating reusable code and directly solving
 problems for users are often at odds.  My first clue came when I helped
 run the German
-[ubuntuusers](https://www.ubuntuusers.de/) website.  It was powered by
+[ubuntuusers][ubuntuusers] website.  It was powered by
 a heavily modified version of phpBB, which despite how messy it was,
 scaled to a large user base when patched properly.  It was messy, but easy
 to adjust.  The abstractions were one layer deep.
 
 Back then, me and a friend tried to replace it by writing my own bulletin
-board software, [Pocoo](https://web.archive.org/web/20070502223619/http://flying.circus.pocoo.org/).
+board software, [Pocoo][pocoo].
 Working in isolation, without users, led me down a path of
 over-engineering.  While we learned a lot and ended up creating popular
 Open Source libraries (like Jinja, Werkzeug and Pygments), Pocoo never
 became a solid product.  Later, my collaborators and I [rebuilt
-ubuntuusers](https://github.com/inyokaproject/inyoka/), without the
+ubuntuusers][rebuilt-ubuntuusers], without the
 goal of making it into a reusable product.  That rewrite shipped
 successfully and it lives to this very day.
 
@@ -65,7 +65,7 @@ crucial when you're building a library or framework.
 ## The Flickr Philosophy
 
 If you are unfamiliar with Flamework you should watch a talk that Cal
-Henderson gave in 2008 at DjangoCon ([Why I hate Django](https://www.youtube.com/watch?v=i6Fr65PFqfk)).  He talked about scale
+Henderson gave in 2008 at DjangoCon ([Why I hate Django][why-i-hate-django]).  He talked about scale
 and how Django didn't solve for it.  He enumerated all the things
 important to him: sharding, using custom sequences for primary keys,
 forgoing joins and foreign keys, supporting database replication setups,
@@ -94,7 +94,7 @@ function _db_update($tbl, $hash, $where, $cluster, $shard){
 ```
 
 Instinctively it makes me cringe.  Is that a SQL injection?  Well you were
-supposed to use the PHP [addslashes](https://www.php.net/manual/en/function.addslashes.php) function
+supposed to use the PHP [addslashes][addslashes] function
 beforehand.  But notice how it caters to sharding and clustering directly
 in the query function.
 
@@ -108,10 +108,10 @@ Flickr's principle as "doing the dumbest possible thing that will work."
 Maybe "dumb" is too strong — "simple" might be more apt.  Yet simplicity
 can look messy to someone expecting a meticulously engineered codebase.
 This is not at all uncommon and I have seen it over and over.  The first
-large commercial project that got traction that I ever worked on ([Plurk](https://en.wikipedia.org/wiki/Plurk)) was also pretty pragmatic and
-messy inside.  My former colleague Ben Vinegar also [recently shared](https://benv.ca/blog/posts/the-hardest-problem) a story of early,
+large commercial project that got traction that I ever worked on ([Plurk][plurk]) was also pretty pragmatic and
+messy inside.  My former colleague Ben Vinegar also [recently shared][recently-shared] a story of early,
 messy FreshBooks code and how he came to terms with it.  Same story at
-[Sentry](https://sentry.io/welcome).  We moved fast, we made a mess.
+[Sentry][sentry].  We moved fast, we made a mess.
 
 None of this is surprising in retrospective.  Perfect code doesn't
 guarantee success if you haven't solved a real problem for real people.
@@ -128,7 +128,7 @@ usually creates such a visceral response.  It blind sights one by
 seemingly disregarding all rules of good software engineering.
 
 That makes Flamework serve as a fascinating Rorschach test for engineers.
-Are you [looking at it](https://github.com/exflickr/flamework) with
+Are you [looking at it][looking-at-it] with
 admiration for the focus on some critical issues like scale, the built-in
 observability and debugging tools.  Or are you judging it, and its
 creators, for manually constructing SQL queries, using global variables,
@@ -159,7 +159,7 @@ you can clean it up or rebuild from the ground up.
 The real challenge is deciding which route to take — and when.  Even with
 experience, it is can be hard to know when to move from quick fixes to
 more robust foundations.  The principles behind Flamework are also
-reflected in [Sentry's development philosophy](https://develop.sentry.dev/getting-started/philosophy/).  One more
+reflected in [Sentry's development philosophy][sentry-s-development-philosophy].  One more
 poignant one being "Embrace the Duct Tape".  Yet as Sentry matured, much
 of our duct tape didn't stand the test of time, and was re-applied at
 moments when the real solution would have been a solid foundation poured
@@ -173,3 +173,15 @@ I personally would never have built Flamework, it repulses me a bit.  At the
 same time, I have a enormous respect for the people who build it.  Their
 work and thinking has shaped how I solve problems and think of product
 engineering.
+
+[flamework]: https://github.com/exflickr/flamework/
+[ubuntuusers]: https://www.ubuntuusers.de/
+[pocoo]: https://web.archive.org/web/20070502223619/http://flying.circus.pocoo.org/
+[rebuilt-ubuntuusers]: https://github.com/inyokaproject/inyoka/
+[why-i-hate-django]: https://www.youtube.com/watch?v=i6Fr65PFqfk
+[addslashes]: https://www.php.net/manual/en/function.addslashes.php
+[plurk]: https://en.wikipedia.org/wiki/Plurk
+[recently-shared]: https://benv.ca/blog/posts/the-hardest-problem
+[sentry]: https://sentry.io/welcome
+[looking-at-it]: https://github.com/exflickr/flamework
+[sentry-s-development-philosophy]: https://develop.sentry.dev/getting-started/philosophy/

@@ -22,8 +22,8 @@ facets:
 
 # Build It Yourself
 
-Another day, another [rant](/2016/3/24/open-source-trust-scaling/)
-[about](/2022/1/10/dependency-risk-and-funding/) [dependencies](/2024/3/26/rust-cdo/). from me.  This time I will ask you that we
+Another day, another [rant][rant]
+[about][about] [dependencies][dependencies]. from me.  This time I will ask you that we
 start and support a vibe shift when it comes to dependencies.
 
 You're probably familiar with the concept of "dependency churn."  It's that
@@ -38,7 +38,7 @@ Tokio project drags in 28 crates, a new Rocket project balloons that to
 172, and a little template engine like MiniJinja can exist with just a
 single dependency — while its CLI variant slurps up 142.
 
-If that doesn't sound like a big deal, let's consider [terminal_size](https://crates.io/crates/terminal_size).  It is a crate that does
+If that doesn't sound like a big deal, let's consider [terminal_size][terminalsize].  It is a crate that does
 exactly what its name suggests: it figures out your terminal dimensions.
 The underlying APIs it uses have effectively been stable since the earliest days of computing
 terminals—what, 50 years or so? And yet, for one function, terminal-size
@@ -59,7 +59,7 @@ But "big supply chain" will tell you that you must do it this way.  Don't
 you dare to copy paste that function into your library.  Or don't you dare
 to use "unsafe" yourself.  You're not qualified enough to write unsafe
 code, let the platform abstraction architects do that.  Otherwise someone
-[will slap you](https://github.com/geiger-rs/cargo-geiger).  There are
+[will slap you][will-slap-you].  There are
 entire companies who are making a living of supplying you with the tools
 needed to deal with your dependency mess.  In the name of security, we're
 pushed to having dependencies and keeping them up to date, despite most of
@@ -69,7 +69,7 @@ The goal of code in many ways should be to be written in a way that it
 does not need updates.  It should eventually achieve some level of
 stability.  In the Rust ecosystem stable code is punished.  If you have a
 perfectly working dependency but you have a somewhat inactive bug tracker,
-RUSTSEC will come by and [give you a junk rating](/2024/3/26/rust-cdo/).
+RUSTSEC will come by and [give you a junk rating][dependencies].
 
 But there *is* a simpler path.  You write code yourself.  Sure, it's more
 work up front, but once it's written, it's done. No new crates, no waiting
@@ -107,7 +107,7 @@ Fighting this fight is incredibly hard!  Every new hire has been trained
 on the idea that dependencies are great, that code reuse is great.  That
 having old code sitting around is a sign of bad engineering culture.
 
-It's also hard to fight this in Open Source.  Years ago I wrote [sha1-smol](https://crates.io/crates/sha1_smol) which originally was just called
+It's also hard to fight this in Open Source.  Years ago I wrote [sha1-smol][sha1-smol] which originally was just called
 `sha1`.  It became the standard crate to calculate SHA1 hashes.
 Eventually I was pressured to donate that package name to rust-crypto and
 to depend on the rest of the crypto ecosystem as it was so established.
@@ -143,7 +143,7 @@ minimal v0.1.0 (examples/minimal)
     └── serde v1.0.144
 ```
 
-And it has a PR to eventually [get rid of the last dependency](https://github.com/mitsuhiko/minijinja/pull/539).  And sometime this
+And it has a PR to eventually [get rid of the last dependency][get-rid-of-the].  And sometime this
 year I will make it my goal to go ahead proudly and trim down all that fat
 in my projects.
 
@@ -151,3 +151,11 @@ in my projects.
 because Rust does not expose the platform's libc constants to you, and
 they are not standarized.  That however is such a common and
 lightweight dependency that you won't be able to avoid it anyways.
+
+[rant]: /2016/3/24/open-source-trust-scaling/
+[about]: /2022/1/10/dependency-risk-and-funding/
+[dependencies]: /2024/3/26/rust-cdo/
+[terminalsize]: https://crates.io/crates/terminal_size
+[will-slap-you]: https://github.com/geiger-rs/cargo-geiger
+[sha1-smol]: https://crates.io/crates/sha1_smol
+[get-rid-of-the]: https://github.com/mitsuhiko/minijinja/pull/539

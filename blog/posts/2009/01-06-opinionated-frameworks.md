@@ -23,12 +23,12 @@ facets:
 
 # Opinionated Frameworks
 
-Once again [my post about Jinja and the Django template engine](http://lucumr.pocoo.org/2008/9/16/why-jinja-is-not-django-and-why-django-should-have-a-look-at-it)
-appeared on [reddit](http://reddit.com/). The second time in the last
+Once again [my post about Jinja and the Django template engine][post-about-jinja-and]
+appeared on [reddit][reddit]. The second time in the last
 two weeks, probably because my feeds changed and planets re-displayed
 it.
 
-I originally wrote the post a few months ago to promote [Jinja](http://jinja.pocoo.org/) a bit. I was and still am very happy with
+I originally wrote the post a few months ago to promote [Jinja][jinja] a bit. I was and still am very happy with
 Jinja2 and wanted to write some lines about what I like about it and how
 it works. And I also was hoping that the Django guys have a look at it
 and copy some features of it. Mainly because every once in a while I
@@ -73,8 +73,8 @@ You are forcing Django to do things it's not designed for.
 
 I *think* what is missing is a website that explains the advantages and
 disadvantages of the particular solutions and what projects work best
-with what solution. There are [Pylons](http://pylonshq.com/),
-[Werkzeug](http://werkzeug.pocoo.org/), [Paste](http://pythonpaste.org/), [Repoze](http://repoze.org/) and a lot
+with what solution. There are [Pylons][pylons],
+[Werkzeug][werkzeug], [Paste][paste], [Repoze][repoze] and a lot
 more frameworks and utility libraries that focus on different kinds of
 web applications. And that does not only apply to full blown frameworks
 or WSGI utilities, but also template engines, database libraries and
@@ -90,3 +90,11 @@ experiences with different Python frameworks, template engines, database
 adapters and combinations thereof.
 
 **Update:** Fixed misleading sentence. Swapped complex and simple.
+
+[post-about-jinja-and]: http://lucumr.pocoo.org/2008/9/16/why-jinja-is-not-django-and-why-django-should-have-a-look-at-it
+[reddit]: http://reddit.com/
+[jinja]: http://jinja.pocoo.org/
+[pylons]: http://pylonshq.com/
+[werkzeug]: http://werkzeug.pocoo.org/
+[paste]: http://pythonpaste.org/
+[repoze]: http://repoze.org/

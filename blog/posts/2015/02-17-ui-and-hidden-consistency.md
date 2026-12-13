@@ -24,7 +24,7 @@ facets:
 # Why I Don't Hate Git: Hidden Consistency
 
 Git for me is an interesting topic.  I used it initially when git had no
-UI and [cogito](http://git.or.cz/cogito/) was still a thing.  I can't
+UI and [cogito][cogito] was still a thing.  I can't
 say I enjoyed using it much.  At the time I did all my development tasks
 with SVN and the world was good.  A little while later I played around with
 mercurial and instantly fell in love.  I held onto mercurial for a long
@@ -36,7 +36,7 @@ migrate my repositories from mercurial to git.
 
 I suppose anyone who comes from any version control system to git will be
 quickly surprised by its utter lack of consistency in the UI.  Steve Losh
-famously made fun of this in his [git koans](http://stevelosh.com/blog/2013/04/git-koans/).
+famously made fun of this in his [git koans][git-koans].
 
 However every time this topic comes up I am a bit in disbelief because I
 don't remember the git UI confusing in daily operations.  Sure enough, for
@@ -61,7 +61,7 @@ learn how to solve some specific problems with it with the consequences or
 implementations of those actions being a mystery.
 
 With git on the other hand even the first page of the tutorial has a
-direct link to the [internals chapter of the git book](http://git-scm.com/book/en/v2/Git-Internals-Plumbing-and-Porcelain)
+direct link to the [internals chapter of the git book][internals-chapter-of-the]
 which explains the internal implementation of git.
 
 This was even more the case in the past when git did not even have a UI.
@@ -76,7 +76,7 @@ echo "Commit message" | git-commit-tree $(git-write-tree) > .git/HEAD
 ```
 
 Only later an alias for commit was added, and even then the tutorial was
-still … [rough I would say](https://raw.githubusercontent.com/git/git/c7c4bbe63193f580abd2460e96dd7e65f2d4904c/Documentation/tutorial.txt).
+still … [rough I would say][rough-i-would-say].
 
 Git didn't start as a version control system, it started as a concept that
 other tools could use to build a version control system on top.  And this
@@ -163,3 +163,8 @@ something never saved and deleting a file already on the file system) are
 called the same and look the same it causes me frustration.
 
 And this is why I don't hate git.
+
+[cogito]: http://git.or.cz/cogito/
+[git-koans]: http://stevelosh.com/blog/2013/04/git-koans/
+[internals-chapter-of-the]: http://git-scm.com/book/en/v2/Git-Internals-Plumbing-and-Porcelain
+[rough-i-would-say]: https://raw.githubusercontent.com/git/git/c7c4bbe63193f580abd2460e96dd7e65f2d4904c/Documentation/tutorial.txt

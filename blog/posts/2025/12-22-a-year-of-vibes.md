@@ -23,7 +23,7 @@ facets:
 # A Year Of Vibes
 
 2025 draws to a close and it's been quite a year.  Around this time last year, I
-wrote a post that reflected [on my life](/2024/12/26/reflecting-on-life/).  Had
+wrote a post that reflected [on my life][on-my-life].  Had
 I written about programming, it might have aged badly, as 2025 has been a year
 like no other for my profession.
 
@@ -31,7 +31,7 @@ like no other for my profession.
 
 2025 was the year of changes.  Not only did I leave Sentry and start my new
 company, it was also the year I stopped programming the way I did before.  [In
-June](/2025/6/4/changes/) I finally felt confident enough to share that my way
+June][in-june] I finally felt confident enough to share that my way
 of working was different:
 
 > Where I used to spend most of my time in Cursor, I now mostly use Claude Code,
@@ -46,7 +46,7 @@ founders, and others about AI because I was fired up with curiosity after
 falling into the agent rabbit hole.
 
 2025 was also a not so great year for the world.  To make my peace with it, I
-[started a separate blog](https://dark.ronacher.eu/) to separate out my thoughts
+[started a separate blog][started-a-separate-blog] to separate out my thoughts
 from here.
 
 ## The Year Of Agents
@@ -63,9 +63,9 @@ has worked very well over the last few months, and seeing foundation model
 providers double down on skills reinforces my belief in this approach.
 
 I'm still perplexed by how TUIs made such a strong comeback.  At the moment I'm
-using [Amp](https://ampcode.com/), [Claude
-Code](https://claude.com/product/claude-code), and
-[Pi](https://shittycodingagent.ai/), all from the command line.  Amp feels like
+using [Amp][amp], [Claude
+Code][claude-code], and
+[Pi][pi], all from the command line.  Amp feels like
 the Apple or Porsche of agentic coding tools, Claude Code is the affordable
 Volkswagen, and Pi is the Hacker's Open Source choice for me.  They all feel
 like projects built by people who, like me, use them to an unhealthy degree to
@@ -94,7 +94,7 @@ increasingly take issue with calling these machines "agents," yet I have no
 better word for it.  I take issue with "agent" as a term because agency and
 responsibility should remain with humans.  Whatever they are becoming, they can
 trigger emotional responses in us that [can be
-detrimental](https://en.wikipedia.org/wiki/Chatbot_psychosis) if we are not
+detrimental][can-be-detrimental] if we are not
 careful.  Our inability to properly name and place these creations in relation
 to us is a challenge I believe we need to solve.
 
@@ -114,9 +114,9 @@ opinions, and it's hard to say which will stand the test of time.
 
 I found a lot of conventional wisdom I don't agree with, but I have nothing to
 back up my opinions.  How would I?  I quite vocally shared my lack of success
-with [MCP](https://en.wikipedia.org/wiki/Model_Context_Protocol) throughout the
+with [MCP][mcp] throughout the
 year, but I had little to back it up beyond "does not work for me."  Others
-swore by it.  Similar with model selection.  [Peter](https://steipete.me/), who
+swore by it.  Similar with model selection.  [Peter][peter], who
 got me hooked on Claude early in the year, moved to Codex and is happy with it.
 I don't enjoy that experience nearly as much, though I started using it more.  I
 have nothing beyond vibes to back up my preference for Claude.
@@ -140,8 +140,8 @@ has risen.
 But with our newfound power from agentic coding tools, you can build much of
 this yourself.  I had Claude build me an SDK generator for Python and TypeScript
 — partly out of curiosity, partly because it felt easy enough.  As you might
-know, I'm a proponent of [simple code](/2025/2/20/ugly-code/) and [building it
-yourself](/2025/1/24/build-it-yourself/).  This makes me somewhat optimistic
+know, I'm a proponent of [simple code][simple-code] and [building it
+yourself][building-it-yourself].  This makes me somewhat optimistic
 that AI has the potential to encourage building on fewer dependencies.  At the
 same time, it's not clear to me that we're moving that way given the current
 trends of outsourcing everything.
@@ -171,7 +171,7 @@ Some agentic coding tools have begun spinning up worktrees or creating
 checkpoints in git for restore, in-conversation branch and undo features.
 There's room for UX innovation that could make these tools easier to work with.
 This is probably why we're seeing discussions about stacked diffs and
-alternative version control systems like [Jujutsu](https://www.jj-vcs.dev/).
+alternative version control systems like [Jujutsu][jujutsu].
 
 Will this change GitHub or will it create space for some new competition?  I
 hope so.  I increasingly want to better understand genuine human input and tell
@@ -202,7 +202,7 @@ Code review to me feels like it needs to become part of the VCS.
 I also believe that observability is up for grabs again.  We now have both the
 need and opportunity to take advantage of it on a whole new level.  Most people
 were not in a position where they could build their own
-[eBPF](https://en.wikipedia.org/wiki/EBPF) programs, but LLMs can.  Likewise,
+[eBPF][ebpf] programs, but LLMs can.  Likewise,
 many observability tools shied away from SQL because of its complexity, but LLMs
 are better at it than any proprietary query language.  They can write queries,
 they can grep, they can map-reduce, they remote-control LLDB.  Anything that has
@@ -218,7 +218,7 @@ were user-unfriendly because they were complex and hard to use.  But now those
 might be the right solutions in light of LLMs because of their increased
 capabilities for doing this grunt work.  For instance Python 3.14 landed [an
 external debugger
-interface](https://docs.python.org/3/whatsnew/3.14.html#whatsnew314-remote-debugging)
+interface][external-debugger-interface]
 which is an amazing capability for an agentic coding tool.
 
 ### Working With Slop
@@ -246,3 +246,18 @@ we're doing.  Instead, it might come from vocal people who are also pro-AI
 engineering speaking out on what good behavior in an agentic codebase looks
 like.  And it is not just to throw up unreviewed code and then have another
 person figure the shit out.
+
+[on-my-life]: /2024/12/26/reflecting-on-life/
+[in-june]: /2025/6/4/changes/
+[started-a-separate-blog]: https://dark.ronacher.eu/
+[amp]: https://ampcode.com/
+[claude-code]: https://claude.com/product/claude-code
+[pi]: https://shittycodingagent.ai/
+[can-be-detrimental]: https://en.wikipedia.org/wiki/Chatbot_psychosis
+[mcp]: https://en.wikipedia.org/wiki/Model_Context_Protocol
+[peter]: https://steipete.me/
+[simple-code]: /2025/2/20/ugly-code/
+[building-it-yourself]: /2025/1/24/build-it-yourself/
+[jujutsu]: https://www.jj-vcs.dev/
+[ebpf]: https://en.wikipedia.org/wiki/EBPF
+[external-debugger-interface]: https://docs.python.org/3/whatsnew/3.14.html#whatsnew314-remote-debugging

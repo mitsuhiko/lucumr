@@ -22,7 +22,7 @@ facets:
 
 # Apologies to Github
 
-A few days ago I wrote a [review about bitbucket](/2008/9/14/bitbucket-is-no-bit-bucket/)
+A few days ago I wrote a [review about bitbucket][review-about-bitbucket]
 and one part of the blog post was about how I was annoyed by the GitHub
 admins forcing people into using GitHub for hosting. Here the section in
 all its shaming glory:
@@ -46,3 +46,5 @@ So I screwed up and my negative bias towards GitHub was mostly based on
 something my mind made up. Because of that I want to apologise to the
 GitHub team for the false claims I made earlier. I hope I can somehow
 made up for that somehow.
+
+[review-about-bitbucket]: /2008/9/14/bitbucket-is-no-bit-bucket/

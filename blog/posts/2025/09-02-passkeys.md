@@ -23,7 +23,7 @@ facets:
 # Passkeys and Modern Authentication
 
 There is an ongoing trend in the industry to move people away from username and
-password towards [passkeys](https://en.wikipedia.org/wiki/WebAuthn).  The
+password towards [passkeys][passkeys].  The
 intentions here are good, and I would assume that this has a significant net
 benefit for the average consumer.  At the same time, the underlying standard
 has some peculiarities.  These enable behaviors by large corporations,
@@ -38,9 +38,9 @@ have a Yubikey plugged in versus something like 1password.  This is the
 mechanism by which the Austrian government, for instance, prevents you from
 using an Open Source or any other software-based authenticator to sign in to do
 your taxes, access medical records or do anything else that is protected by
-[eID](https://en.wikipedia.org/wiki/Electronic_identification).  Instead you
+[eID][eid].  Instead you
 have to buy a [whitelisted hardware
-token](https://www.id-austria.gv.at/de/hilfe/hilfe-zu-ida/authentifizierungsfaktoren#header-welche_fido_sicherheitsschlussel_sind_mit_id_austria_kompatibel_und_wo_sind_sie_erhaltlich-qbvpmo).
+token][whitelisted-hardware-token].
 
 Attestations themselves are not used by software authenticators today, or
 anything that syncs.  Both Apple and Google do not expose attestation data in
@@ -62,10 +62,10 @@ export private keys between authentication password managers.  You need to
 enroll all of your ecosystems individually into a password manager.  An attempt
 by an open source password manager to reveal private keys to the user was ruled
 insecure and [should not be
-supported](https://github.com/keepassxreboot/keepassxc/issues/10407#issuecomment-1994299617).
+supported][should-not-be-supported].
 This taking away agency from the user is not an accident.  You can also see this
 with the passkey export specification which comes [with a
-protocol](https://fidoalliance.org/specs/cx/cxp-v1.0-wd-20241003.html) that,
+protocol][with-a-protocol] that,
 while enabling exports in principle, encourages a system to system transfer
 that does not hand over the user's credentials to the user. [^2]
 
@@ -142,7 +142,7 @@ costly.
 Username and password authentication has largely been removed.  Even the
 app-specific passwords on Google are now entirely undocumented.  They are no
 longer exposed in the settings unless you [know the
-link](https://myaccount.google.com/apppasswords) [^1].
+link][know-the-link] [^1].
 
 ## What Does Any Of This Mean?
 
@@ -169,3 +169,10 @@ the original comment on GitHub.*
 [^2]: The details can be debated, but the protocol explicitly does not permit
       a user to just hold on to a symmetrically encrypted export (or even a
       plain text one).  The best option is the HPKE scheme.
+
+[passkeys]: https://en.wikipedia.org/wiki/WebAuthn
+[eid]: https://en.wikipedia.org/wiki/Electronic_identification
+[whitelisted-hardware-token]: https://www.id-austria.gv.at/de/hilfe/hilfe-zu-ida/authentifizierungsfaktoren#header-welche_fido_sicherheitsschlussel_sind_mit_id_austria_kompatibel_und_wo_sind_sie_erhaltlich-qbvpmo
+[should-not-be-supported]: https://github.com/keepassxreboot/keepassxc/issues/10407#issuecomment-1994299617
+[with-a-protocol]: https://fidoalliance.org/specs/cx/cxp-v1.0-wd-20241003.html
+[know-the-link]: https://myaccount.google.com/apppasswords

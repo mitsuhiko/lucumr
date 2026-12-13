@@ -22,7 +22,7 @@ facets:
 
 # How to WASM DWARF
 
-So you're excited about [WebAssembly](https://webassembly.org/)?  You're not
+So you're excited about [WebAssembly][webassembly]?  You're not
 alone, many are.  WebAssembly has huge opportunities that extend way past just
 compiling non JavaScript code to make it run in the browser.  The reason
 for this is that it is quickly becoming a widely supported compilation
@@ -32,7 +32,7 @@ trivially across a variety of environments.  It's a more modern take of
 Java's "compile once run everywhere" philosophy.
 
 Not excited about WebAssembly yet?  You really should be though.  There
-are so many projects now that show the power of it.  From [emulating Flash](https://ruffle.rs/) to [edge computing](https://www.fastly.com/blog/how-fastly-and-developer-community-invest-in-webassembly-ecosystem),
+are so many projects now that show the power of it.  From [emulating Flash][emulating-flash] to [edge computing][edge-computing],
 WebAssembly is showing up everywhere.  WebAssembly thus also makes a
 perfect tool for custom plugin systems in cross platform applications.
 
@@ -47,9 +47,9 @@ the location in a minified JavaScript file and let us figure out where
 that pointed to in the original source file.
 
 With WebAssembly that simplified approach breaks down.  I don't want to
-explain for too long while source maps are not appropriate and why [DWARF](https://en.wikipedia.org/wiki/DWARF) is what we should all be
+explain for too long while source maps are not appropriate and why [DWARF][dwarf] is what we should all be
 interested in but gladly I don't have to.  DWARF is now slowly being adopted
-by more and more and we're about to support it for WebAssembly on [Sentry](https://sentry.io/welcome/).  A lot of what went into this post is
+by more and more and we're about to support it for WebAssembly on [Sentry][sentry].  A lot of what went into this post is
 extracted from notes I took while working on WebAssembly support for our
 crash reporting system.
 
@@ -65,7 +65,7 @@ environment.
 If you have never looked at the internals of WebAssembly you can find lots
 of explanations online about how it works.  However one of the probably
 most interesting ways to get excited about it is a talk titled ["A talk
-Near the Future of Python"](https://www.youtube.com/watch?v=r-A78RgMhZU) by David Beazley where he
+Near the Future of Python"][talk-near-the-future] by David Beazley where he
 live codes a WASM interpreter in Python.  The reason the talk is a great
 way to dive into WASM is because it shows really well the basics of what
 it's all about.
@@ -96,7 +96,7 @@ something fancy in your application (like IO or really anything that
 sounds like a syscall) the runtime needs to "inject" that into your
 module.  This sounds like wild west and in a way it is.  To allow
 interoperability of different runtimes some standards are emerging.  The
-most prominent one is called "[WASI](https://wasi.dev/)".
+most prominent one is called "[WASI][wasi]".
 
 ## How to WebAssembly
 
@@ -180,16 +180,16 @@ on Windows executables contain an ID that uniquely defines the PDB that
 goes with it.
 
 So how do we do this on WASM?  It turns out for WASM there is no standard
-yet.  [I proposed one](https://github.com/WebAssembly/tool-conventions/issues/133)
+yet.  [I proposed one][i-proposed-one]
 which is what we currently support on Sentry.  Basically we embed a custom
 section called `build_id` into the WASM file containing a UUID.  When the
 binary is "stripped" (that is, the debug data is removed for size or
 intellectual property concerns) the `build_id` section remains in both
 files so we can match them together.  This is particularly important when
-debug files are stored in a central location like a [symbol server](https://getsentry.github.io/symbolicator/advanced/symbol-server-compatibility/).
+debug files are stored in a central location like a [symbol server][symbol-server].
 Sentry for instance will look up the debug data exclusively with the
 `build_id` at any symbol server configured or in a customer's uploaded
-symbol repository.  Due to [a quirk in the WASM spec](https://github.com/WebAssembly/tool-conventions/issues/155)
+symbol repository.  Due to [a quirk in the WASM spec][quirk-in-the-wasm]
 it's important that the debug file made available to Sentry or other crash
 reporting tools retains all original data including the `Code` sections.
 More about that later.
@@ -207,7 +207,7 @@ When you're on Linux and you compile a program you typically end up
 linking in some other code too.  Your binary might thus once it's loaded
 into memory also refer to other dynamic libraries.  Every function that
 exists has a unique address in the same address space as your variables.
-This is typically referred to as a [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture).  One of the
+This is typically referred to as a [von Neumann architecture][von-neumann-architecture].  One of the
 effects of this is that I can normally take the address of a function and
 then figure out based on the address of the function from which module the
 function came.  For instance I might see that from `0x1000` to
@@ -217,7 +217,7 @@ look into the debug information for `utils.dylib` and look for `0x1024 -
 0x1000` and see what it tells me about.
 
 With WebAssembly we have two immediate problems.  First of all code and
-data live are separated.  This is generally called a [Harvard architecture](https://en.wikipedia.org/wiki/Harvard_architecture).  Functions in
+data live are separated.  This is generally called a [Harvard architecture][harvard-architecture].  Functions in
 WASM are as far as the runtime is concerned referenced by name or index.
 The "address" of a function is not a thing that WASM understands.  It
 might be something that would be nice to have for the language that
@@ -314,7 +314,7 @@ the URL of a WebAssembly module, they also do not provide a way to access
 the offset of the `Code` section.  This means that crash reporting tools
 are required to be able to operate with the absolute offset in the WASM
 file instead.  This in turn means that the WASM debug file [must not
-remove the Code section or other sections](https://github.com/WebAssembly/tool-conventions/issues/155) or we
+remove the Code section or other sections][quirk-in-the-wasm] or we
 would have to add a second section that holds the original code offset.
 
 For for instance if the address `0x8c` is reported, but code starts at
@@ -327,10 +327,10 @@ When you start out with just `rustc` or another compiler you can get a
 binary with DWARF data and all is well.  However once you work with tools
 which open WASM files and serialize them back you're in a bit of a pickle
 because they either destroy the debug info or remove it.  For instance a
-common crate to use in the Rust ecosystem is [wasm-bindgen](https://github.com/rustwasm/wasm-bindgen) which can help work with
+common crate to use in the Rust ecosystem is [wasm-bindgen][wasm-bindgen] which can help work with
 browser APIs.  The issue with it is that wasm-bindgen [completely destroys
-the DWARF debug info](https://github.com/rustwasm/wasm-bindgen/issues/1981) as it's based on
-[walrus](https://github.com/rustwasm/walrus/issues/67) which does not
+the DWARF debug info][completely-destroys-the-dwarf] as it's based on
+[walrus][walrus] which does not
 yet implement debug information tracking.  If your project involves a tool
 like that, you're currently out of luck getting DWARF debug information
 going.
@@ -339,17 +339,17 @@ going.
 
 So what do we do at Sentry do now if you want WASM debugging going?
 
-- We provide you with a tool called [wasm-split](https://github.com/getsentry/symbolicator/tree/master/wasm-split)
+- We provide you with a tool called [wasm-split][wasm-split]
 which can add a `build_id` section if missing and splits debug
 information into a separate file and strips it from the release file
 leaving you with two files: a debug file containing everything and a
 library file without debug sections.
 
 - We monkey-patch the browser's `WebAssembly.instanciateStreaming`
-functions ([Pending integration into the JavaScript SDK](https://github.com/getsentry/sentry-javascript/pull/3080)) to keep
+functions ([Pending integration into the JavaScript SDK][pending-integration-into-the]) to keep
 track of URLs to build IDs.
 
-- We [rebase all pointers on the server](https://github.com/getsentry/symbolic/blob/297bd3b08a2c0ee1bc72fbe1c946cc08cdf6cd83/symbolic-debuginfo/src/wasm.rs#L151-L156)
+- We [rebase all pointers on the server][rebase-all-pointers-on]
 to be relative within the `DWARF` file and back.
 
 ## Wishlist and Future Direction
@@ -388,3 +388,22 @@ with.  There are a lot of people working on making everybody's debugging
 experience as good as possible and that work is rarely honored.  Every
 developer knows and wants to have stack traces, yet very few people are
 comparatively working on enabling this functionality.
+
+[webassembly]: https://webassembly.org/
+[emulating-flash]: https://ruffle.rs/
+[edge-computing]: https://www.fastly.com/blog/how-fastly-and-developer-community-invest-in-webassembly-ecosystem
+[dwarf]: https://en.wikipedia.org/wiki/DWARF
+[sentry]: https://sentry.io/welcome/
+[talk-near-the-future]: https://www.youtube.com/watch?v=r-A78RgMhZU
+[wasi]: https://wasi.dev/
+[i-proposed-one]: https://github.com/WebAssembly/tool-conventions/issues/133
+[symbol-server]: https://getsentry.github.io/symbolicator/advanced/symbol-server-compatibility/
+[quirk-in-the-wasm]: https://github.com/WebAssembly/tool-conventions/issues/155
+[von-neumann-architecture]: https://en.wikipedia.org/wiki/Von_Neumann_architecture
+[harvard-architecture]: https://en.wikipedia.org/wiki/Harvard_architecture
+[wasm-bindgen]: https://github.com/rustwasm/wasm-bindgen
+[completely-destroys-the-dwarf]: https://github.com/rustwasm/wasm-bindgen/issues/1981
+[walrus]: https://github.com/rustwasm/walrus/issues/67
+[wasm-split]: https://github.com/getsentry/symbolicator/tree/master/wasm-split
+[pending-integration-into-the]: https://github.com/getsentry/sentry-javascript/pull/3080
+[rebase-all-pointers-on]: https://github.com/getsentry/symbolic/blob/297bd3b08a2c0ee1bc72fbe1c946cc08cdf6cd83/symbolic-debuginfo/src/wasm.rs#L151-L156

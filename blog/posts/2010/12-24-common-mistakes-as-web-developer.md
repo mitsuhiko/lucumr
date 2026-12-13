@@ -226,7 +226,7 @@ wrote my first JavaScript client for that API I was parsing that HTML with
 jQuery and fetching the application name as a string because I was only
 interested in that.  Annoying.  However even worse: someone found out a
 while later that this particular field could actually be used to emit
-arbitrary HTML.  [A major security disaster](http://praetorianprefect.com/archives/2010/06/persistent-xss-on-twitter-com/).
+arbitrary HTML.  [A major security disaster][major-security-disaster].
 
 The other problem is if you have to reverse the stuff again.  If you want
 to be able to edit that text again you would have to unescape it,
@@ -288,3 +288,5 @@ But don't forget to still make it easy to deploy that system and put
 another machine in.  If you end up with ten different programming
 languages with different runtime environments you are quickly making the
 life of your system administrator hell.
+
+[major-security-disaster]: http://praetorianprefect.com/archives/2010/06/persistent-xss-on-twitter-com/

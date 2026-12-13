@@ -145,4 +145,6 @@ default.
 
 If you want my config, you can download it together with the rest of
 my dotfiles from this git repository:
-[mitsuhiko/dotfiles](http://github.com/mitsuhiko/dotfiles).
+[mitsuhiko/dotfiles][mitsuhiko-dotfiles].
+
+[mitsuhiko-dotfiles]: http://github.com/mitsuhiko/dotfiles

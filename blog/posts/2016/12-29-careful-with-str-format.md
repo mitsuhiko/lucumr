@@ -27,7 +27,7 @@ today I did not really realize the severity of the issues caused by
 `str.format` on untrusted user input.  It came up as a way to bypass the
 Jinja2 Sandbox in a way that would permit retrieving information that you
 should not have access to which is why I just pushed out a [security
-release](https://www.palletsprojects.com/blog/jinja-281-released/) for
+release][security-release] for
 it.
 
 However I think the general issue is quite severe and needs to be a
@@ -196,3 +196,5 @@ Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 AttributeError: __class__
 ```
+
+[security-release]: https://www.palletsprojects.com/blog/jinja-281-released/

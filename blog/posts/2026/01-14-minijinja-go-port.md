@@ -25,7 +25,7 @@ facets:
 Turns out you can just port things now.  I already attempted this experiment in
 the summer, but it turned out to be a bit too much for what I had time for.
 However, things have advanced since.  Yesterday I ported
-[MiniJinja](https://github.com/mitsuhiko/minijinja) (a Rust Jinja2 template
+[MiniJinja][minijinja] (a Rust Jinja2 template
 engine) to native Go, and I used an agent to do pretty much all of the work.  In
 fact, I barely did anything beyond giving some high-level guidance on how I
 thought it could be accomplished.
@@ -34,12 +34,12 @@ In total I probably spent around 45 minutes actively with it.  It worked for
 around 3 hours while I was watching, then another 7 hours alone.  This post is a
 recollection of what happened and what I learned from it.
 
-All prompting was done by voice using [pi](https://buildwithpi.ai/), starting
+All prompting was done by voice using [pi][pi], starting
 with Opus 4.5 and switching to GPT-5.2 Codex for the long tail of test fixing.
 
-- [PR #854](https://github.com/mitsuhiko/minijinja/pull/854)
-- [Pi session transcript](https://shittycodingagent.ai/session/?29f75b708237ceead8b1c8cb55ea2305)
-- [Narrated video of the porting session](https://www.youtube.com/watch?v=rqzY8Adxxns)
+- [PR #854][pr-854]
+- [Pi session transcript][pi-session-transcript]
+- [Narrated video of the porting session][narrated-video-of-the]
 
 ## What is MiniJinja
 
@@ -49,7 +49,7 @@ popular for that.  The original project didn't go anywhere, but MiniJinja itself
 continued being useful for both me and other users.
 
 The way MiniJinja is tested is with snapshot tests: inputs and expected outputs,
-using [insta](https://insta.rs/) to verify they match.  These snapshot tests were
+using [insta][insta] to verify they match.  These snapshot tests were
 what I wanted to use to validate the Go port.
 
 ## Test-Driven Porting
@@ -159,7 +159,7 @@ languages was something to take pride in.  It was a sign of accomplishment -- a
 project was "cool enough" that someone put time into making it available
 elsewhere.  With agents, it doesn't invoke the same feelings.  Will McGugan
 [also called out this
-change](https://bsky.app/profile/willmcgugan.bsky.social/post/3mccn3l4qdk26).
+change][also-called-out-this].
 
 ## Session Stats
 
@@ -175,3 +175,11 @@ Lastly, some boring stats for the main session:
 - Models: `claude-opus-4-5` and `gpt-5.2-codex` for the unattended overnight run
 
 This did not count the adding of doc strings and smaller fixups.
+
+[minijinja]: https://github.com/mitsuhiko/minijinja
+[pi]: https://buildwithpi.ai/
+[pr-854]: https://github.com/mitsuhiko/minijinja/pull/854
+[pi-session-transcript]: https://shittycodingagent.ai/session/?29f75b708237ceead8b1c8cb55ea2305
+[narrated-video-of-the]: https://www.youtube.com/watch?v=rqzY8Adxxns
+[insta]: https://insta.rs/
+[also-called-out-this]: https://bsky.app/profile/willmcgugan.bsky.social/post/3mccn3l4qdk26

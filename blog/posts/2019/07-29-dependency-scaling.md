@@ -24,7 +24,7 @@ facets:
 # Updated Thoughts on Trust Scaling
 
 A few years back I wrote down my thoughts on the problem of [micropackages
-and trust scaling](/2016/3/24/open-source-trust-scaling/).  In the
+and trust scaling][micropackages-and-trust-scaling].  In the
 meantime the problem has only gotten worse.  Unfortunately my favorite
 programming language Rust is also starting to suffer from dependency
 explosion and how risky dependencies have become.  Since I wrote about
@@ -45,7 +45,7 @@ and size of dependencies has been particularly frustrating for me in
 JavaScript but it's also definitely a concern in Rust where even the
 smallest app quickly has north of 100 dependencies.
 
-Our [symbolicator](https://github.com/getsentry/symbolicator) project
+Our [symbolicator][symbolicator] project
 written in Rust currently has 303 unique dependencies.  Some of these are
 duplicates due to different versions being used.  For instance we depend
 on `rand 0.4` [^1], `rand 0.5`, `rand 0.6` and `rand 0.7` and there a few more
@@ -85,7 +85,7 @@ So clearly dependencies are something we do not want to get rid of.  But
 we also need to live with the downsides they bring.
 
 [^2]: The thread on twitter with various different view points on this
-issue can be found here: [https://twitter.com/pcwalton/status/1155881388106821632](https://twitter.com/pcwalton/status/1155881388106821632)
+issue can be found here: [https://twitter.com/pcwalton/status/1155881388106821632][twitter-1155881388106821632]
 
 ## The Goal: Auditing
 
@@ -201,5 +201,10 @@ the main build chain overrides lock files if the source dependencies
 change it might be too easy to get this wrong accidentally.
 
 Such a hook for instance could already be used to automatically consult
-[rustsec](https://crates.io/crates/rustsec) to blacklist package
+[rustsec][rustsec] to blacklist package
 versions with security vulnerabilities.
+
+[micropackages-and-trust-scaling]: /2016/3/24/open-source-trust-scaling/
+[symbolicator]: https://github.com/getsentry/symbolicator
+[twitter-1155881388106821632]: https://twitter.com/pcwalton/status/1155881388106821632
+[rustsec]: https://crates.io/crates/rustsec

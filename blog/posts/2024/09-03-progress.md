@@ -29,7 +29,7 @@ As I'm getting older a lot of my social circles are becoming ever more
 conservative.  The focus shifts from building with ambition to fiercly
 protecting what one has achieved.  Shifting the mind on protectionism
 makes one consider all that can cause damage.  It puts the [focus on the
-negative](/2023/3/20/lessons-from-a-pessimist/), it makes those
+negative][focus-on-the-negative], it makes those
 negative thoughts feel much more significant than they are and one dwells
 on the past, instead of envisioning of what opportunity might lie ahead.
 
@@ -57,3 +57,5 @@ bad news as a reason to fortify borders and strengthen nation-states.
 But as time marches on, future generations will likely look back at these
 regressive inclinations and wonder how we could have been so
 short-sighted.
+
+[focus-on-the-negative]: /2023/3/20/lessons-from-a-pessimist/

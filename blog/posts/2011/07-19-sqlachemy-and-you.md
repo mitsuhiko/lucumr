@@ -78,7 +78,7 @@ if you rollback the session nothing happens instead.
 SQLAlchemy has to fight with some basic acceptance problems which are
 caused by the fact that it's framework independent and is not even
 something you would only use in web applications.  This is why projects
-like [Flask-SQLAlchemy](http://packages.python.org/Flask-SQLAlchemy/)
+like [Flask-SQLAlchemy][flask-sqlalchemy]
 exist to make the integration for you.  Many frameworks either provide
 something that preconfigures SQLAlchemy for you with some sane defaults or
 have a section in the cookbook to copy/paste code from.
@@ -658,7 +658,7 @@ not always what you want or SQL would not provide an outerjoin which of
 course you can use with SQLAlchemy as well.  Secondly, it's really easy to
 replicated.  If you are curious of how that works you can have a look at
 this subclass of the builtin query that implements Django's filtering with
-keyword arguments: [sqlalchemy-django-query](https://github.com/mitsuhiko/sqlalchemy-django-query/).
+keyword arguments: [sqlalchemy-django-query][sqlalchemy-django-query].
 
 ## Why Consider SQLAlchemy?
 
@@ -667,3 +667,6 @@ it?  But the simple cases is not where SQLAlchemy shines.  It's the more
 complex situations which you can't do at all in Django that work nicely in
 SQLAlchemy.  Oh, and SQLAlchemy does not override all your columns when
 you just changed one on update ;-)
+
+[flask-sqlalchemy]: http://packages.python.org/Flask-SQLAlchemy/
+[sqlalchemy-django-query]: https://github.com/mitsuhiko/sqlalchemy-django-query/

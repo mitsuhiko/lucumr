@@ -25,7 +25,7 @@ facets:
 Both last week at London tech leaders and this week at the Open Source
 Summit in Vienna I engaged in various discussions about pledging
 money to Open Source.  At Sentry we have been [funding our Open Source
-dependencies](https://blog.sentry.io/we-just-gave-500-000-dollars-to-open-source-maintainers/)
+dependencies][funding-our-open-source]
 for a few years now and we're trying to encourage others to do the same.
 
 It's not an easy ask, of course.  One quite memorable point raised
@@ -68,7 +68,7 @@ well-organized team with good op-sec.  But for that to happen, funding
 needs to scale from pennies to dollars, making it really worthwhile.
 
 My colleague Chad Whitacre floated an idea: what if platforms like AWS or
-GitHub started [splitting the check](https://openpath.chadwhitacre.com/2024/a-vision-for-software-commons/)?
+GitHub started [splitting the check][splitting-the-check]?
 By adding a line-item to the invoices of their customers to support Open
 Source finding.  It would turn giving to Open Source into more of a tax
 like thing.  That might leverage the general willingness to just pile up
@@ -80,7 +80,7 @@ work.  It goes back to the problem mentioned earlier that some
 Open Source projects just have no governance or are not even ready to
 receive money.  How much value you put on a dependency is also very
 individual.  Just because an NPM package has a lot of downloads does not
-necessarily mean it's critical to the mission of the company.  [rrweb](https://www.rrweb.io/) is a good example for us at Sentry.  It sits at
+necessarily mean it's critical to the mission of the company.  [rrweb][rrweb] is a good example for us at Sentry.  It sits at
 the core of our session replay product but since we we vendor a pinned
 fork, you would not see rrweb in your dependency tree.  We also value that
 package more than some algorithm would be able to determine about how
@@ -97,7 +97,7 @@ health surcharge on your bill: no choice is involved.  Another model could
 be more like the tip suggestions on a receipt offering a choice but also
 guidance on what's appropriate to contribute.
 
-The current model we propose with our upcoming [Open Source Pledge](https://osspledge.com/about/) is to suggest like a tip what you
+The current model we propose with our upcoming [Open Source Pledge][open-source-pledge] is to suggest like a tip what you
 should give in relation to your developer work force.  Take the average
 number of full time engineers you have over a year, multiply this by 2000.
 That is the amount in US dollars you should give to your Open Source
@@ -122,11 +122,18 @@ about Open Source funding.
 ---
 
 If you have feedback on this, particular the pledge I invite you mail me
-or to leave a comment on the Pledge's [issue tracker](https://github.com/opensourcepledge/osspledge.com/issues).
+or to leave a comment on the Pledge's [issue tracker][issue-tracker].
 
 [^1]: There is an analogy to historical taxation here.  For instance the
-[Window Tax](https://en.wikipedia.org/wiki/Window_tax) was taxation
+[Window Tax][window-tax] was taxation
 based on the number of Windows in a building.  That made enforcement
 easy because you could count them from street level.  The downside of
 taht was obviously the unintended consequences that this caused.
 Something to always keep in mind!
+
+[funding-our-open-source]: https://blog.sentry.io/we-just-gave-500-000-dollars-to-open-source-maintainers/
+[splitting-the-check]: https://openpath.chadwhitacre.com/2024/a-vision-for-software-commons/
+[rrweb]: https://www.rrweb.io/
+[open-source-pledge]: https://osspledge.com/about/
+[issue-tracker]: https://github.com/opensourcepledge/osspledge.com/issues
+[window-tax]: https://en.wikipedia.org/wiki/Window_tax

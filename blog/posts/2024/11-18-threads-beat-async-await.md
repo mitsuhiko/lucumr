@@ -24,7 +24,7 @@ facets:
 
 It's been a few years since I wrote about my challenges with
 `async`/`await`-based systems and how they just seem to not [support back
-pressure well](/2020/1/1/async-pressure/).  A few years later, I do not
+pressure well][support-back-pressure-well].  A few years later, I do not
 think that this problem has subsided much, but my thinking and
 understanding have perhaps evolved a bit.  I'm now convinced that
 `async`/`await` is, in fact, a bad abstraction for most languages, and we
@@ -36,16 +36,16 @@ people that came before me.  Nothing here is new, I just hope to bring it
 to a new group of readers.  In particular, you should really consider
 these who highly influential pieces:
 
-- Bob Nystrom's [What Color is Your Function](https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/)
+- Bob Nystrom's [What Color is Your Function][what-color-is-your]
 post, which makes a very strong case that having two types of functions,
 which are only compatible in one direction, causes problems.
 
 - Ron Pressler's [Please stop polluting our imperative languages with pure
-concepts](https://www.youtube.com/watch?v=449j7oKQVkc) which I think
+concepts][please-stop-polluting-our] which I think
 is probably the single most important talk on that topic.
 
 - Nathaniel J. Smith's [Notes on structured concurrency, or: Go statement
-considered harmful](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/)
+considered harmful][notes-on-structured-concurrency]
 which does a really good job laying out the motivation for structured
 concurrency.
 
@@ -77,7 +77,7 @@ the same time, or one after another?  I guarantee you that 10 out of 10
 programmers will correctly state that they move one after another.  It
 makes sense because we know Python and the concept of threads, scheduling
 and whatnot.  But if you speak to a group of children familiar with
-[Scratch](https://en.wikipedia.org/wiki/Scratch_(programming_language)),
+[Scratch][scratch],
 they are likely to conclude that mouse and cat move simultaneously.
 
 The reason is that if you are exposed to programming via Scratch you are
@@ -219,7 +219,7 @@ alive; in another case, we just have a promise and are waiting for
 independent garbage collection with everything already unwound.
 
 Contract wise, there is absolutely nothing that says one has to call
-`resolve`.  As we know from theory [the halting problem is undecidable](https://en.wikipedia.org/wiki/Halting_problem) so it's going to be
+`resolve`.  As we know from theory [the halting problem is undecidable][halting-problem-is-undecidable] so it's going to be
 actually impossible to know if someone will call resolve or not.
 
 That sounds pedantic, but it's very important because promises/futures and
@@ -317,7 +317,7 @@ def decode_object(idx):
 ```
 
 It's a bit of a trick question, but not really.  The reason it's blocking
-is [because memory access can be blocking](https://huonw.github.io/blog/2024/08/async-hazard-mmap/)!  You might
+is [because memory access can be blocking][because-memory-access-can]!  You might
 not think of it this way, but there are many reasons why just touching a
 memory region can take time.  The most obvious one is memory-mapped files.
 If you're touching a page that hasn't been loaded yet, the operating
@@ -549,7 +549,7 @@ semaphore: semaphores are real in async programming.  They are very often
 needed to protect a system from taking on too much work.  In fact, one of
 the core challenges that many `async`/`await`-based programs suffer from
 is bloating buffers because there is an inability to exert back pressure
-(I once again point you to my [post on that](/2020/1/1/async-pressure/)).  Why can they not?  Because unless an API
+(I once again point you to my [post on that][support-back-pressure-well]).  Why can they not?  Because unless an API
 is `async`, it is forced to buffer or fail.  What it cannot do, is block.
 
 Async also does not magically solve the issues with GIL in Python.  It
@@ -578,7 +578,7 @@ So what we really want is where we started out with: threads!  Good old
 threads!
 
 The irony in all of this is, that the language that I think actually go
-this right is modern Java.  [Project Loom](https://openjdk.org/projects/loom/)
+this right is modern Java.  [Project Loom][project-loom]
 in Java has coroutines and all the bells and whistles under the hood, but
 what it exposes to the developer is good old threads.  There are virtual
 threads, which are mounted on carrier OS threads, and these virtual
@@ -604,13 +604,13 @@ feature singlehandedly drove some crucial innovation about concurrent
 programming by making it widely accessible.  In particular it moved many
 developers from a basic "single thread per request" model to breaking down
 tasks into smaller chunks, even in languages like Python.  For me, the
-biggest innovation here goes to [Trio](https://trio.readthedocs.io/en/stable/), which introduced the concept
+biggest innovation here goes to [Trio][trio], which introduced the concept
 of structured concurrency via its nursery.  That concept has eventually
-found a home even in asyncio with the concept of the [TaskGroup API](https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup)
-and is [finding its way into Java](https://openjdk.org/jeps/453).
+found a home even in asyncio with the concept of the [TaskGroup API][taskgroup-api]
+and is [finding its way into Java][finding-its-way-into].
 
 I recommend you to read Nathaniel J. Smith's [Notes on structured
-concurrency, or: Go statement considered harmful](https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/)
+concurrency, or: Go statement considered harmful][notes-on-structured-concurrency]
 for a much better introduction.  However if you are unfamiliar with it,
 here is my attempt of explaining it:
 
@@ -691,3 +691,15 @@ mapped files can block is hardly a surprise, but what we learned in the
 process is that thanks to containerization and memory limits, you can easily
 navigate yourself into a situation where you spend much more time on
 page faults than you expected and the system crawls to a halt.
+
+[support-back-pressure-well]: /2020/1/1/async-pressure/
+[what-color-is-your]: https://journal.stuffwithstuff.com/2015/02/01/what-color-is-your-function/
+[please-stop-polluting-our]: https://www.youtube.com/watch?v=449j7oKQVkc
+[notes-on-structured-concurrency]: https://vorpus.org/blog/notes-on-structured-concurrency-or-go-statement-considered-harmful/
+[scratch]: https://en.wikipedia.org/wiki/Scratch_(programming_language)
+[halting-problem-is-undecidable]: https://en.wikipedia.org/wiki/Halting_problem
+[because-memory-access-can]: https://huonw.github.io/blog/2024/08/async-hazard-mmap/
+[project-loom]: https://openjdk.org/projects/loom/
+[trio]: https://trio.readthedocs.io/en/stable/
+[taskgroup-api]: https://docs.python.org/3/library/asyncio-task.html#asyncio.TaskGroup
+[finding-its-way-into]: https://openjdk.org/jeps/453
