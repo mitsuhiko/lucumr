@@ -148,7 +148,7 @@ software for other things I used to pay a lot of money for including Photoshop
 and Premiere.
 
 And yet, if you ask me what I have accomplished this year that has really moved
-the needle, it's the time I put into Pi and Roam.  Not because I'm not proud of
+the needle, it's the time I put into [Pi](https://pi.dev/cli) and [Roam](https://pi.dev/roam).  Not because I'm not proud of
 the other things I created, but because there is not much of an audience for
 them.  We can now all create software that is better than anything else we have
 built before, in record time, but since everyone can do it, it hardly impresses.
