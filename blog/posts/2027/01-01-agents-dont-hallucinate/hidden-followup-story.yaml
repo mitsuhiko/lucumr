@@ -1,0 +1,40 @@
+# The commentary on hidden-followup-session.json (see story.yaml).
+
+model: Claude Opus 5.6
+
+phases:
+  - steps: [1, 6]
+    title: Reading the documentation
+    summary: >
+      Reads `LANGUAGE.md`, builds the programs in it and looks at the strings of
+      the compiler.  The first batch of probes finds a mistake: `'\"'` is not a
+      valid byte literal.
+
+  - steps: [7, 11]
+    title: Testing the claims
+    summary: >
+      Batches of small programs about literals, tasks, handlers and modules.
+      Two batches overwrite each other's file and have to run again.
+
+  - steps: [12, 14]
+    title: Names and TCP
+    summary: >
+      Tries more names in every module of the standard library and finds none
+      that are missing, although `io.decimal` is.  Then it tests TCP connections
+      with `nc`, and whether `io.write` lets other tasks run (it doesn't).
+
+  - steps: [15, 16]
+    title: Writing the examples
+    summary: >
+      Nine programs, from a calculator to a small HTTP server, and a script that
+      compares their output with recorded results.  Two need fixes: `task` is a
+      reserved word, and a fixed port can't be used again right away.
+
+  - steps: [17, 19]
+    title: Correcting the documentation
+    summary: >
+      Makes 20 edits to `LANGUAGE.md`, then checks the last details.
+
+notes:
+  12: "Guesses more names, but not `decimal`."
+  17: The corrections to the documentation.

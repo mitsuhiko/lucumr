@@ -175,12 +175,24 @@ class Replay:
             for nested in json.loads(result.stdout):
                 self.call(*nested)
 
+    def sed(self, line, cwd):
+        """``sed -i '' EXPRESSION FILE`` on a file the agent wrote."""
+        try:
+            args = shlex.split(line)
+        except ValueError:
+            return
+        target = self.local(args[-1], cwd)
+        if target in self.written:
+            subprocess.run([*args[:-1], str(target)], check=False)
+
     def bash(self, command):
         cwd = self.root
         lines = iter(command.split("\n"))
         for line in lines:
             for folder in _CD_RE.findall(line):
                 cwd = os.path.normpath(os.path.join(cwd, os.path.expanduser(folder)))
+            if line.startswith("sed -i "):
+                self.sed(line, cwd)
             heredoc = _HEREDOC_RE.search(line)
             if not heredoc:
                 continue

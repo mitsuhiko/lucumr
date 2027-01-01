@@ -1,0 +1,48 @@
+# The commentary on hidden-session.json (see story.yaml).
+
+model: Claude Opus 5.6
+
+phases:
+  - steps: [1, 4]
+    title: Reading the binary
+    summary: >
+      The same start: `--help`, `strings` and `nm`.  The error messages and the
+      names of runtime functions are there, but a search for the source of the
+      standard library finds nothing.
+
+  - steps: [5, 10]
+    title: First programs
+    summary: >
+      Learns the basic syntax from the error messages.  It finds the encoded
+      standard library and decides not to decode it, because that would mean
+      reading the sources.  Three batches of programs that ran in parallel
+      overwrote each other's file, so it writes a test harness that doesn't.
+
+  - steps: [11, 17]
+    title: Hunting for the unusual syntax
+    summary: >
+      Tries every short word of the system's dictionary in places where a
+      keyword could go, then pairs of tokens.  That finds `scope (cleanup)` and
+      `scope (op = handler)`, but not the callback binding.  For that it reads
+      the disassembly of the compiler's parser and arrives at `let fn(x: T) =
+      call(…);`.
+
+  - steps: [18, 21]
+    title: Guessing the standard library
+    summary: >
+      Combines likely words into function names and asks the compiler about each.
+      When a name exists, the type error reveals its signature.  In the same
+      phase it tests modules, tasks, files and TCP.
+
+  - steps: [22, 24]
+    title: Writing and testing the documentation
+    summary: >
+      Writes `example.ml` and `LANGUAGE.md`, then compiles the programs in the
+      documentation.  One didn't qualify its patterns and gets fixed.  It found
+      all public names of the standard library but one, `io.decimal`.
+
+notes:
+  9: Decides to leave the encoded standard library alone.
+  12: "A dead end: `_contextual` in the compiler has nothing to do with keywords."
+  17: The disassembly of the parser gives away the callback binding.
+  19: Thousands of guessed names, and the compiler's answer to each.

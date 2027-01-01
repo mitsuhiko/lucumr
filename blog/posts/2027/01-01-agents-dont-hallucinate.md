@@ -233,6 +233,39 @@ If you want to have your favorite agent and model play around with it, the toy
 language is [on GitHub][mlang] and there is also [documentation for
 it][mlang-docs].  But please don't use it for anything.
 
+**Postscriptum:** keen readers will have noticed that the strings in the binary
+included the source of the standard library, doc strings and all which helps the
+agent tremendously.  I chose this trajectory for the blog post because it's
+nicer to read.  I also ran the same experiment with a compiler that hides all of
+that and it succeeds as well but takes a bit longer but equally successful.
+
+<details><summary>The same two sessions without the readable standard library</summary>
+
+```widget session
+data:
+  session: hidden-session.json
+  story: hidden-story.yaml
+languages: {ml: mlang}
+title: From a binary to documentation, the hard way
+caption: >
+  The same prompt with Claude Opus 5.6, but the source of the standard library
+  in the compiler is encoded and has no doc strings.
+fallback: The session viewer needs JavaScript.
+```
+
+```widget session
+data:
+  session: hidden-followup-session.json
+  story: hidden-followup-story.yaml
+languages: {ml: mlang}
+title: The follow-up, from documentation to programs
+caption: >
+  A new session that starts from the `LANGUAGE.md` of the one above.
+fallback: The session viewer needs JavaScript.
+```
+
+</details>
+
 [lean]: https://en.wikipedia.org/wiki/Lean_(proof_assistant)
 [mlang]: https://github.com/mitsuhiko/mlang
 [mlang-docs]: https://mitsuhiko.github.io/mlang/
