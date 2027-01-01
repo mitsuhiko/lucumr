@@ -1,28 +1,27 @@
+import hashlib
+import json
 import os
 import re
 import shutil
-import json
-import hashlib
-import yaml
-from datetime import datetime, timezone
 from collections import defaultdict
+from datetime import datetime, timezone
 from fnmatch import fnmatch
-from math import log, ceil
+from math import ceil, log
 from pathlib import Path
 
+import yaml
 from jinja2 import Environment, FileSystemLoader, is_undefined
 
 from generator import art, widgets
-from generator.pagination import Pagination
 from generator.config import CONFIG
 from generator.markup import (
     extract_title_from_content,
+    get_pygments_css,
     render_markdown,
     render_summary,
-    get_pygments_css,
 )
+from generator.pagination import Pagination
 from generator.social_preview import SocialPreviewGenerator
-
 
 PDF_HOST = "https://raw.githubusercontent.com/mitsuhiko/talks/main/pdfs/"
 
@@ -777,7 +776,7 @@ class Builder:
         output_path = self.output_folder / "talks" / "index.html"
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text(html, encoding="utf-8")
-        print(f"Built talks/index.html")
+        print("Built talks/index.html")
 
     def copy_static_files(self):
         """Copy static files to output directory."""

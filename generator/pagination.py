@@ -19,7 +19,7 @@ class Pagination:
 
     @property
     def pages(self):
-        return int(ceil(self.total / float(self.per_page)))
+        return ceil(self.total / self.per_page)
 
     @property
     def prev_num(self):

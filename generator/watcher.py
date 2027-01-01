@@ -1,12 +1,13 @@
 import os
 import subprocess
 import sys
-import time
 import threading
+import time
 import traceback
 from pathlib import Path
-from watchdog.observers import Observer
+
 from watchdog.events import FileSystemEventHandler
+from watchdog.observers import Observer
 
 from generator.builder import Builder
 
@@ -60,6 +61,7 @@ class BackgroundBuilder:
             cwd=GENERATOR_FOLDER.parent,
             capture_output=True,
             text=True,
+            check=False,
         )
         if check.returncode != 0:
             print("Generator code changed but does not import, not restarting:")

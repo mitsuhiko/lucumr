@@ -139,7 +139,8 @@ def _inline_json(value):
 
 
 _FENCE_RE = re.compile(
-    r"^[ \t]*(```|~~~)[ \t]*(\S*)[^\n]*\n(.*?)(?:^[ \t]*\1|\Z)", re.M | re.S
+    r"^[ \t]*(```|~~~)[ \t]*(\S*)[^\n]*\n(.*?)(?:^[ \t]*\1|\Z)",
+    re.MULTILINE | re.DOTALL,
 )
 
 

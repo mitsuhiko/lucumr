@@ -32,3 +32,11 @@ mlang = "generator.lexers:MlangLexer"
 
 [tool.hatch.build.targets.wheel]
 packages = ["generator"]
+
+[tool.ruff.lint]
+# a broken post or request must not take the build or the server down
+ignore = ["BLE001"]
+
+[tool.ruff.lint.per-file-ignores]
+# Pygments lexers are configured with class attributes
+"generator/lexers.py" = ["RUF012"]

@@ -1,12 +1,10 @@
-import queue
 import threading
-from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-from urllib.parse import urlparse
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from urllib.parse import urlparse
 
 from generator.builder import Builder
 from generator.watcher import BackgroundBuilder
-
 
 HOST = "127.0.0.1"
 PORT = 5001
@@ -195,7 +193,6 @@ class LiveReloadHandler(SimpleHTTPRequestHandler):
 
     def log_message(self, format, *args):
         """Suppress log messages."""
-        pass
 
 
 # Python guesses audio/mp4a-latm for .m4a, which not every browser plays

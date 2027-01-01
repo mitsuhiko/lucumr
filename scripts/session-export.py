@@ -196,7 +196,10 @@ class Replay:
             elif re.search(r"\bpython3? - <<", line):
                 here = self.local(cwd, self.root)
                 if here is not None and here.is_dir():
-                    subprocess.run(["python3", "-"], input=body, text=True, cwd=here)
+                    # (it may have failed in the session too)
+                    subprocess.run(
+                        ["python3", "-"], input=body, text=True, cwd=here, check=False
+                    )
 
 
 def written_files(entries, formatters, max_turns=None):

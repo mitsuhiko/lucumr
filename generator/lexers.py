@@ -39,8 +39,10 @@ class MlangLexer(RegexLexer):
             (r"//.*?$", Comment.Single),
             (r"/\*.*?\*/", Comment.Multiline),
             (
-                r"\b(let|var|type|match|fn|if|else|while|scope|spawn|await"
-                r"|import|as|pub)\b",
+                (
+                    r"\b(let|var|type|match|fn|if|else|while|scope|spawn|await"
+                    r"|import|as|pub)\b"
+                ),
                 Keyword,
             ),
             (r"\b(true|false)\b", Keyword.Constant),

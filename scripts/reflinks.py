@@ -13,7 +13,7 @@ import sys
 from urllib.parse import urlparse
 
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
-DEF_RE = re.compile(r"^ {0,3}\[([^\]^][^\]]*)\]:\s*(\S+)", re.M)
+DEF_RE = re.compile(r"^ {0,3}\[([^\]^][^\]]*)\]:\s*(\S+)", re.MULTILINE)
 GENERIC = {
     "here",
     "this",

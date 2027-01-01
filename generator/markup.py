@@ -1,16 +1,16 @@
-from pygments import highlight
-from pygments.lexers import get_lexer_by_name, TextLexer
-from pygments.formatters import HtmlFormatter
-from pygments.styles import get_style_by_name
-from markupsafe import Markup
 import marko
 import smartypants
-from marko.ext.gfm import GFM
 from marko.ext import footnote
+from marko.ext.gfm import GFM
 from marko.html_renderer import HTMLRenderer
+from markupsafe import Markup
+from pygments import highlight
+from pygments.formatters import HtmlFormatter
+from pygments.lexers import TextLexer, get_lexer_by_name
+from pygments.styles import get_style_by_name
 
-from generator.config import CONFIG
 from generator import widgets
+from generator.config import CONFIG
 
 
 def highlight_code(code, language):
