@@ -1,0 +1,249 @@
+/* The session widget (widgets/session.js): an agent session as phases with a
+   summary each, the tool calls of a phase under it, a timeline of all calls. */
+
+/* long lines of code scroll inside their box instead of widening the page */
+.widget-session > .widget-body { contain: inline-size; }
+
+.session-prompt {
+  margin: 0 0 14px;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--chart-blue);
+}
+.session-prompt p { margin: 0; }
+
+/* model names are long */
+.widget-session .widget-stat-value { font-size: clamp(18px, 2.6vw, 24px); overflow-wrap: anywhere; }
+
+/* a tick per call, grouped by phase */
+.session-timeline {
+  display: flex;
+  gap: 5px;
+  align-items: flex-end;
+  margin: 18px 0 4px;
+  padding-top: 8px;
+}
+.session-timeline-phase {
+  display: flex;
+  flex: auto;
+  gap: 1px;
+  min-width: 0;
+}
+.session-tick {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 2px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 1px;
+  background: var(--tone, var(--chart-grey));
+  opacity: 0.55;
+  cursor: pointer;
+}
+.session-tick:hover,
+.session-tick.is-active { opacity: 1; }
+.session-tick.is-active { outline: 2px solid var(--text-color); outline-offset: 1px; }
+/* a commented step: a mark above it */
+.session-tick.has-note::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -8px;
+  border: 4px solid transparent;
+  border-top: 5px solid var(--chart-orange);
+  border-bottom: 0;
+  transform: translateX(-50%);
+}
+
+/* the phases */
+.session-phases,
+.session-steps,
+.session-calls {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.session-phases { margin-top: 10px; border-top: 1px solid var(--border-color); }
+.session-phase {
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.session-phase-head,
+.session-step-head {
+  display: flex;
+  align-items: baseline;
+  gap: 4px 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.session-phase-head { flex-wrap: wrap; }
+/* no focus box around a whole row: the keyboard focus underlines instead */
+.session-phase-head:focus,
+.session-step-head:focus,
+.session-phase-head:focus-visible,
+.session-step-head:focus-visible { outline: none; }
+.session-phase-head:focus-visible .session-phase-title,
+.session-phase-head:focus-visible .session-toggle,
+.session-step-head:focus-visible .session-step-why {
+  text-decoration: underline;
+}
+.session-phase-n {
+  flex: none;
+  min-width: 1.4em;
+  color: var(--faded-color);
+  font: 700 13px var(--widget-font-mono);
+}
+.session-phase-title { font-weight: 700; color: var(--header-color); }
+.session-phase-meta { font-size: 13px; }
+.session-toggle {
+  margin-left: auto;
+  color: var(--primary-color);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.session-phase-head:hover .session-phase-title,
+.session-phase-head:hover .session-toggle { text-decoration: underline; }
+.session-toggle::after { content: " ▸"; }
+[aria-expanded="true"] > .session-toggle::after { content: " ▾"; }
+
+.session-summary { margin: 4px 0 0 calc(1.4em + 10px); }
+.session-summary code,
+.session-note code { font-size: 0.92em; }
+/* a later prompt of the user, between the phases */
+.session-turn { padding: 14px 0 12px; border-bottom: 1px solid var(--border-color); }
+.session-turn .session-prompt { margin: 0; }
+
+/* the answer mirrors the prompt: a rule on the left, no box */
+.session-answer-text {
+  margin: 10px 0 2px calc(1.4em + 10px);
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--chart-green);
+}
+
+/* the files it wrote, under the answer */
+.session-files { margin-top: 14px; }
+.session-files ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.session-file { padding: 4px 0; border-top: 1px solid var(--border-color); }
+.session-file-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.session-file-name { min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
+.session-file-head:focus,
+.session-file-head:focus-visible { outline: none; }
+.session-file-head:hover .session-file-name,
+.session-file-head:focus-visible .session-file-name { text-decoration: underline; }
+.session-file > .session-code,
+.session-file > .session-prose { margin: 6px 0 4px; }
+.session-code.session-file-code { max-height: 420px; }
+/* highlighted code: light in both themes like the code of posts, which the
+   token colours are made for */
+.session-code.highlight {
+  background: var(--code-block-background-color);
+  color: var(--code-block-text-color);
+}
+
+/* the calls of a phase */
+.session-steps {
+  margin: 10px 0 0 calc(1.4em + 10px);
+  border-left: 2px solid var(--border-color);
+}
+.session-step { padding: 3px 6px 3px 10px; border-radius: 0 3px 3px 0; }
+/* an opened call: a tint around it, so its parts read as one */
+.session-step.is-open {
+  margin: 4px 0;
+  padding-top: 6px;
+  padding-bottom: 2px;
+  background: color-mix(in srgb, var(--code-background-color) 45%, transparent);
+}
+.session-step.has-note { border-left: 2px solid var(--chart-orange); margin-left: -2px; }
+.session-step-head { font-size: 14px; line-height: 1.35; }
+.session-step-n { flex: none; width: 2.2em; color: var(--faded-color); text-align: right; font-size: 12px; }
+.session-tool {
+  flex: none;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--tone, var(--chart-grey)) 20%, transparent);
+  font: 12px/18px var(--widget-font-mono);
+}
+.session-step-text { flex: 1; min-width: 0; }
+.session-step-why { display: block; }
+.session-step-cmd {
+  display: block;
+  overflow: hidden;
+  color: var(--faded-color);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.session-step-time { flex: none; font-size: 12px; }
+.session-step-head:hover .session-step-why { text-decoration: underline; }
+.session-step.is-error .session-step-n { color: var(--chart-red); font-weight: 700; }
+
+.session-note {
+  margin: 2px 0 0 calc(2.2em + 10px);
+  color: var(--chart-orange);
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* a call, opened */
+.session-detail { margin: 8px 0 6px calc(2.2em + 10px); }
+.session-section { margin: 0 0 8px; }
+.session-section .widget-label { margin-bottom: 3px; }
+.session-code {
+  max-height: 320px;
+  margin: 0;
+  padding: 7px 10px;
+  overflow: auto;
+  border-radius: 3px;
+  box-shadow: none;
+  background: var(--code-background-color);
+  color: var(--text-color);
+  font: 12px/1.45 var(--widget-font-mono);
+  white-space: pre;
+}
+/* markdown: the reasoning faded, a written document in a box of its own */
+.session-prose.is-faded { color: var(--faded-color); font-size: 13px; line-height: 1.45; }
+.session-prose.is-boxed {
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+}
+/* code in a document: the document scrolls, not each block */
+.session-prose .session-code { max-height: none; overflow-y: hidden; }
+.session-code.is-wrapped { white-space: pre-wrap; overflow-wrap: anywhere; }
+.session-code.is-error { box-shadow: inset 3px 0 0 var(--chart-red); }
+.session-ms { margin: 0; font-size: 12px; }
+
+.session-calls li { display: flex; gap: 8px; align-items: baseline; font-size: 12px; margin: 2px 0; }
+.session-calls .widget-mono { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+@media only screen and (max-width: 600px) {
+  .session-summary,
+  .session-answer-text,
+  .session-steps { margin-left: 0; }
+  .session-step-n { display: none; }
+  .session-detail,
+  .session-note { margin-left: 0; }
+  .session-timeline { gap: 3px; }
+  .session-tick { height: 18px; }
+}

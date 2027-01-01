@@ -1,0 +1,54 @@
+# The commentary on session.json: the session told in phases.  Each phase
+# covers a range of steps (tool calls, numbered from 1); `notes` comment on
+# single steps and mark them on the timeline.
+
+model: Claude Opus 5.6
+
+phases:
+  - steps: [1, 3]
+    title: Reading the binary
+    summary: >
+      Lists the folder and runs `--help`, then `strings` and `nm` on the
+      compiler and its runtime.  The binary gives away the keywords, the error
+      messages and the embedded source of the standard library, comments
+      included.
+
+  - steps: [4, 4]
+    title: A test harness
+    summary: >
+      Dumps the full list of tokens and writes a small script that takes many
+      snippets at once, builds each and runs it with a timeout.  After reading
+      the standard library its first hello world compiles right away, and so do
+      data types, `match`, loops and tasks.
+
+  - steps: [5, 9]
+    title: Guessing the unusual syntax
+    summary: >
+      The error messages mention operations, handlers and a "callback binding",
+      so it guesses what they look like.  `scope (op = fn…)` turns out to
+      install a handler.  The callback binding resists, so it writes a Python
+      script that tries tokens at different positions and groups the errors.
+
+  - steps: [10, 12]
+    title: Probing the semantics
+    summary: >
+      The odd one out was `let fn (`, and `let fn(x: i64) -> i64 = f(3);`
+      compiles.  Then dozens of small programs per batch: cleanup, panics,
+      cancellation, `?`, modules, generics, escapes, files.  Two programs that
+      hang show that a handler calling its own operation reaches itself, not
+      the outer handler.
+
+  - steps: [13, 15]
+    title: Writing and testing the documentation
+    summary: >
+      Writes `example.ml`, an expression evaluator run by concurrent tasks, and
+      `LANGUAGE.md`.  It pulls the nine programs out of the documentation and
+      compiles and runs each.  What it did not try, like TCP connections, is
+      listed under open questions.
+
+notes:
+  4: "The harness: many snippets per call, each built and run."
+  8: "The script is called `enum.py`, which shadows a module of Python's standard library, and crashes."
+  9: "Tokens tried at different positions, grouped by the error they cause."
+  11: A handler that calls its own operation reaches itself again.
+  14: Every program in the documentation gets compiled and run.

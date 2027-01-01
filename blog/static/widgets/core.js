@@ -72,6 +72,87 @@
   // style="--tone: var(--chart-red)" for a palette name
   const tone = (name) => (name ? `--tone: var(--chart-${name})` : null);
 
+  // ---- a small markdown renderer ---------------------------------------------
+  // Enough for text from agents and READMEs: paragraphs, headings, lists,
+  // quotes, fenced code, tables, rules; `code`, **strong**, *em*, [links](…).
+  // Builds elements (no innerHTML), so the text can't inject markup.
+  const INLINE = /`([^`]+)`|\*\*(\S(?:[^*]*\S)?)\*\*|(?<![\w*])[*_](\S(?:[^*_]*\S)?)[*_](?![\w*])|\[([^\]]+)\]\(([^)\s]+)\)/g;
+  function mdInline(text) {
+    const out = [];
+    let last = 0;
+    for (const m of text.matchAll(INLINE)) {
+      if (m.index > last) out.push(text.slice(last, m.index));
+      if (m[1] != null) out.push(h("code", null, m[1]));
+      else if (m[2] != null) out.push(h("strong", null, mdInline(m[2])));
+      else if (m[3] != null) out.push(h("em", null, mdInline(m[3])));
+      else {
+        const safe = /^(https?:|mailto:|\/|#)/.test(m[5]);
+        out.push(safe ? h("a", { href: m[5] }, mdInline(m[4])) : m[0]);
+      }
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) out.push(text.slice(last));
+    return out;
+  }
+  const cells = (line) => line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/)
+    .map((c) => c.trim().replace(/\\\|/g, "|"));
+  const LIST = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+  const BLOCK_START = /^(```|~~~|#{1,6}\s|>|\s*([-*+]|\d+[.)])\s|\||(-{3,}|\*{3,}|_{3,})\s*$)/;
+  function markdown(text) {
+    const lines = String(text ?? "").replace(/\r\n?/g, "\n").split("\n");
+    const blocks = [];
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      let m;
+      if (!line.trim()) { i++; continue; }
+      if ((m = line.match(/^\s*(```|~~~)\s*(\S*)/))) {
+        const fence = m[1], body = [];
+        for (i++; i < lines.length && !lines[i].trim().startsWith(fence); i++) body.push(lines[i]);
+        i++;
+        blocks.push(h("pre", null, h("code", null, body.join("\n"))));
+      } else if ((m = line.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) {
+        blocks.push(h("p", `widget-md-h widget-md-h${m[1].length}`, mdInline(m[2])));
+        i++;
+      } else if (/^(-{3,}|\*{3,}|_{3,})\s*$/.test(line.trim())) {
+        blocks.push(h("hr"));
+        i++;
+      } else if (line.startsWith(">")) {
+        const body = [];
+        for (; i < lines.length && lines[i].startsWith(">"); i++) body.push(lines[i].replace(/^>\s?/, ""));
+        blocks.push(h("blockquote", null, markdown(body.join("\n"))));
+      } else if (line.trim().startsWith("|") && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1] || "") && lines[i + 1].includes("-")) {
+        const head = cells(line), rows = [];
+        for (i += 2; i < lines.length && lines[i].trim().startsWith("|"); i++) rows.push(cells(lines[i]));
+        blocks.push(h("div", "widget-md-table", h("table", null,
+          h("thead", null, h("tr", null, head.map((c) => h("th", null, mdInline(c))))),
+          h("tbody", null, rows.map((r) => h("tr", null, r.map((c) => h("td", null, mdInline(c)))))))));
+      } else if ((m = line.match(LIST))) {
+        const ordered = /\d/.test(m[2]), indent = m[1].length, items = [];
+        while (i < lines.length) {
+          const item = lines[i].match(LIST);
+          if (item && item[1].length === indent) { items.push([item[3]]); i++; continue; }
+          // continuation lines and nested lists: indented, or blank before indented
+          if (items.length && lines[i].trim() && /^\s/.test(lines[i])) {
+            items[items.length - 1].push(lines[i].slice(Math.min(indent + 2, lines[i].search(/\S/))));
+            i++; continue;
+          }
+          if (!lines[i].trim() && /^\s+\S/.test(lines[i + 1] || "") && !(lines[i + 1].match(LIST)?.[1].length === indent)) { items[items.length - 1].push(""); i++; continue; }
+          break;
+        }
+        blocks.push(h(ordered ? "ol" : "ul", null, items.map((body) => {
+          const [first, ...rest] = body;
+          return h("li", null, rest.some((l) => l.trim()) ? markdown([first, ...rest].join("\n")) : mdInline(first));
+        })));
+      } else {
+        const body = [line];
+        for (i++; i < lines.length && lines[i].trim() && !BLOCK_START.test(lines[i]); i++) body.push(lines[i]);
+        blocks.push(h("p", null, mdInline(body.map((l) => l.trim()).join(" "))));
+      }
+    }
+    return blocks;
+  }
+
   function makeUI(ctx) {
     const ui = {
       tone,
@@ -185,6 +266,10 @@
           h("div", "widget-row widget-entry-head", action, name ? h("b", "widget-entry-name", name) : null,
             note ? h("span", "widget-muted", note) : null),
           ...content);
+      },
+      // markdown, rendered (see markdown() above)
+      markdown(text, className = "") {
+        return h("div", `widget-md ${className}`.trim(), markdown(text));
       },
       // main content with a narrow column beside it
       split(main, side) {

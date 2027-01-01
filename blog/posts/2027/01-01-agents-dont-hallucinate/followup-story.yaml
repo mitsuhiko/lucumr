@@ -1,0 +1,44 @@
+# The commentary on followup-session.json (see story.yaml).
+
+model: Claude Opus 5.6
+
+phases:
+  - steps: [1, 5]
+    title: Reading the documentation
+    summary: >
+      Reads `LANGUAGE.md`, runs the existing example and goes back to the
+      binary for the embedded standard library and the list of error messages.
+
+  - steps: [6, 8]
+    title: Testing the claims
+    summary: >
+      Runs the programs from the documentation, then batches of small probes
+      against what it says.  One claim is wrong: `unit` does have a literal,
+      `()`.  It also tries modules and searches for the nesting limit.
+
+  - steps: [9, 10]
+    title: Closing the open questions
+    summary: >
+      The first session never made a TCP connection.  This one writes a server
+      and a Python client, and waits out the ten second deadlines.  Then the
+      scheduling of tasks, and the limit on generic specializations: 4096.
+
+  - steps: [11, 12]
+    title: Writing the examples
+    summary: >
+      Nine programs, from an expression parser to an echo server, and a script
+      that builds them and compares their output with recorded results.  The
+      formatter removes blank lines inside blocks, which the documentation
+      didn't mention.
+
+  - steps: [13, 14]
+    title: Correcting the documentation
+    summary: >
+      Makes 22 edits to `LANGUAGE.md`: the mistake, imprecise wording, missing
+      details and answers to open questions.  Then it checks a few last claims
+      and runs the documentation's programs and the examples again.
+
+notes:
+  8: "`()` compiles, so the documentation is wrong about `unit`."
+  9: A TCP server and a client, to test what the documentation left open.
+  13: The corrections to the documentation.

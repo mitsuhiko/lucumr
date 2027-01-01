@@ -24,6 +24,8 @@ from pathlib import Path
 import marko
 import yaml
 from markupsafe import Markup, escape
+from pygments.lexers import get_lexer_for_filename
+from pygments.util import ClassNotFound
 
 from generator.config import CONFIG
 
@@ -34,10 +36,10 @@ WIDGETS_FOLDER = STATIC_FOLDER / "widgets"
 
 # The widgets there are (each has widgets/NAME.js, maybe widgets/NAME.css).
 # They all sit in the text column like an image: no box, no background.
-WIDGETS = {"sankey", "word-trends", "qwen-tts"}
+WIDGETS = {"sankey", "word-trends", "qwen-tts", "session"}
 
 # Keys of the block the build consumes; everything else goes to the widget.
-BUILD_KEYS = {"caption", "height", "fallback"}
+BUILD_KEYS = {"caption", "height", "fallback", "languages"}
 
 _DATA_SUFFIXES = {".json", ".yaml", ".yml"}
 
@@ -136,6 +138,41 @@ def _inline_json(value):
     )
 
 
+_FENCE_RE = re.compile(
+    r"^[ \t]*(```|~~~)[ \t]*(\S*)[^\n]*\n(.*?)(?:^[ \t]*\1|\Z)", re.M | re.S
+)
+
+
+def _highlight_files(config):
+    """The files of a ``session``: their text highlighted (``html``).  Markdown
+    keeps its text, which the widget renders, and gets the highlighted code
+    blocks in order (``code``).  ``languages`` of the block maps suffixes to
+    languages ({ml: mlang}) where Pygments would guess wrong."""
+    # markup imports this module
+    from generator.markup import highlight_code
+
+    languages = config.get("languages") or {}
+    data = config.get("data")
+    session = data.get("session") if isinstance(data, dict) else None
+    for file in (session or {}).get("files") or []:
+        suffix = Path(file["path"]).suffix.lstrip(".")
+        if suffix in ("md", "markdown"):
+            file["code"] = [
+                str(highlight_code(m.group(3), m.group(2)))
+                for m in _FENCE_RE.finditer(file["text"])
+            ]
+            continue
+        language = languages.get(suffix)
+        if language is None:
+            try:
+                language = get_lexer_for_filename(file["path"]).aliases[0]
+            except (ClassNotFound, IndexError):
+                language = ""
+        text = file.pop("text")
+        file["lines"] = len(text.splitlines())
+        file["html"] = str(highlight_code(text, language))
+
+
 def render_widget(name, body):
     """HTML of a ``widget NAME`` block with the YAML ``body``."""
     name = name.strip()
@@ -156,8 +193,20 @@ def render_widget(name, body):
     height = config.get("height")
 
     widget_config = {k: v for k, v in config.items() if k not in BUILD_KEYS}
-    if isinstance(widget_config.get("data"), str):
-        widget_config["data"] = _load_data(widget_config["data"])
+    data = widget_config.get("data")
+    if isinstance(data, str):
+        widget_config["data"] = _load_data(data)
+    elif isinstance(data, dict):
+        # several files: {name: file} becomes {name: contents}
+        widget_config["data"] = {
+            key: _load_data(value)
+            if isinstance(value, str) and Path(value).suffix in _DATA_SUFFIXES
+            else value
+            for key, value in data.items()
+        }
+
+    if name == "session":
+        _highlight_files({**config, "data": widget_config.get("data")})
 
     used = _used_widgets.get()
     if used is not None:

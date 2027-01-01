@@ -290,3 +290,53 @@ figure.widget figcaption p + p { margin-top: 6px; }
 .widget-svg .is-faint { opacity: 0.6; }
 
 .widget-canvas { display: block; width: 100%; border-radius: 3px; }
+
+/* ---- markdown (ui.markdown) ------------------------------------------------ */
+
+.widget-md { font-size: 14px; line-height: 1.5; overflow-wrap: break-word; }
+.widget-md > :first-child { margin-top: 0; }
+.widget-md > :last-child { margin-bottom: 0; }
+.widget-md p,
+.widget-md ul,
+.widget-md ol,
+.widget-md blockquote,
+.widget-md pre,
+.widget-md .widget-md-table { margin: 0 0 8px; }
+.widget-md ul,
+.widget-md ol { padding-left: 1.3em; }
+.widget-md ul { list-style: disc; }
+.widget-md ol { list-style: decimal; }
+.widget-md li ul { list-style: circle; }
+.widget-md li + li { margin-top: 2px; }
+.widget-md li > p,
+.widget-md li > ul,
+.widget-md li > ol { margin: 0; }
+.widget-md .widget-md-h {
+  margin: 16px 0 6px;
+  color: var(--text-color);
+  font-size: 1em;
+  font-weight: 700;
+}
+.widget-md .widget-md-h1 { font-size: 1.15em; }
+.widget-md blockquote {
+  padding: 0 0 0 10px;
+  border-left: 3px solid var(--border-color);
+  color: var(--faded-color);
+}
+.widget-md pre {
+  padding: 6px 10px;
+  overflow-x: auto;
+  border-radius: 3px;
+  box-shadow: none;
+  background: var(--code-background-color);
+  /* the page's pre is black on light grey in both themes */
+  color: var(--text-color);
+  font: 13px/1.5 var(--widget-font-mono);
+}
+.widget-md pre code { padding: 0; background: none; font-size: 1em; }
+.widget-md code { font-size: 0.9em; }
+.widget-md hr { height: 0; margin: 10px 0; box-shadow: none; }
+.widget-md .widget-md-table { overflow-x: auto; }
+.widget-md table { border-collapse: collapse; font-size: 13px; }
+.widget-md th,
+.widget-md td { padding: 3px 8px; border: 1px solid var(--border-color); text-align: left; vertical-align: top; }

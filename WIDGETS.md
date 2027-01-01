@@ -23,7 +23,7 @@ The build uses these keys itself:
 |---|---|
 | `title` | Shown above the widget in small caps (and passed on: charts use it as their accessible name). |
 | `caption` | Markdown, shown below the widget.  Put explanations here, not in the widget's code. |
-| `data` | A data file (`.json`, `.yaml`, `.yml`) in the post's folder, inlined into the page as `config.data`.  A path starting with `/` is relative to `blog/`. |
+| `data` | A data file (`.json`, `.yaml`, `.yml`) in the post's folder, inlined into the page as `config.data`.  A path starting with `/` is relative to `blog/`.  Several files: a mapping (`{session: session.json, story: story.yaml}`) becomes a mapping of their contents. |
 | `height` | Pixels to keep free while the widget loads, so the page doesn't jump. |
 | `fallback` | Text for readers without JavaScript. |
 
@@ -54,7 +54,48 @@ background of its own.  Title and caption are centred above and below it.
 
 The widgets now: `sankey` (generic), `word-trends` (content for content's
 sake), `qwen-tts` (the Qwen3-TTS post; its audio and JSON stay in
-`static/qwen3-tts/`).
+`static/qwen3-tts/`), `session` (generic: an agent session, see below).
+
+### Agent sessions
+
+The `session` widget shows a pi session as a story: phases with a title and a
+summary each, their tool calls a click away, and under each call the reasoning
+before it, the exact command and its output (codemode scripts with the tool
+calls they made).  Two files in the post's folder:
+
+1. `session.json`, exported from the session:
+
+   ```sh
+   scripts/session-export.py ~/.pi/agent/sessions/…/SESSION.jsonl \
+       -o blog/posts/2027/01-01-agents-dont-hallucinate/session.json \
+       --replace /Users/me/Development/project=~/project
+   ```
+
+   It drops the system prompt and signatures, shortens long outputs (head and
+   tail, `--max-lines`) and turns the home folder into `~`.  A session with
+   several prompts keeps them as turns (each with its steps and its answer);
+   `--turns N` keeps only the first N.  Read through it for
+   anything private before publishing.
+   `--files` adds the files the agent wrote into its folder, shown under the
+   answer with syntax highlighting.  They are reconstructed from the session
+   (`write`, `edit`, heredocs, codemode edits), which runs parts of it in a
+   temporary folder: only for sessions you trust.  When the agent ran a
+   formatter over them, name it: `--format .ml='./mlang fmt'`.  The block's
+   `languages: {ml: mlang}` sets the language of a suffix.
+2. `story.yaml`, the commentary, by hand: `phases: [{steps: [first, last],
+   title, summary}]` (steps are the tool calls, numbered from 1; steps no phase
+   covers get a phase of their own) and `notes: {step: text}` for single steps,
+   which are marked on the timeline.
+
+````markdown
+```widget session
+data:
+  session: session.json
+  story: story.yaml
+title: The session
+open: [3, answer]  # optional: steps (and the answer) to show opened
+```
+````
 
 ## Writing a widget
 
@@ -99,6 +140,7 @@ CSS as `--tone`.
 | `legend([[label, colour]], note?)` | element | Swatches and labels. |
 | `tokens()` | `{el, set([[text, colour \| "off", strong?]])}` | A row of code-like tokens. |
 | `entry({action, name, note}, ...content)` | element | An item: a head line (a button, a name, a note), its content below. |
+| `markdown(text, class?)` | element | Markdown, rendered: paragraphs, headings, lists, quotes, fenced code, tables, rules; `code`, bold, italics, links.  Builds elements, so the text can't inject markup. |
 | `split(main, side)` | element | Content with a narrow column beside it. |
 | `canvas(height, draw)` | `{el, redraw}` | A canvas as wide as its box; `draw(g, width, height)` runs on resize, on theme changes and on `redraw()`. |
 | `tone(colour)` | string | The `style` that sets `--tone`. |
